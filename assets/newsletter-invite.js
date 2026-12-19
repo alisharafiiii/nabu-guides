@@ -4,7 +4,10 @@
   const url = 'https://nabuguides.substack.com/subscribe';
   const key = 'nabu.guides.invite.until';
   const fa = document.documentElement.lang.startsWith('fa');
+  const preview = new URLSearchParams(location.search).get('preview') === 'newsletter';
+  const home = !location.pathname.includes('/articles/');
   const read = () => {
+    if (preview) return false;
     try { return Number(localStorage.getItem(key)) > Date.now(); }
     catch { return false; }
   };
@@ -13,10 +16,11 @@
     stopped = true;
     clearTimeout(timer);
     window.removeEventListener('scroll', check);
+    window.removeEventListener('resize', check);
     document.removeEventListener('visibilitychange', check);
     document.removeEventListener('keydown', escape);
     window.removeEventListener('storage', sync);
-    if (days) {
+    if (days && !preview) {
       try { localStorage.setItem(key, String(Date.now() + days * 86400000)); } catch {}
     }
     host?.remove();
@@ -30,16 +34,16 @@
   window.addEventListener('storage', sync);
   function check() {
     const h = window.innerHeight;
-    if (stopped || document.hidden || h < 420 ||
+    if (stopped || document.hidden || h < 280) return;
+    if (!preview && !home && (
         window.scrollY < Math.min(h * 1.15, (document.documentElement.scrollHeight - h) * .25) ||
-        window.scrollY < 120) return;
+        window.scrollY < 120)) return;
     if (host || read()) return stop();
-    const signup = document.querySelector('.letter')?.getBoundingClientRect();
-    if ((signup && signup.bottom > 0 && signup.top < h) ||
-        document.querySelector('dialog[open], [aria-modal="true"]:not([hidden])') ||
+    if (document.querySelector('dialog[open], [aria-modal="true"]:not([hidden])') ||
         document.activeElement?.matches('input, textarea, select, [contenteditable=true]') ||
         document.fullscreenElement || window.getSelection()?.toString()) return;
     window.removeEventListener('scroll', check);
+    window.removeEventListener('resize', check);
     document.removeEventListener('visibilitychange', check);
     host = document.createElement('div');
     host.id = 'nabu-newsletter';
@@ -66,7 +70,7 @@
         @media(max-width:600px){:host{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100vw - 24px)}
           aside{padding:16px 18px;font-size:14px}header{padding-bottom:9px;margin-bottom:11px}svg{width:50px}strong{font-size:18px}h2,[dir=rtl] h2{font-size:21px}p{margin:5px 0 12px}}
         @media(prefers-reduced-motion:no-preference){aside{animation:arrive .32s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(16px)}}}
-        @media print,(max-height:419px){:host{display:none}}
+        @media print,(max-height:279px){:host{display:none}}
       </style>
       <aside dir="${fa?'rtl':'ltr'}" aria-labelledby="invite-title">
         <button aria-label="${fa?'\u0628\u0633\u062a\u0646':'Dismiss newsletter invitation'}" type="button">\u00d7</button>
@@ -91,12 +95,13 @@
     shadow.querySelector('button').onclick = () => stop(7);
     document.body.append(host);
     document.addEventListener('keydown', escape);
-    try { localStorage.setItem(key, String(Date.now() + 86400000)); } catch {}
+    if (!preview) try { localStorage.setItem(key, String(Date.now() + 86400000)); } catch {}
   }
   timer = setTimeout(() => {
     if (stopped) return;
     window.addEventListener('scroll', check, {passive:true});
+    window.addEventListener('resize', check);
     document.addEventListener('visibilitychange', check);
     check();
-  }, 8000);
+  }, preview ? 0 : home ? 5000 : 8000);
 })();
