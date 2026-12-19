@@ -41,7 +41,7 @@
   if (location.hostname !== 'www.nabulines.com' ||
       !/^\/nabuguides\/(?:index\.html|articles\/[^/]+\.html)?$/.test(location.pathname)) return;
   const invite = document.createElement('script');
-  invite.src = new URL('newsletter-invite.js?v=4', document.currentScript.src).href;
+  invite.src = new URL('newsletter-invite.js?v=5', document.currentScript.src).href;
   invite.async = true;
   document.head.append(invite);
 })();
