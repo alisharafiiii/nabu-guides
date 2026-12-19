@@ -50,23 +50,23 @@
     const shadow = host.attachShadow({mode:'open'});
     shadow.innerHTML = `
       <style>
-        :host{all:initial;position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));right:22px;width:min(371px,calc(100vw - 32px));z-index:2147483000;display:block;color-scheme:light}
+        :host{all:initial;position:fixed;bottom:calc(22px + env(safe-area-inset-bottom));right:22px;width:min(371px,calc(100vw - 32px));z-index:2147483000;display:block;color-scheme:dark}
         *{box-sizing:border-box}
-        aside{position:relative;background:#fffaf0;color:#171713;border:1px solid #29271e;border-radius:20px;padding:22px;box-shadow:0 14px 48px #19140826,0 3px 0 #171713;font:500 15px/1.46 'DM Sans',system-ui,sans-serif;max-height:80dvh;overflow:auto}
+        aside{position:relative;background:#090909;color:#fffaf0;border:1px solid #353430;border-radius:20px;padding:22px;box-shadow:0 16px 44px #0003,0 3px 8px #0002;font:500 15px/1.46 'DM Sans',system-ui,sans-serif;max-height:80dvh;overflow:auto}
         aside[dir=rtl]{font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.75}
-        header{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px dashed #c8bda8;margin-bottom:16px}
+        header{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px dashed #514d44;margin-bottom:16px}
         svg{width:70px;flex:none;overflow:visible}
         strong{font:700 20px/1 'DM Sans',system-ui,sans-serif;letter-spacing:-1px}
-        strong span{color:#a87400}
-        button{position:absolute;inset-inline-end:10px;top:10px;border:none;width:40px;height:40px;display:grid;place-items:center;background:transparent;color:#544e42;cursor:pointer;border-radius:50%;font:24px/1 Arial}
-        button:hover{background:#eee5d5}
+        strong span{color:#f6bd39}
+        button{position:absolute;inset-inline-end:10px;top:10px;border:none;width:40px;height:40px;display:grid;place-items:center;background:transparent;color:#eee5d5;cursor:pointer;border-radius:50%;font:24px/1 Arial}
+        button:hover{background:#34332f}
         h2{font:inherit;font-size:25px;font-weight:750;letter-spacing:-.85px;line-height:1.2;margin:0}
         [dir=rtl] h2{font-size:23px;line-height:1.5;letter-spacing:0}
-        p{margin:8px 0 18px;color:#554f46}
-        a{min-height:48px;display:flex;align-items:center;justify-content:center;gap:14px;border-radius:11px;background:#171713;color:#fffaf0;font-weight:700;text-decoration:none}
-        a:hover{background:#373329}
-        a span{font:22px/1 system-ui;color:#efb32d}
-        :focus-visible{outline:3px solid #b97d00;outline-offset:3px}
+        p{margin:8px 0 18px;color:#d7d3cb}
+        a{min-height:48px;display:flex;align-items:center;justify-content:center;gap:14px;border-radius:11px;background:#f4b82f;color:#090909;font-weight:750;text-decoration:none}
+        a:hover{background:#ffcd59}
+        a span{font:22px/1 system-ui;color:#090909}
+        :focus-visible{outline:3px solid #fffaf0;outline-offset:3px}
         @media(max-width:600px){:host{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:calc(100vw - 24px)}
           aside{padding:16px 18px;font-size:14px}header{padding-bottom:9px;margin-bottom:11px}svg{width:50px}strong{font-size:18px}h2,[dir=rtl] h2{font-size:21px}p{margin:5px 0 12px}}
         @media(prefers-reduced-motion:no-preference){aside{animation:arrive .32s ease-out}@keyframes arrive{from{opacity:0;transform:translateY(16px)}}}
@@ -84,7 +84,7 @@
               <path d="M8 51 32 33Q37 29 42 33L66 51Z" fill="#e2a51d"/>
             </g>
             <path d="M70 1q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10Z" fill="#e2a51d"/>
-            <path d="M77 27h6M80 24v6"/>
+            <path stroke="#f4b82f" d="M77 27h6M80 24v6"/>
           </svg>
           <strong dir="ltr">nabu<span>guides</span></strong>
         </header>
