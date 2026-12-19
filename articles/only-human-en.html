@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f0e5">
+  <meta name="description" content="How we made a six-second singing portrait with Midjourney and Happy Wan. Get both prompts, the motion guide and the two-frame lip-sync fix.">
+  <title>Only Human — How to make a portrait sing | nabuguides</title>
+
+  <link rel="stylesheet" href="../assets/guarded-agent/cover.css">
+
+<link rel="stylesheet" href="../assets/pressure-points/article.css">
+
+<style>
+.article{padding-top:36px}.step p+p{margin-top:12px}.step code{overflow-wrap:anywhere}.article h2{margin-top:55px}.article .finish h2{margin-top:0}
+.article pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:15px;max-height:22rem}
+.article .copy{font-size:13px;min-height:40px;flex-shrink:0}.article video{width:100%;display:block;border-radius:18px;background:#312c26}
+.demo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.article figcaption{margin-top:10px;color:var(--muted);line-height:1.5}.article .demo p:last-child{margin:0}
+.jump{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:16px;margin-top:16px;font-weight:650}.article img{width:100%;height:auto}
+@media(max-width:680px){.demo{grid-template-columns:1fr;gap:0}.article pre{font-size:14px}.article .finish{padding:20px}.article h2{margin-top:40px}}
+</style>
+<!-- nabulines-seo:start -->
+<link rel="canonical" href="https://www.nabulines.com/nabuguides/articles/only-human-en.html">
+<meta property="og:site_name" content="Nabu Guides">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Only Human — How to make a portrait sing">
+<meta property="og:description" content="How we made a six-second singing portrait with Midjourney and Happy Wan. Get both prompts, the motion guide and the two-frame lip-sync fix.">
+<meta property="og:url" content="https://www.nabulines.com/nabuguides/articles/only-human-en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.nabulines.com/nabuguides/assets/only-human/social.jpg">
+<meta property="og:image:alt" content="Only Human — How to make a portrait sing">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Only Human — How to make a portrait sing">
+<meta name="twitter:description" content="How we made a six-second singing portrait with Midjourney and Happy Wan. Get both prompts, the motion guide and the two-frame lip-sync fix.">
+<meta name="twitter:image" content="https://www.nabulines.com/nabuguides/assets/only-human/social.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="750">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Only Human — How to make a portrait sing","description":"How we made a six-second singing portrait with Midjourney and Happy Wan. Get both prompts, the motion guide and the two-frame lip-sync fix.","url":"https://www.nabulines.com/nabuguides/articles/only-human-en.html","inLanguage":"en","image":"https://www.nabulines.com/nabuguides/assets/only-human/social.jpg","isPartOf":{"@type":"WebSite","name":"Nabu Guides","url":"https://www.nabulines.com/nabuguides/"},"author":{"@type":"Person","name":"Nabu","url":"https://www.nabulines.com/nabuguides/#about"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.nabulines.com/nabuguides/articles/only-human-en.html"}}</script>
+<script src="../assets/site-move.js"></script>
+<!-- nabulines-seo:end -->
+</head><body>
+<header class="bar"><div class="bar-in"><a class="brand" href="../index.html">nabu<span>guides</span></a><nav class="nav"><a class="back" href="../index.html#library">All guides</a></nav></div></header>
+
+<main>
+<section class="hero guarded-cover-hero">
+<div class="eyebrow">AI VIDEO · SINGING PORTRAITS</div>
+<h1 class="hero-cover-title">Only Human — How to make a portrait sing</h1>
+<figure class="guarded-cover"><img src="../assets/only-human/cover.jpg" width="1500" height="600" alt="Only Human — Make a portrait sing"></figure>
+<p class="lead"><strong>Two paid tools went into this.</strong> We used <a href="https://www.midjourney.com/">Midjourney</a> for the portrait and <a href="https://higgsfield.ai/">Higgsfield</a> for Happy Wan. Our six-second 1080p render cost <strong>24 Higgsfield credits</strong>. If you already have a portrait you can use, skip Midjourney.</p>
+<nav class="jump" aria-label="Article shortcuts"><a href="#portrait">Portrait prompt</a><a href="#motion">Motion setup</a><a href="#render">Video prompt</a><a href="#sync">Lip-sync fix</a><a href="#files">Files ↓</a></nav>
+</section>
+<article class="article">
+<div class="intro"><b>Can you do it with Astra alone?</b>We tried it. Matching this level of realism with Astra alone proved impossible for us. The upper teeth slid around, the eyes drifted and the mouth kept moving between syllables. We gave Happy Wan a portrait, a silent motion guide and a vocal track. That got us close enough to finish by hand.</div>
+<div class="demo">
+<figure><video controls muted playsinline preload="none" poster="../assets/only-human/poster.jpg" width="720" height="720" aria-label="Silent six-second parody with a gray Blender animation in the lower left" src="../assets/only-human/performance.mp4"></video><figcaption>Silent preview · AI parody of Sam Altman. The gray face is a separate Blender animation we added in the edit.</figcaption></figure>
+<div><h2>Why this song?</h2>
+<p>Watching the CEO of OpenAI sing “I’m only human” was too good to pass up. The trick was keeping him completely serious until that little look at the camera.</p>
+<p><a href="https://x.com/ingi_erlingsson/status/2134036933667922079">Ingi Erlingsson’s video</a> inspired this experiment. He <a href="https://x.com/ingi_erlingsson/status/2134048793741894054">named the tools he used</a>. The prompts, settings and corrections below are ours.</p>
+<p>This is a ten-minute read. Allow extra time for model downloads, rendering and editing.</p></div>
+</div>
+<section id="portrait"><h2>1. Start with a face that can move</h2>
+<p>Look at the eyes, teeth and hairline before you spend a single video credit. Pick a frame with a level chin, both pupils looking at the same target and a little room around the hair. A sliver of upper teeth gives you something to track when the mouth opens.</p>
+<p>Here’s the exact text-only Midjourney prompt. We picked the third result from the studio set and upscaled it to 4K. Swap the opening description for your own character.</p>
+<div class="codebox"><div class="codehead"><b>MIDJOURNEY · V9</b><button type="button" class="copy">Copy prompt</button></div><pre>Sam Altman, the CEO of OpenAI, photographed at eye level in a candid moment of conversation. Just his isolated floating head, centered with generous space all around the hair and below the jaw against a deep chestnut brown studio backdrop. His face is turned a little to the viewer's left, about 25 degrees, chin level, eyes on the same horizontal line, making direct eye contact with the camera. Relaxed expression, a tiny asymmetrical smile with his lips slightly parted revealing a sliver of upper teeth. Clear gray-blue eyes, dark pupils, small window catchlights. Short dark brown wavy hair, stray fine flyaways outlined by a warm rim light. A bright directional key light from camera right rakes across his cheek, gentle shadow cast by his nose on the far cheek. Natural unretouched skin in neutral color, slight uneven flush across the nose, fine pores and soft creases below his eyes, faint stubble. 85mm editorial color photograph at f/5.6 --ar 1:1 --v 9 --raw --s 25 --hd --no glasses, microphone, neck, shoulders, clothing, text</pre></div>
+<p><strong>Check the nose shadow.</strong> You should be able to tell which side the light is coming from. A bright side light catches the texture of the cheek. As the head turns, the moving shadow sells the depth. A rim light separates individual hairs from the background.</p></section>
+<section id="motion"><h2>2. Give the face a performance</h2>
+<p>Cut one short phrase from a recording you have permission to use. We chose six seconds from Rag’n’Bone Man’s “Human.” Export two files with the same start time and duration. Keep the full mix for the edit. Use an isolated lead vocal for lip sync so the mouth doesn’t follow the drums or backing vocals.</p>
+<div class="simple-note"><strong>Trying the same timing?</strong> <a href="../assets/only-human/motion.mp4" download>Download our silent motion guide</a> and skip the setup below. It follows this specific phrase. A different lyric needs its own mouth timing.</div>
+<p>We ran the SYSTMS-Pose code locally and adjusted the mouth shapes by hand. You can build your own version in <a href="https://www.comfy.org/">ComfyUI</a> using the project’s example workflow. The tools are free to install. A rented GPU costs extra.</p>
+<div class="steps">
+<div class="step"><h3>Load the face</h3><p>Install <a href="https://github.com/systms-ai/ComfyUI-SYSTMS-Pose">SYSTMS-Pose</a> and <a href="https://github.com/kijai/ComfyUI-Sapiens2">ComfyUI-Sapiens2</a> through ComfyUI Manager. Put a <a href="https://huggingface.co/facebook/sapiens2-pose-0.4b">Sapiens2 Pose checkpoint</a> in <code>ComfyUI/models/sapiens2/</code> and restart ComfyUI.</p></div>
+<div class="step"><h3>Load the vocal</h3><p>Drag <a download href="../assets/only-human/voice-25fps.json">our six-second starter workflow</a> into ComfyUI. We adapted <a href="https://github.com/systms-ai/ComfyUI-SYSTMS-Pose/blob/main/examples/workflows/07_voice_lipsync_local_pose.json">example 07</a> for this guide. It uses your audio to time the mouth shapes. Our final take also used hand-edited cues.</p><p>Select your checkpoint, load a square portrait and put the isolated vocal into the first audio node. The second takes the full mix for brows and head movement. In Voice Lipsync, choose the local <code>wav2vec2_ipa_onnx</code> engine. We used a mono 16 kHz WAV. If your computer struggles, start with a 640 × 640 copy of the portrait for this step. Keep the high-resolution original for Happy Wan.</p></div>
+<div class="step"><h3>Watch the dots</h3><p>The starter is set to 150 frames at 25 fps, natural articulation, 1.18 mouth exaggeration and a subtle pink tongue hint. If the jaw opens too far, try 1.0. Check that the lip dots touch on M, B and P. If a sustained note makes the jaw chatter, hold one open shape across that vowel.</p></div>
+<div class="step"><h3>Export the motion</h3><p>Queue the workflow. Watch the review overlay with sound, then use the silent dots MP4 from the Nabu folder in your ComfyUI output. Ours was a 640 × 640 MP4 at 25 fps. Keep the isolated vocal separate for the next step.</p></div>
+</div>
+<p><strong>One acting choice is enough.</strong> We lifted one eyebrow before the note, then moved the eyes toward the lens just before the head turned. Save the smile for the end.</p></section>
+<section id="render"><h2>3. Send three files to Happy Wan</h2>
+<p>In Higgsfield, choose <strong>Happy Wan</strong> and add all three references. Use reference mode and leave the first-frame slot empty. The numbers in the prompt refer to these slots.</p>
+<div class="outcomes"><div class="outcome"><strong>Image 1</strong><br>The finished portrait. This sets the face, hair and lighting.</div><div class="outcome"><strong>Video 1</strong><br>The silent dot animation. This sets the movement.</div><div class="outcome"><strong>Audio 1</strong><br>The isolated vocal. This sets the syllable timing.</div></div>
+<p>Choose <strong>1:1, 1080p, 6 seconds, one output</strong>. Turn generated audio off and leave the vocal reference attached. Check the credit estimate before you render. Our 24 credits covered one take. A second try costs more.</p>
+<div class="codebox"><div class="codehead"><b>HAPPY WAN · EXACT VIDEO PROMPT</b><button type="button" class="copy">Copy prompt</button></div><pre>One continuous square studio shot. The isolated floating adult head in Image 1 sings the recorded phrase in Audio 1. Match the precise motion and timing of Video 1. Render the whole head together with the same identity, hair, background and side light as the portrait. The colored dots and rose marks in Video 1 are invisible performance instructions.
+
+He starts with a skeptical glance off camera. One eyebrow lifts before he draws breath. On “human” he leans into the note with a completely straight face. His lower lip touches the upper incisors on the F in “after”. The tongue tip briefly reaches behind the upper incisors for the L sounds in “only”, “all” and “blame”. The lips meet on M, B and P. The upper teeth stay fixed in the skull and the lower teeth follow the jaw. As the mouth opens, cheek volume shifts, creases gather under the eyes and the nostrils respond. On the final beat, cut the eyes toward the lens first, follow with a tiny head turn, blink and hold a knowing half-smile.
+
+Keep the camera steady. The key light stays fixed above and to one side as the head moves. Let the nose shadow travel across the cheek, with subtle moist highlights on the lip edges, individual hairs catching the rim and true skin texture. Keep the complete crown and chin in frame. Only the head and the warm backdrop are visible. No neck, shoulders, graphics, captions, dots, controls or overlays.</pre></div>
+<p>Using another song? Replace the quoted words and the mouth cues. Say the line slowly in a mirror. Mark the moments your lips meet, your lower lip touches your teeth or your tongue rises. Those are the cues worth putting in the prompt.</p></section>
+<section id="sync"><h2>4. The two frames that gave it away</h2>
+<p>We put the full song back at frame zero and watched the render at half speed. On “after,” the lips were already shut while the singer was still holding the vowel. At 24 fps, two frames are only 83 milliseconds. You could still see it.</p>
+<figure><img src="../assets/only-human/lips.jpg" alt="Three consecutive stages of the word after. Open vowel, lower lip near the upper incisors, then the jaw opening again." loading="lazy" width="1140" height="246"><figcaption>Frames 53, 56 and 60 after the fix. Hold the vowel, bring the lower lip to the upper teeth for F, then release.</figcaption></figure>
+<p><strong>Leave the song where it is.</strong> In your editor, lock the audio and add time markers to the video just before and after the problem word. We pinned the surrounding motion near 1.9 and 3.3 seconds, then delayed the lip contact by about two frames. We interpolated the frames between those points with optical flow.</p>
+<p>Play it once at normal speed. If teeth smear, shorten the interpolation or use an existing frame at the point of contact. If every word is early by the same amount, slide the whole video instead.</p>
+<p><strong>For the gray inset</strong>, we used an earlier Blender performance of the same line. We adjusted its timing separately, scaled it to 242 × 242 pixels and left 36 pixels on the left and bottom of the 1080 square. You can skip this entirely. Happy Wan saw only the dots, portrait and vocal.</p>
+<p>The tongue is still subtle in our take. A pink guide gives the model a cue, but it can miss it. Check this before you pay for a longer clip.</p></section>
+<section class="finish" id="files"><h2>Try the six-second test</h2>
+<p>Start with the two prompts and the silent guide. Bring your own audio. For a new lyric, build a fresh guide in step 2.</p>
+<div class="downloads"><a href="../assets/only-human/voice-25fps.json" download><span>ComfyUI starter · 6 seconds at 25 fps</span><small>JSON ↓</small></a><a href="../assets/only-human/prompts.txt" download><span>Both prompts, exactly as used</span><small>TXT ↓</small></a><a href="../assets/only-human/motion.mp4" download><span>Facial motion guide · 150 frames</span><small>MP4 ↓</small></a><a href="pressure-points-en.html"><span>More facial animation tips in Pressure Points</span><small>Read →</small></a></div></section>
+<p class="disclaimer">This is an AI-generated parody. Sam Altman did not perform the song. Use a likeness and recording you have permission to share. The music is omitted from the preview and downloads.</p>
+</article></main><footer>nabuguides · free practical guides · 2026</footer>
+<script>
+for (const button of document.querySelectorAll('.copy')) {
+  button.addEventListener('click', async () => {
+    const prompt = button.closest('.codebox').querySelector('pre');
+    try {
+      await navigator.clipboard.writeText(prompt.textContent);
+      button.textContent = 'Copied!';
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(prompt);
+      const selection = window.getSelection();
+      selection.removeAllRanges();
+      selection.addRange(range);
+      button.textContent = document.execCommand('copy') ? 'Copied!' : 'Selected';
+    }
+    setTimeout(() => button.textContent = 'Copy prompt', 2200);
+  });
+}
+</script></body></html>

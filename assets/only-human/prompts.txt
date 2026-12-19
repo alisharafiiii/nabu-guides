@@ -1,0 +1,13 @@
+ONLY HUMAN  /  NABU GUIDES
+
+01   Midjourney V9 · Studio portrait
+
+Sam Altman, the CEO of OpenAI, photographed at eye level in a candid moment of conversation. Just his isolated floating head, centered with generous space all around the hair and below the jaw against a deep chestnut brown studio backdrop. His face is turned a little to the viewer's left, about 25 degrees, chin level, eyes on the same horizontal line, making direct eye contact with the camera. Relaxed expression, a tiny asymmetrical smile with his lips slightly parted revealing a sliver of upper teeth. Clear gray-blue eyes, dark pupils, small window catchlights. Short dark brown wavy hair, stray fine flyaways outlined by a warm rim light. A bright directional key light from camera right rakes across his cheek, gentle shadow cast by his nose on the far cheek. Natural unretouched skin in neutral color, slight uneven flush across the nose, fine pores and soft creases below his eyes, faint stubble. 85mm editorial color photograph at f/5.6 --ar 1:1 --v 9 --raw --s 25 --hd --no glasses, microphone, neck, shoulders, clothing, text
+
+02   Happy Wan · Image 1 = portrait, Video 1 = silent motion, Audio 1 = isolated vocal
+
+One continuous square studio shot. The isolated floating adult head in Image 1 sings the recorded phrase in Audio 1. Match the precise motion and timing of Video 1. Render the whole head together with the same identity, hair, background and side light as the portrait. The colored dots and rose marks in Video 1 are invisible performance instructions.
+
+He starts with a skeptical glance off camera. One eyebrow lifts before he draws breath. On “human” he leans into the note with a completely straight face. His lower lip touches the upper incisors on the F in “after”. The tongue tip briefly reaches behind the upper incisors for the L sounds in “only”, “all” and “blame”. The lips meet on M, B and P. The upper teeth stay fixed in the skull and the lower teeth follow the jaw. As the mouth opens, cheek volume shifts, creases gather under the eyes and the nostrils respond. On the final beat, cut the eyes toward the lens first, follow with a tiny head turn, blink and hold a knowing half-smile.
+
+Keep the camera steady. The key light stays fixed above and to one side as the head moves. Let the nose shadow travel across the cheek, with subtle moist highlights on the lip edges, individual hairs catching the rim and true skin texture. Keep the complete crown and chin in frame. Only the head and the warm backdrop are visible. No neck, shoulders, graphics, captions, dots, controls or overlays.
