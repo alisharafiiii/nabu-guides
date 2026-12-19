@@ -55,7 +55,7 @@
         aside{position:relative;background:#090909;color:#fffaf0;border:1px solid #353430;border-radius:20px;padding:22px;box-shadow:0 16px 44px #0003,0 3px 8px #0002;font:500 15px/1.46 'DM Sans',system-ui,sans-serif;max-height:80dvh;overflow:auto}
         aside[dir=rtl]{font-family:Vazirmatn,Tahoma,sans-serif;line-height:1.75}
         header{display:flex;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px dashed #514d44;margin-bottom:16px}
-        svg{width:70px;flex:none;overflow:visible}
+        svg{width:58px;flex:none;display:block;outline:1px solid #48463f;border-radius:19%}
         strong{font:700 20px/1 'DM Sans',system-ui,sans-serif;letter-spacing:-1px}
         strong span{color:#f6bd39}
         button{position:absolute;inset-inline-end:10px;top:10px;border:none;width:40px;height:40px;display:grid;place-items:center;background:transparent;color:#eee5d5;cursor:pointer;border-radius:50%;font:24px/1 Arial}
@@ -75,17 +75,7 @@
       <aside dir="${fa?'rtl':'ltr'}" aria-labelledby="invite-title">
         <button aria-label="${fa?'\u0628\u0633\u062a\u0646':'Dismiss newsletter invitation'}" type="button">\u00d7</button>
         <header>
-          <svg viewBox="0 0 84 57" fill="none" stroke="#171713" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
-            <g transform="rotate(-9 40 30)">
-              <path d="M8 19 37 3 66 19V51H8Z" fill="#bd8410"/>
-              <rect x="16" y="7" width="42" height="35" rx="3" fill="#fffaf0"/>
-              <path d="M24 17h25M24 23h17"/>
-              <path d="M8 19 37 37 66 19V51H8Z" fill="#f6c54a"/>
-              <path d="M8 51 32 33Q37 29 42 33L66 51Z" fill="#e2a51d"/>
-            </g>
-            <path d="M70 1q1 9 10 10-9 1-10 10-1-9-10-10 9-1 10-10Z" fill="#e2a51d"/>
-            <path stroke="#f4b82f" d="M77 27h6M80 24v6"/>
-          </svg>
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="nabu-icon" aria-hidden="true"><rect width="100" height="100" rx="19" fill="#171713"/><path fill="#f6f0e5" transform="translate(-3 0)" d="M18 28H32V35C39 24 66 21 66 47V73H51V49C51 36 33 36 33 50V73H18Z"/><circle fill="#e2a51d" cx="79" cy="62" r="11"/><g transform="translate(79 62.34) scale(.11)" fill="none" stroke="#171713"><path stroke-width="11" d="M-40 60a72 72 0 1 1 80 0"/><path stroke-width="9" d="M-13 -82v72M13 -82v72M0 -72V15"/><circle cy="34" r="19" stroke-width="10"/></g></svg>
           <strong dir="ltr">nabu<span>guides</span></strong>
         </header>
         <h2 id="invite-title">${fa?'\u0631\u0627\u0647\u0646\u0645\u0627\u06cc \u0628\u0639\u062f\u06cc \u0631\u0648 \u0628\u0631\u0627\u062a \u0628\u0641\u0631\u0633\u062a\u0645\u061f':'Want the next guide?'}</h2>
