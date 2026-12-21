@@ -1,0 +1,46 @@
+NABU GUIDES   /   FROM MEME TO 3D GAME
+
+https://www.nabulines.com/proofofhospital?duo
+
+Adapt these prompts to your own project. They are edited examples from the build.
+
+01   Prototype a 30-second round
+
+Build a solo game I can open as one HTML file. Use simple shapes, one room and a target by the far wall. Give me 30 seconds. Move with WASD or touch. J, K and L are three different moves. Show time, range, combo and score.
+
+Ignore attack buttons pressed less than 230 ms after the last accepted move. A different move within 1,400 ms extends the combo. Repeating a move or waiting too long restarts it at one. A miss resets it to zero. Add a restart button. Test all four cases before adding art.
+
+
+02   Bring the prototype into Codex
+
+Run my attached prototype and save a screenshot of the opening view. Identify the files that own input, scoring, the scene and the camera. Keep a playable copy of this version.
+
+Rebuild one camera view in Three.js and TypeScript. Keep the grayscale room, bright lime counters and the original controls. Use the same starting position for every comparison. Show me a desktop screenshot, a phone screenshot and one short clip of a move making contact.
+
+
+03   Test the character from every angle
+
+Use a rigged character I own. Map its joints once and pose it in code. Keep the moves, reach and score identical across outfits. Start with one distinctive silhouette.
+
+Show front, side and rear views in neutral stance, guard and kick. Check the sleeve at the elbow, the hem at the raised knee and the lettering across the back. Fix clipping before adding a second character. Report the model’s download size before and after texture compression.
+
+
+04   Keep the surprise hidden until the fall
+
+At 26 consecutive hits, lock the winner, start the fall and draw one caption from a shuffled list. Store its ID with the winning hit. Keep the surprise prop covered until the fall and draw it once offscreen during loading.
+
+Allow only the winner four more alternating moves on the empty bed. A repeated move, a miss or an expired window preserves the current result. At 30, trigger a separate finale. Test stopping at 25, 26 and 29, then finishing at 30. Verify that restart restores the bed and clears the effects.
+
+
+05   Rebuild the finish for two cameras
+
+Keep a rolling 3.6-second history of the fighter’s position, facing, walk phase, move, move time and guard. At 26×, store the winning contact, side and caption ID. Track poses through the fall and log bonus moves. Copy the winner’s pose history when the replay starts.
+
+Reconstruct the action at 30 frames per second. Start on the player’s face, swing behind the jacket long enough to read the name, then slow the fall to 30% speed. Use separate wide and vertical camera paths. Match the sound to each contact. Verify that both exports show the same score, joke and finish.
+
+
+06   Render a seamless character orbit
+
+Isolate the posed character in a Three.js studio. Hold the prop before the action triggers. Use a shadow floor, soft key, fill and rim lights. Keep the eyes, hands and prop in frame.
+
+Render a ten-second turn at 1080 × 1350 and 60 fps. Open on the face, widen to the full figure, show the name on the back and lift over one shoulder. Use the supplied slavic-orbit.mjs helper. Check eight angles and the loop seam before encoding. Output frames 0 through 599 only. Keep the final video silent.

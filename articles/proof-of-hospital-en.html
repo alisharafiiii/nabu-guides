@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f0e5">
+<title>Proof of Hospital — How I turned a meme into a 3D game with Codex | nabuguides</title>
+<meta name="description" content="Build a 30-second browser game with ChatGPT, Codex and Three.js. Try the combo, watch Medusa’s replay and learn how to loop Slavic’s 360° shot.">
+
+<link rel="stylesheet" href="../assets/guarded-agent/cover.css">
+<link rel="stylesheet" href="../assets/pressure-points/article.css">
+<style>:root{--night:#10392e;--gold:#f0b539}body{line-height:1.72}strong,b{color:var(--ink)}
+.bar{height:64px}.bar-in{width:min(1120px,calc(100% - 32px))}.brand{font-size:21px;letter-spacing:-.04em}.brand span{color:#b97c00}.nav{gap:20px}.nav .back{font-weight:650}
+.nav a.play,.actions a.play{display:inline-flex;align-items:center;justify-content:center;border:1.6px solid var(--ink);font-size:14px;font-weight:830;color:var(--ink);background:var(--gold);box-shadow:2px 3px 0 var(--ink);line-height:1.25;padding:10px 16px;border-radius:12px;text-decoration:none}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.08em;color:#795415}.eyebrow span{display:flex;gap:12px;align-items:center;color:#635e54}.eyebrow span:before{content:"";height:1px;width:44px;background:var(--line)}
+.hero.guarded-cover-hero{padding-top:28px}.guarded-cover{margin:16px 0 32px}.lead{font-size:clamp(20px,2vw,26px);line-height:1.48;letter-spacing:-.018em;max-width:950px;text-wrap:pretty}.lead strong{font-weight:850}
+.jump,.actions,.seeks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.jump{margin:24px 0 0;padding-bottom:27px;border-bottom:1px solid #d4c7b1}.jump a,.seeks button{font:750 14px/1.2 system-ui,sans-serif;cursor:pointer;border:1px solid #c4b9a5;padding:9px 14px;border-radius:22px;background:var(--card);text-decoration:none}
+.jump a:hover,.actions .play:hover,.nav .play:hover,.seeks button:hover,.seeks button:focus-visible{background:#ffdf87;color:var(--ink)}:focus-visible{outline:3px solid #996618;outline-offset:3px}
+.article{max-width:872px;padding:38px 0 90px}.article p{color:#3f3a32;text-wrap:pretty}.article>section>p{max-width:785px}.article a{text-underline-offset:4px;color:var(--night)}h2{font-size:clamp(32px,4.25vw,46px);font-weight:880;letter-spacing:-.048em;margin-top:72px;line-height:1.1;text-wrap:balance}h3{font-size:23px;letter-spacing:-.025em;text-wrap:pretty}
+figure{margin:0}.article .movie,.article .still,.pair,.formats,.measure,.orbit,.quote,.lab,.results{margin:28px 0}.article img,video{display:block;width:100%;height:auto;object-fit:contain}.article figure figcaption,.article .fine{font-size:14px;color:#655d51;line-height:1.5;margin-top:10px}.article .movie{background:#191a16;border-radius:21px;overflow:hidden;color:var(--paper);box-shadow:0 6px 0 #ded3c1}.movie video{background:#151514}.article .movie figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;margin:0;padding:14px 20px 10px;color:#dcd5c6;font-size:13px}.movie b{color:var(--card);font-size:16px}
+.seeks{padding:0 18px 17px;gap:7px}.seeks button{color:#f8f2e6;background:#30312c;border-color:#53534a;font-size:13px;padding:8px 13px}.seeks button.selected{color:#171713;background:#fcd06c}.seeks button::before{content:"›";margin-right:6px;color:#ffc449}.seeks button:hover:before,.seeks button.selected:before{color:inherit}
+.pair,.formats>div,.orbit{display:grid;grid-template-columns:1fr 1fr;gap:16px}.article .pair img,.still img,.formats img{border-radius:16px}.pair b{color:#835706}.stages b{margin-right:7px}
+.article .prompt-note{font-size:16px;font-style:italic;line-height:1.55}.prompter{margin:12px 0;background:var(--card);border-radius:14px;border:1px solid #cbbda6;overflow:hidden}.prompter summary{display:flex;align-items:center;cursor:pointer;padding:15px 18px;line-height:1.35;font-size:16px;font-weight:750;gap:16px;list-style:none}.prompter summary::-webkit-details-marker{display:none}.prompter summary span{color:#835909;flex:none;letter-spacing:.06em;font-weight:900;font-size:12px}.prompter summary:after{content:"+";font-size:23px;font-weight:500;margin-left:auto;line-height:1}.prompter[open] summary{background:#f7e6ba}.prompter[open] summary:after{content:"−"}.prompter .codebox{border-radius:0;border:0;margin:0}.prompter summary:hover{background:#f8ebcf}.article .codehead{padding:11px 18px}.copy{font-size:13px;padding:8px 14px;min-width:88px}.article pre{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:19px 21px 23px}.prompter pre{font:16px/1.55 system-ui,sans-serif}
+.measure{display:flex;align-items:center;gap:clamp(14px,3vw,45px);background:#ffefd1;border:1px solid #d9c598;border-radius:18px;padding:26px 30px}.measure b,.measure span{display:block;line-height:1.25}.measure b{font-weight:900;font-size:clamp(28px,3.4vw,41px);letter-spacing:-.055em;color:var(--night)}.measure span{font-size:14px}.measure .arrow{font-size:32px;color:#946700}.measure .saving{background:var(--night);color:var(--paper);font-size:15px;font-weight:800;margin-left:auto;border-radius:50px;padding:11px 15px}
+kbd{background:var(--card);border:1px solid #c7b695;box-shadow:0 2px 0 #c7b695;border-radius:6px;display:inline-block;font:bold 15px/1.2 ui-monospace,monospace;padding:3px 7px}.lab{display:block;width:100%;border:0}
+.quote{border-left:6px solid var(--gold);padding:24px 28px;background:var(--night);border-radius:0 19px 19px 0}.quote span{font-size:12px;color:#ffd068;font-weight:850;letter-spacing:.08em}.quote strong{display:block;color:var(--card);font-style:italic;font-size:clamp(26px,4.7vw,48px);line-height:1.15;letter-spacing:-.045em;font-weight:950;margin:5px 0 12px}.article .quote p{color:#fffaee;font-size:16px;margin:0;line-height:1.6}
+.step p{font-size:16px;line-height:1.55}.step h3{font-size:21px}.formats>div{grid-template-columns:1fr 31.64%;gap:12px}.formats img{border-radius:12px}.orbit{gap:32px;align-items:center;grid-template-columns:1.05fr 1fr;margin:30px 0 45px}.orbit .movie{margin:0}.orbit .seeks{gap:6px;padding:0 13px 14px}.orbit .seeks button{padding:8px 10px}.orbit .movie figcaption{padding:15px 15px 10px}.recipe p{font-size:17px;line-height:1.63}.recipe p:last-child{margin:0}.article .proof{max-width:610px;margin:24px auto 40px}
+.results{border:1px solid #d2c4aa;border-radius:16px;overflow:hidden;background:#fffaf0;margin-bottom:12px}.results table{min-width:0;font-size:16px;font-variant-numeric:tabular-nums}.results caption{font-size:16px;letter-spacing:-.01em;font-weight:800;padding:13px 16px;text-align:left}.results :is(td,th):not(:first-child){text-align:right}.results td,.results th{padding:12px 17px}.results td:nth-child(2){font-weight:780}.results th{font-size:14px}
+.finish{padding:32px 34px;background:#fae8b9}.finish h2{font-size:clamp(29px,3.8vw,39px)}.actions{gap:20px}.actions a{font-size:15px;font-weight:750}.actions a.play{font-size:16px;padding:13px 18px;box-shadow:3px 3px 0 var(--ink)}.article .finish .fine{margin:21px 0 0;color:#554c3b}
+@media(max-width:790px){.measure{padding:19px;gap:20px}.measure .saving{font-size:13px}.orbit{grid-template-columns:1fr;gap:26px}.orbit .movie{width:min(420px,100%);margin:auto}.recipe p{font-size:16px}.recipe h3{font-size:21px}.pair.stages{grid-template-columns:1fr}.article{padding-top:28px}h2{margin-top:54px}}
+@media(max-width:600px){.hero.guarded-cover-hero{padding-top:18px}.guarded-cover{margin:13px 0 23px}.bar{height:58px}.brand{font-size:18px}.nav .play{padding:9px 11px;font-size:13px}.nav{gap:9px}.eyebrow{font-size:10px;letter-spacing:.04em}.eyebrow span:before{width:20px}.lead{font-size:19px;line-height:1.46}.jump{gap:6px;margin-top:16px;padding-bottom:19px}.jump a{font-size:12px;padding:8px 10px}.measure{flex-wrap:wrap;gap:12px;padding:16px;justify-content:space-around}.measure b{font-size:clamp(21px,6.2vw,31px)}.measure .arrow{font-size:21px}.measure span{font-size:12px}.measure .saving{width:100%;text-align:center;padding:7px}.article .movie figcaption{font-size:12px;padding:11px 12px 9px}.movie b{font-size:14px}.seeks,.orbit .seeks{gap:6px;padding:0 12px 14px}.seeks button,.orbit .seeks button{font-size:12px;padding:8px 10px}.article .movie{border-radius:15px}.formats>div,.proof{gap:8px}.formats>div img,.proof img{border-radius:8px}.step{padding:18px 15px 18px 55px}.step::before{left:14px;top:18px;font-size:23px}.step p{font-size:15px}.step h3{font-size:19px}.quote{padding:19px}.results :is(th,td){font-size:clamp(11px,3.2vw,14px);padding:10px 7px}.finish{padding:21px 18px;margin-top:50px;box-shadow:5px 5px 0 var(--ink)}.actions{gap:13px}.actions a.play{font-size:14px}.prompter summary{font-size:15px;gap:8px;padding:14px 12px}.prompter summary span{font-size:10px}.article pre{font-size:12px;padding:15px}.article .prompter pre{font-size:15px}.article .codebox{margin-inline:0}.article .fine,.article figure figcaption{font-size:13px}.article p{line-height:1.62}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.jump,.seeks,.actions,.copy,.lab{display:none}.guarded-cover{max-width:70%;margin-inline:auto}figure,.measure,.step,.results,.codebox{break-inside:avoid}h2,h3{break-after:avoid}.article{padding:20px 0}h2{margin-top:30px}.article .movie figcaption,.article .movie b{color:#111}}
+</style>
+<!-- nabulines-seo:start -->
+<link rel="canonical" href="https://www.nabulines.com/nabuguides/articles/proof-of-hospital-en.html">
+<meta property="og:site_name" content="Nabu Guides">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Proof of Hospital — How I turned a meme into a 3D game with Codex">
+<meta property="og:description" content="Build a 30-second browser game with ChatGPT, Codex and Three.js. Try the combo, watch Medusa’s replay and learn how to loop Slavic’s 360° shot.">
+<meta property="og:url" content="https://www.nabulines.com/nabuguides/articles/proof-of-hospital-en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.nabulines.com/nabuguides/assets/proof-of-hospital/social.jpg">
+<meta property="og:image:alt" content="Proof of Hospital — How I turned a meme into a 3D game with Codex">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Proof of Hospital — How I turned a meme into a 3D game with Codex">
+<meta name="twitter:description" content="Build a 30-second browser game with ChatGPT, Codex and Three.js. Try the combo, watch Medusa’s replay and learn how to loop Slavic’s 360° shot.">
+<meta name="twitter:image" content="https://www.nabulines.com/nabuguides/assets/proof-of-hospital/social.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="750">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Proof of Hospital — How I turned a meme into a 3D game with Codex","description":"Build a 30-second browser game with ChatGPT, Codex and Three.js. Try the combo, watch Medusa’s replay and learn how to loop Slavic’s 360° shot.","url":"https://www.nabulines.com/nabuguides/articles/proof-of-hospital-en.html","inLanguage":"en","image":"https://www.nabulines.com/nabuguides/assets/proof-of-hospital/social.jpg","isPartOf":{"@type":"WebSite","name":"Nabu Guides","url":"https://www.nabulines.com/nabuguides/"},"author":{"@type":"Person","name":"Nabu","url":"https://www.nabulines.com/nabuguides/#about"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.nabulines.com/nabuguides/articles/proof-of-hospital-en.html"}}</script>
+<script src="../assets/site-move.js"></script>
+<!-- nabulines-seo:end -->
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="brand" href="../index.html">nabu<span>guides</span></a><nav class="nav" aria-label="Site"><a class="back" href="../index.html#library">All guides</a><a class="play" href="https://www.nabulines.com/proofofhospital?duo" target="_blank" rel="noopener">Play the game ↗</a></nav></div></header>
+<main>
+<section class="hero guarded-cover-hero">
+<div class="eyebrow">AI &nbsp; / &nbsp; CODEX &nbsp; / &nbsp; BUILD LOG <span>BY NABU</span></div>
+<h1 class="hero-cover-title">Proof of Hospital — How I turned a meme into a 3D game with Codex</h1>
+<figure class="guarded-cover"><img src="../assets/proof-of-hospital/cover.jpg" width="1500" height="600" alt="Proof of Hospital — From meme to 3D game. A game controller with a pulse line and a pixel heart."></figure>
+<p class="lead"><strong>The most important direction I gave Codex was to hide the bunny slippers.</strong> If you see them when the game loads, the joke is over. If one flies off halfway through a slow-motion replay, you might actually send that replay to a friend.</p>
+<nav class="jump" aria-label="In this guide"><a href="#watch">Watch the finish</a><a href="#prototype">Build the game</a><a href="#combo">Try the combo</a><a href="#replay">Film the replay</a><a href="#orbit">Make the 360°</a><a href="#kit">Get the files ↓</a></nav>
+</section>
+<article class="article">
+<section id="watch">
+<p><em>Proof of Hospital</em> started with a photo of Justin in a hospital bed. I took a playable prototype from ChatGPT into Codex, built a 3D ward around it and gave Slavic and Medusa a very specific reason to keep going after they’d already won.</p>
+<figure class="movie">
+<video id="medusa" src="../assets/proof-of-hospital/medusa-30x.mp4" controls playsinline preload="none" width="1280" height="720" poster="../assets/proof-of-hospital/medusa.jpg" aria-label="Medusa reaches a 30-hit combo and destroys the empty bed. Game sound effects, no dialogue."></video>
+<figcaption><b>Medusa · 30×</b><span>15.6 seconds · Game audio</span></figcaption>
+<div class="seeks" data-for="medusa" aria-label="Jump to a moment in the replay"><button data-sec="0">Opening</button><button data-sec="2">Name &amp; number</button><button data-sec="7.1">26× fall</button><button data-sec="11.1">30× draw</button><button data-sec="12.55">Bed blast</button></div>
+</figure>
+<p>Try it at <a href="https://www.nabulines.com/proofofhospital?duo" target="_blank" rel="noopener">nabulines.com/proofofhospital</a>. No signup or 𝕏 login. Pick a fighter, move to the bedside and alternate jab, hook and kick. The first surprise is at 26×. The second is four moves later.</p>
+</section>
+
+<section id="prototype">
+<h2>Start with the part you can play</h2>
+<p>In the photo, the blanket hides half the scene. That gave me the entire structure of the game. The opening had to look ordinary. The player had to earn a view of what was underneath.</p>
+<p>The first version already had a 30-second clock, a bed and three attacks. My character looked like a stack of black olives. That was enough to answer the first question. Could I walk into range, land a hit and tell why my combo broke?</p>
+<div class="pair stages">
+<figure><img src="../assets/proof-of-hospital/prototype.jpg" width="1440" height="810" alt="The early round with a simple rounded boxer facing a blocky hospital bed." loading="lazy"><figcaption><b>01</b> The playable handoff from ChatGPT</figcaption></figure>
+<figure><img src="../assets/proof-of-hospital/bedside.jpg" width="1280" height="720" alt="Medusa at the bedside in the finished ward with the lime combo counter in the corner." loading="lazy"><figcaption><b>02</b> Medusa in the finished game</figcaption></figure>
+</div>
+<p>I brought the working HTML, reference stills and a rough Blender room into Codex. For the next pass, I asked for one convincing view from behind the player. We built the ward, rails, sheets and lights in Three.js, with TypeScript for the game logic and Vite for local builds. The room stayed gray so the lime timer and combo were easy to find.</p>
+<p class="prompt-note">I’ve rewritten the prompts below so you can reuse them with your own characters and setting.</p>
+<details class="prompter"><summary><span>PROMPT 01</span>Prototype a 30-second round</summary><div class="codebox"><div class="codehead"><b>For ChatGPT</b><button class="copy" aria-live="polite" type="button">Copy</button></div><pre>Build a solo game I can open as one HTML file. Use simple shapes, one room and a target by the far wall. Give me 30 seconds. Move with WASD or touch. J, K and L are three different moves. Show time, range, combo and score.
+
+Ignore attack buttons pressed less than 230 ms after the last accepted move. A different move within 1,400 ms extends the combo. Repeating a move or waiting too long restarts it at one. A miss resets it to zero. Add a restart button. Test all four cases before adding art.</pre></div></details>
+<details class="prompter"><summary><span>PROMPT 02</span>Bring the prototype into Codex</summary><div class="codebox"><div class="codehead"><b>For Codex</b><button class="copy" aria-live="polite" type="button">Copy</button></div><pre>Run my attached prototype and save a screenshot of the opening view. Identify the files that own input, scoring, the scene and the camera. Keep a playable copy of this version.
+
+Rebuild one camera view in Three.js and TypeScript. Keep the grayscale room, bright lime counters and the original controls. Use the same starting position for every comparison. Show me a desktop screenshot, a phone screenshot and one short clip of a move making contact.</pre></div></details>
+</section>
+
+<section id="models">
+<h2>Two bodies, five fighters</h2>
+<p>I used Meshy T3 Preview through fal to make two base models, one for the patient and one for the fighter. Each came with a rig, the set of joints that lets you bend an elbow or turn a head. We gave the joints consistent names and wrote the moves in code. All five fighters could then share the same timing and reach.</p>
+<div class="measure">
+<div><b>55.59 MB</b><span>Two original 3D files</span></div><span class="arrow" aria-hidden="true">→</span><div><b>4.32 MB</b><span>Two game-ready GLBs</span></div><span class="saving">92% smaller</span>
+</div>
+<p>Most of the savings came from the images wrapped around the models. We resized them, encoded them as WebP and removed unused material data. Both skeletons kept all 28 joints. The game loads the finished files, so a new player never needs a fal account or an API key.</p>
+<figure class="still"><img src="../assets/proof-of-hospital/roster.jpg" width="1280" height="720" alt="The fighter picker with Medusa, her outfit options, a photo upload and the five-character roster." loading="lazy"><figcaption>Slavic, Rook, Jinx, Ghost and Medusa share the same moves. You can turn the preview to check the outfit.</figcaption></figure>
+<p>For Justin, we mapped the hospital portrait onto the head and attached the hair to the head joint. Turn the face away and the hair moves with it. I used that same turn test for the fighters.</p>
+<p><strong>Slavic had to work from the back.</strong> I wanted the pixel face from the reference, right down to the edges. We fitted it to a curved helmet and built out the fins, scales and crest. Rotate him 180° and he still looks like Slavic.</p>
+<p><strong>Medusa had to work mid-kick.</strong> We restored detail in her portrait with OpenAI image generation and used it for the face texture. Then came the wavy bob, pearl earrings, brown puffer and light denim skirt. The useful test was to pause with her knee at its highest point. That’s where we could see the shorts coming through the denim and adjust the side seam.</p>
+<p>For a custom fighter, line up the eyes in a front-facing photo. The crop maps onto the player’s existing head. On Slavic, applying it takes off the mask and jacket. The photo stays in the current tab, and it <strong>will appear in a replay you save</strong>. Use a photo you have permission to share.</p>
+<details class="prompter"><summary><span>PROMPT 03</span>Test the character from every angle</summary><div class="codebox"><div class="codehead"><b>For Codex</b><button class="copy" aria-live="polite" type="button">Copy</button></div><pre>Use a rigged character I own. Map its joints once and pose it in code. Keep the moves, reach and score identical across outfits. Start with one distinctive silhouette.
+
+Show front, side and rear views in neutral stance, guard and kick. Check the sleeve at the elbow, the hem at the raised knee and the lettering across the back. Fix clipping before adding a second character. Report the model’s download size before and after texture compression.</pre></div></details>
+</section>
+
+<section id="combo">
+<h2>The tricky bit was hit 27</h2>
+<p>At 26×, Justin falls off the bed. If the game stops listening to the controls at that moment, nobody can ever reach 30×. We locked in the winner and kept one thing open. That player gets four more moves against the empty bed.</p>
+<p>Try it here. You’re already in range. Tap the buttons or click inside the box and press <kbd>J</kbd> <kbd>K</kbd> <kbd>L</kbd>. Leave at least 230 milliseconds between moves and keep each gap under 1.4 seconds. Half a second per tap works nicely.</p>
+<iframe class="lab" title="Practise the 30-hit combo with three attacks" width="880" height="356" src="../assets/proof-of-hospital/combo-lab.html"></iframe>
+<p>Jab, hook and kick are worth 10, 15 and 20 points, multiplied by the current combo. One clean <strong>J K L</strong> earns 10 + 30 + 60 = <strong>100 points</strong>. Repeat that sequence ten times without a break and you’ll match Medusa’s <strong>7,075</strong> in the clip.</p>
+<p>Before 26×, repeating a move restarts the chain at one. Once you’ve won, repeating a move or waiting too long banks your current finish. Try stopping at 29× once. It’s a good way to catch a game that hands out the big ending too early.</p>
+</section>
+
+<section id="timing">
+<h2>Give the punchline a clock</h2>
+<p>Pressing a key starts a swing. The glove takes another 134 milliseconds to arrive. A kick takes 179. I wanted the recoil, the raised hand and the thud to agree on the instant of contact. We cut 48 short clips from CC0 recordings and varied the impacts and reactions.</p>
+<p>The fall got its own sequence. Drop the rail, pull the cover away, then let one slipper slip free 0.65 seconds into the fall. Give it a bounce and let the ears flop. The tiny delay gives your eye time to follow it.</p>
+<aside class="quote"><span>THE FIRST HIDDEN CAPTION</span><strong>DEV SOLD EVERYTHING</strong><p>We added 50 more and shuffled the deck. Draw once at the winning hit and save the caption ID. Otherwise the same fall can tell two different jokes when you export it twice.</p></aside>
+<p>The first fall also exposed a hitch. The first time the game drew the hidden outfit was also the moment everyone was watching. We rendered a frame of that pose offscreen during loading, then put the cover back before showing the room.</p>
+<details class="prompter"><summary><span>PROMPT 04</span>Keep the surprise hidden until the fall</summary><div class="codebox"><div class="codehead"><b>For Codex</b><button class="copy" aria-live="polite" type="button">Copy</button></div><pre>At 26 consecutive hits, lock the winner, start the fall and draw one caption from a shuffled list. Store its ID with the winning hit. Keep the surprise prop covered until the fall and draw it once offscreen during loading.
+
+Allow only the winner four more alternating moves on the empty bed. A repeated move, a miss or an expired window preserves the current result. At 30, trigger a separate finale. Test stopping at 25, 26 and 29, then finishing at 30. Verify that restart restores the bed and clears the effects.</pre></div></details>
+</section>
+
+<section id="replay">
+<h2>Film the same win twice</h2>
+<p>I wanted the replay to show who won. The solo game assigns a number when a new profile first plays in that browser. The opening camera starts on the face, travels about 330° and slows behind the shoulders. That gives you a beat to read <strong>MEDUSA 02</strong>.</p>
+<p>For that shot we needed a camera that could go places the gameplay camera had never been. The solution was to save enough information to perform the ending again.</p>
+<div class="steps">
+<div class="step"><h3>Remember the last 3.6 seconds</h3><p>Keep a rolling list of timestamps, position, facing direction, walk phase, move and guard. At 26×, save the contact time, side of the bed and caption ID. Keep recording through the fall and log bonus moves as they land. Copy the winner’s pose history when the replay starts.</p></div>
+<div class="step"><h3>Put the actors back in place</h3><p>For each video frame, find the two recorded poses either side of that instant. Blend their positions, pose the joints and play the fall at 30% speed. Drive the slipper, impact sounds and bed debris from the same clock.</p></div>
+<div class="step"><h3>Move the lens for each format</h3><p>Use a wide shot across the bed for landscape. For vertical, lift the camera and look down the mattress. Export at 30 fps with Mediabunny. A regular knockdown runs 11.4 seconds. The bazooka adds 4.2 seconds.</p></div>
+</div>
+<figure class="formats"><div><img src="../assets/proof-of-hospital/bonus.jpg" width="1280" height="720" alt="The 27-hit landscape replay looking across the bed." loading="lazy"><img src="../assets/proof-of-hospital/portrait.jpg" width="540" height="960" alt="The 27-hit vertical replay looking down the length of the bed." loading="lazy"></div><figcaption><b>Same instant, 7.33 seconds in.</b> Compare the wall sockets and the foot of the bed. The higher angle keeps both slippers in the vertical shot.</figcaption></figure>
+<p>The winner can save either cut. The 𝕏 button opens an editable draft with <strong>#ProofOfHospital</strong>. Attach the saved clip before posting. I kept the hashtag in one place so the video and caption always agree.</p>
+<details class="prompter"><summary><span>PROMPT 05</span>Rebuild the finish for two cameras</summary><div class="codebox"><div class="codehead"><b>For Codex</b><button class="copy" aria-live="polite" type="button">Copy</button></div><pre>Keep a rolling 3.6-second history of the fighter’s position, facing, walk phase, move, move time and guard. At 26×, store the winning contact, side and caption ID. Track poses through the fall and log bonus moves. Copy the winner’s pose history when the replay starts.
+
+Reconstruct the action at 30 frames per second. Start on the player’s face, swing behind the jacket long enough to read the name, then slow the fall to 30% speed. Use separate wide and vertical camera paths. Match the sound to each contact. Verify that both exports show the same score, joke and finish.</pre></div></details>
+</section>
+
+<section id="orbit">
+<h2>Give Slavic ten seconds of his own</h2>
+<p>Then I wanted a different shot. Just Slavic, holding the bazooka, with the camera rolling all the way around him. The exact pose I wanted already existed for a fraction of a second in the game.</p>
+<div class="orbit">
+<figure class="movie"><video id="slavic" controls playsinline loop muted preload="none" width="720" height="900" poster="../assets/proof-of-hospital/slavic.jpg" src="../assets/proof-of-hospital/slavic-360.mp4" aria-label="Silent seamless studio orbit around Slavic in his pixel mask and number 01 jacket, holding the bazooka."></video>
+<figcaption><b>Slavic · 360°</b><span>10 seconds · Silent loop</span></figcaption>
+<div class="seeks" data-for="slavic" aria-label="Inspect Slavic from different angles"><button data-sec="0">Mask</button><button data-sec="3.75">Jacket</button><button data-sec="6.25">Launcher</button><button data-sec="8.75">Return</button></div></figure>
+<div class="recipe"><h3>Hold the pose at 0.75 seconds</h3><p>The launcher fires at 0.90 seconds on its animation clock. I froze the action 0.15 seconds earlier, raised the barrel and adjusted the hands. We moved Slavic into a separate Three.js scene with a shadow on the floor.</p>
+<h3>Orbit the camera once</h3><p>Start close to the mask. Widen to the boots, pass the name and number, then rise over one shoulder. A soft fill and a rim light follow the camera. Three small breaths keep the pose alive and bring the shoulders back to their starting height.</p></div>
+</div>
+<h3>Check eight angles before rendering 600 frames</h3>
+<p>The first test looked like someone had switched on a light inside the helmet. Two of the materials were writing zero opacity in the studio render. Setting the mask and launcher to fully opaque brought their surface detail back.</p>
+<div class="pair proof">
+<figure><img src="../assets/proof-of-hospital/test-first.jpg" width="640" height="800" alt="First Slavic test with a washed-out white helmet and launcher." loading="lazy"><figcaption><b>First test</b> · Lost detail</figcaption></figure>
+<figure><img src="../assets/proof-of-hospital/test-fixed.jpg" width="640" height="800" alt="Corrected Slavic test with a green scaled helmet and black launcher." loading="lazy"><figcaption><b>Fixed</b> · Opaque surfaces</figcaption></figure>
+</div>
+<h3>Leave the duplicate frame out</h3>
+<p>Ten seconds at 60 frames per second gives you 600 pictures. Divide each frame number by 600 to get the fraction of the turn. Frame 300 is halfway around. Frame 600 lands exactly where frame zero started.</p>
+<p>We asked the browser for frames <strong>0 through 599</strong> and fed them to FFmpeg to make a 1080 × 1350 H.264 video. Including frame 600 would hold the first image for two frames every time the video loops. Watch the tip of the launcher as the clip restarts. The lighter copy on this page keeps all 600 frames at 720 × 900.</p>
+<h3>Try the camera on your own model</h3>
+<p>I put the camera path in the <a href="#kit">starter</a> with a little robot you can film. Unzip the folder, open a terminal there and run <code>npm install</code> followed by <code>npm run dev</code>. Drag the slider to check the shot, render a small preview, then swap the robot for your own posed GLB file.</p>
+<p>The starter uses Mediabunny to encode the video in the browser. If you already have a Three.js scene, this is the call you need with the included exporter.</p>
+<div class="codebox"><div class="codehead"><b>Save a turn · Three.js</b><button class="copy" aria-live="polite" type="button">Copy</button></div><pre>import { exportOrbit } from &#x27;./export-orbit.mjs&#x27;
+
+const video = await exportOrbit({
+  renderer, camera, scene, fill, rim,
+  width: 1080, height: 1350, fps: 60, seconds: 10
+})
+
+const link = document.createElement(&#x27;a&#x27;)
+link.href = URL.createObjectURL(video)
+link.download = video.type === &#x27;video/mp4&#x27; ? &#x27;turn.mp4&#x27; : &#x27;turn.webm&#x27;
+link.textContent = &#x27;Save the turn&#x27;
+document.body.append(link)</pre></div>
+<p class="fine">Use a dedicated renderer and a perspective camera. Pass the fill and rim lights if you want them to travel with the lens. Leave out <code>fill, rim</code> to keep the lights stationary.</p>
+<details class="prompter"><summary><span>PROMPT 06</span>Render a seamless character orbit</summary><div class="codebox"><div class="codehead"><b>For Codex</b><button class="copy" aria-live="polite" type="button">Copy</button></div><pre>Isolate the posed character in a Three.js studio. Hold the prop before the action triggers. Use a shadow floor, soft key, fill and rim lights. Keep the eyes, hands and prop in frame.
+
+Render a ten-second turn at 1080 × 1350 and 60 fps. Open on the face, widen to the full figure, show the name on the back and lift over one shoulder. Use the supplied slavic-orbit.mjs helper. Check eight angles and the loop seam before encoding. Output frames 0 through 599 only. Keep the final video silent.</pre></div></details>
+</section>
+
+<section id="launch">
+<h2>Open it like a stranger</h2>
+<p>I used <code>npm run build:web</code> in the game project to package the solo version as static files. Each asset got a versioned filename. I served the HTML at the game’s own path on Vercel and checked that opening the link directly loaded the characters, sounds and controls.</p>
+<p>I published the solo game at <a href="https://www.nabulines.com/proofofhospital?duo" target="_blank" rel="noopener">nabulines.com/proofofhospital</a>. By then my browser already had the files. A first-time visitor had to download about 7.8 MB.</p>
+<div class="results"><table><caption>Time until the game was ready</caption><thead><tr><th scope="col">Connection</th><th scope="col">First visit</th><th scope="col">Return visit</th></tr></thead><tbody><tr><td>Desktop</td><td>0.98–1.37 s</td><td>0.56–0.57 s</td></tr><tr><td>10 Mbps · 80 ms</td><td>6.79 s</td><td>1.12 s</td></tr><tr><td>4 Mbps · 130 ms</td><td>16.15 s</td><td>0.69 s</td></tr></tbody></table></div>
+<p class="fine">Chrome on an M3 Pro. Two desktop runs and one run per simulated connection, each with a fresh and a warm cache. The slower tests used a phone-sized window on the same computer.</p>
+<p>Sixteen seconds is more than half a round. My next pass would start with the audio file and the Medusa texture. Together they accounted for about 3.6 MB, even when I picked Slavic.</p>
+<figure class="still"><img src="../assets/proof-of-hospital/fighters.jpg" width="1200" height="630" alt="The game link card shows both Slavic and Medusa, with Justin behind them." loading="lazy"><figcaption>The two-fighter preview. I checked the actual draft in 𝕏 because the original link was still showing an older card.</figcaption></figure>
+<p>If you’re building your own version, send someone the link without explaining the controls. Watch the first round. Can they reach the target, work out why the counter reset and save the clip? That’s where I’d spend the next hour with Codex.</p>
+</section>
+
+<section class="finish" id="kit"><h2>Build your version</h2>
+<p>Start with the combo exercise and replace the slippers with a surprise that only makes sense in your world. When you show someone the replay, watch their thumb. If they drag it back to the exact frame the surprise appears, keep that bit.</p>
+<div class="actions"><a class="play" href="../assets/proof-of-hospital/starter.zip" download="Nabu-Meme-to-Game-Starter.zip">Download the starter ↓</a><a href="../assets/proof-of-hospital/prompts.txt" download="Nabu-Game-Prompts.txt">Six prompts only ↓</a></div>
+<p class="fine">The combo exercise runs offline. The optional 360° studio needs Node.js and an initial package install. The kit includes a sample robot, six prompts, a camera helper, a loop test and setup notes.</p>
+</section>
+</article>
+</main><footer>nabuguides · free practical guides · 2026</footer>
+<script>document.querySelectorAll('.seeks').forEach(row => {
+  const v = document.getElementById(row.dataset.for)
+  let active
+  row.querySelectorAll('button').forEach(b => b.addEventListener('click', () => {
+    const target = Number(b.dataset.sec)
+    active?.classList.remove('selected')
+    active = b
+    b.classList.add('selected')
+    v.pause()
+    const seek = () => {
+      if(active === b) v.currentTime = target
+    }
+    if(v.readyState) seek()
+    else {
+      v.addEventListener('loadedmetadata', seek, {once:true})
+      v.preload = 'auto'
+      v.load()
+    }
+  }))
+  v.addEventListener('play', () => {
+    active?.classList.remove('selected')
+    active = null
+    document.querySelectorAll('video').forEach(other => {if(other!==v) other.pause()})
+  })
+})
+document.querySelectorAll('.copy').forEach(b => {
+  b.addEventListener('click', async () => {
+    const pre=b.closest('.codebox').querySelector('pre')
+    try {
+      await navigator.clipboard.writeText(pre.textContent)
+      b.textContent='Copied ✓'
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(pre)
+      const selection = getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      if(document.execCommand('copy')){
+        selection.removeAllRanges()
+        b.textContent='Copied ✓'
+      }else b.textContent='Select and copy'
+    }
+    setTimeout(()=>{b.textContent='Copy'},2000)
+  })
+})
+</script>
+</body></html>
