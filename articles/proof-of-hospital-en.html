@@ -31,6 +31,28 @@ kbd{background:var(--card);border:1px solid #c7b695;box-shadow:0 2px 0 #c7b695;b
 @media(max-width:600px){.hero.guarded-cover-hero{padding-top:18px}.guarded-cover{margin:13px 0 23px}.bar{height:58px}.brand{font-size:18px}.nav .play{padding:9px 11px;font-size:13px}.nav{gap:9px}.eyebrow{font-size:10px;letter-spacing:.04em}.eyebrow span:before{width:20px}.lead{font-size:19px;line-height:1.46}.jump{gap:6px;margin-top:16px;padding-bottom:19px}.jump a{font-size:12px;padding:8px 10px}.measure{flex-wrap:wrap;gap:12px;padding:16px;justify-content:space-around}.measure b{font-size:clamp(21px,6.2vw,31px)}.measure .arrow{font-size:21px}.measure span{font-size:12px}.measure .saving{width:100%;text-align:center;padding:7px}.article .movie figcaption{font-size:12px;padding:11px 12px 9px}.movie b{font-size:14px}.seeks,.orbit .seeks{gap:6px;padding:0 12px 14px}.seeks button,.orbit .seeks button{font-size:12px;padding:8px 10px}.article .movie{border-radius:15px}.formats>div,.proof{gap:8px}.formats>div img,.proof img{border-radius:8px}.step{padding:18px 15px 18px 55px}.step::before{left:14px;top:18px;font-size:23px}.step p{font-size:15px}.step h3{font-size:19px}.quote{padding:19px}.results :is(th,td){font-size:clamp(11px,3.2vw,14px);padding:10px 7px}.finish{padding:21px 18px;margin-top:50px;box-shadow:5px 5px 0 var(--ink)}.actions{gap:13px}.actions a.play{font-size:14px}.prompter summary{font-size:15px;gap:8px;padding:14px 12px}.prompter summary span{font-size:10px}.article pre{font-size:12px;padding:15px}.article .prompter pre{font-size:15px}.article .codebox{margin-inline:0}.article .fine,.article figure figcaption{font-size:13px}.article p{line-height:1.62}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.bar,.jump,.seeks,.actions,.copy,.lab{display:none}.guarded-cover{max-width:70%;margin-inline:auto}figure,.measure,.step,.results,.codebox{break-inside:avoid}h2,h3{break-after:avoid}.article{padding:20px 0}h2{margin-top:30px}.article .movie figcaption,.article .movie b{color:#111}}
+
+/* A quiet model credit below the file sizes. */
+.model-note{margin:28px 0;border:1px solid #d9c598;border-radius:18px;overflow:hidden;background:#ffefd1}
+.model-note .measure{margin:0;border:none;background:none}
+.tool-credit{display:flex;align-items:center;gap:15px;padding:0 30px;border-top:1px solid #e5d6b8;background:#fff8e9;font-size:14px;line-height:1.3;color:#625c50}
+.article .tool-credit a{display:inline-flex;align-items:center;min-height:46px;color:#444b41;text-decoration:none;font-weight:600}
+.tool-credit svg{display:block;width:45px;height:18px}
+.tool-credit .tool-name{border-left:1px solid #d4c8ad;padding-left:15px}
+.tool-credit .tool-link{margin-left:auto;gap:7px}
+.tool-credit .tool-link span{font-size:16px;font-weight:400}
+.tool-credit .tool-link:hover{text-decoration:underline;text-underline-offset:3px}
+.tool-credit a:focus-visible{outline-offset:-3px}
+@media(max-width:790px){.tool-credit{padding-inline:19px}}
+@media(max-width:600px){.tool-credit{padding-inline:16px;gap:10px;font-size:12px}.tool-credit .tool-name{padding-left:10px}.tool-credit svg{width:40px;height:16px}.tool-credit .tool-link{gap:4px}}
+@media(max-width:420px){.tool-extra{display:none}}
+@media(max-width:350px){.tool-credit{padding-inline:11px;gap:7px}.tool-credit .tool-name{padding-left:7px}.tool-credit .tool-link{gap:3px}}
+@media(max-width:420px){
+  .model-note .measure{display:grid;grid-template-columns:1fr auto 1fr;gap:12px 5px;padding:15px 11px;text-align:center}
+  .model-note .measure b{font-size:clamp(18px,6.1vw,25px);white-space:nowrap}
+  .model-note .measure div span{font-size:clamp(10px,3.1vw,12px)}
+  .model-note .measure .saving{grid-column:1/-1}
+}
 </style>
 <!-- nabulines-seo:start -->
 <link rel="canonical" href="https://www.nabulines.com/nabuguides/articles/proof-of-hospital-en.html">
@@ -94,8 +116,15 @@ Rebuild one camera view in Three.js and TypeScript. Keep the grayscale room, bri
 <section id="models">
 <h2>Two bodies, five fighters</h2>
 <p>I used Meshy T3 Preview through fal to make two base models, one for the patient and one for the fighter. Each came with a rig, the set of joints that lets you bend an elbow or turn a head. We gave the joints consistent names and wrote the moves in code. All five fighters could then share the same timing and reach.</p>
+<div class="model-note">
 <div class="measure">
 <div><b>55.59 MB</b><span>Two original 3D files</span></div><span class="arrow" aria-hidden="true">→</span><div><b>4.32 MB</b><span>Two game-ready GLBs</span></div><span class="saving">92% smaller</span>
+</div>
+<div class="tool-credit">
+<a href="https://fal.ai/" target="_blank" rel="noopener noreferrer" aria-label="fal"><svg xmlns="http://www.w3.org/2000/svg" width="45" height="18" viewBox="0 0 120 48" fill="none" aria-hidden="true" focusable="false"><path d="M120 6.46369V41.6636C120 47.2478 119.937 47.4988 119.248 47.4988H110.724C110.034 47.4988 109.909 47.2478 109.909 41.6636V6.46369C109.909 0.879398 110.034 0.628418 110.724 0.628418H119.248C119.937 0.628418 120 0.879398 120 6.46369Z" fill="black"></path><path d="M96.0996 27.0433V25.7257C96.0996 22.5885 94.658 21.3336 92.1508 21.3336C89.7064 21.3336 88.3901 22.6512 88.014 24.9728C87.8887 25.663 87.9514 26.2277 87.5753 26.2277H79.1137C78.6122 26.2277 78.6122 26.1022 78.6122 25.663C78.6122 22.3375 81.7462 15.4355 92.6523 15.4355C100.362 15.4355 105.877 18.51 105.877 27.0433V39.5923C105.877 42.4786 107.444 46.557 107.444 47.1217C107.444 47.3727 107.256 47.4982 107.068 47.4982H97.6665C97.2278 47.4982 97.1651 47.2472 96.8517 45.6786L96.601 44.4864C96.413 43.5452 96.2876 43.2315 95.9115 43.2315C95.4101 43.2315 95.0967 44.3609 93.7178 45.6786C92.2135 47.059 90.3958 48.0001 87.2619 48.0001C82.1849 48.0001 77.6094 45.1139 77.6094 38.8394C77.6094 31.812 83.0624 28.8002 91.148 28.4865C95.3474 28.2982 96.0996 28.7375 96.0996 27.0433ZM96.0996 36.1414V34.8865C96.0996 33.6316 95.7862 33.2551 94.7206 33.3178L92.4015 33.4433C89.4556 33.6316 87.7006 35.1374 87.7006 37.961C87.7006 40.7217 89.2049 42.1021 91.3987 42.1021C93.8431 42.1021 96.0996 39.8433 96.0996 36.1414Z" fill="black"></path><path d="M60.5508 23.6548C60.5508 22.4627 60.0493 22.3372 57.7302 22.3372H56.602C56.1633 22.3372 56.1006 22.0234 56.1006 19.4509V19.0117C56.1006 16.4392 56.1633 16.1882 56.602 16.1882H57.9183C60.2374 16.1882 60.5508 15.9999 60.5508 14.8705V10.9804C60.5508 3.6392 64.2488 0 71.3942 0C74.2147 0 76.1578 0.439212 76.4712 0.627448C76.5965 0.752936 76.5965 0.941172 76.5965 3.26273V4.07842C76.5965 6.46272 76.5965 7.02742 76.4085 7.02742C76.2204 7.02742 75.3429 6.46272 73.8386 6.46272C71.8329 6.46272 70.5794 7.46664 70.5794 10.9804V14.8705C70.5794 15.9999 71.0181 16.1882 73.8386 16.1882H76.6592C77.2233 16.1882 77.2233 16.4392 77.2233 19.0117V19.4509C77.2233 22.0234 77.1606 22.3372 76.7219 22.3372H73.8386C71.0181 22.3372 70.5794 22.4627 70.5794 23.6548V41.6626C70.5794 47.2469 70.3913 47.4979 69.8899 47.4979H61.1776C60.6761 47.4979 60.5508 47.2469 60.5508 41.6626V23.6548Z" fill="black"></path><path d="M30.1572 0.740234C30.9673 0.740234 31.6167 1.39887 31.6943 2.20508C32.3852 9.39826 38.1101 15.1235 45.3037 15.8145C46.1101 15.8919 46.7693 16.5406 46.7695 17.3506V30.8955C46.7695 31.7057 46.1102 32.3552 45.3037 32.4326C38.1102 33.1235 32.3853 38.848 31.6943 46.041C31.6169 46.8474 30.9674 47.5068 30.1572 47.5068H16.6123C15.8021 47.5068 15.1526 46.8474 15.0752 46.041C14.3842 38.8479 8.6585 33.1234 1.46484 32.4326C0.658559 32.355 0 31.7055 0 30.8955V17.3506C0.000233303 16.5408 0.658715 15.8921 1.46484 15.8145C8.65857 15.1236 14.3843 9.39832 15.0752 2.20508C15.1529 1.39888 15.8023 0.740234 16.6123 0.740234H30.1572ZM23.4648 9.99512C15.6919 9.99512 9.39062 16.3029 9.39062 24.084C9.39072 31.865 15.692 38.1729 23.4648 38.1729C31.2375 38.1726 37.538 31.8649 37.5381 24.084C37.5381 16.303 31.2375 9.99535 23.4648 9.99512Z" fill="black"></path></svg></a>
+<span class="tool-name">3D <span class="tool-extra">character </span>models</span>
+<a class="tool-link" href="https://fal.ai/models/fal-ai/meshy/t3-preview/text-to-3d" target="_blank" rel="noopener noreferrer">Meshy T3 Preview <span aria-hidden="true">↗</span></a>
+</div>
 </div>
 <p>Most of the savings came from the images wrapped around the models. We resized them, encoded them as WebP and removed unused material data. Both skeletons kept all 28 joints. The game loads the finished files, so a new player never needs a fal account or an API key.</p>
 <figure class="still"><img src="../assets/proof-of-hospital/roster.jpg" width="1280" height="720" alt="The fighter picker with Medusa, her outfit options, a photo upload and the five-character roster." loading="lazy"><figcaption>Slavic, Rook, Jinx, Ghost and Medusa share the same moves. You can turn the preview to check the outfit.</figcaption></figure>
