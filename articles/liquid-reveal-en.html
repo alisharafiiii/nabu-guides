@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f0e5">
+<title>Liquid Reveal — Build the Nabulines cyborg homepage | nabuguides</title>
+<meta name="description" content="Turn two portraits into a liquid metal reveal. Try the effect, copy the Midjourney prompts and download a working starter for your own site.">
+
+<link rel="stylesheet" href="../assets/guarded-agent/cover.css">
+<link rel="stylesheet" href="../assets/pressure-points/article.css">
+<style>:root{--night:#10392e;--gold:#f0b539}body{line-height:1.72}strong,b{color:var(--ink)}
+.bar{height:64px}.bar-in{width:min(1120px,calc(100% - 32px))}.brand{font-size:21px;letter-spacing:-.04em}.brand span{color:#b97c00}.nav{gap:20px}.nav .back{font-weight:650}
+.nav a.play,.actions a.play{display:inline-flex;align-items:center;justify-content:center;border:1.6px solid var(--ink);font-size:14px;font-weight:830;color:var(--ink);background:var(--gold);box-shadow:2px 3px 0 var(--ink);line-height:1.25;padding:10px 16px;border-radius:12px;text-decoration:none}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.08em;color:#795415}.eyebrow span{display:flex;gap:12px;align-items:center;color:#635e54}.eyebrow span:before{content:"";height:1px;width:44px;background:var(--line)}
+.hero.guarded-cover-hero{padding-top:28px}.guarded-cover{margin:16px 0 32px}.lead{font-size:clamp(20px,2vw,26px);line-height:1.48;letter-spacing:-.018em;max-width:950px;text-wrap:pretty}.lead strong{font-weight:850}
+.jump,.actions,.seeks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.jump{margin:24px 0 0;padding-bottom:27px;border-bottom:1px solid #d4c7b1}.jump a,.seeks button{font:750 14px/1.2 system-ui,sans-serif;cursor:pointer;border:1px solid #c4b9a5;padding:9px 14px;border-radius:22px;background:var(--card);text-decoration:none}
+.jump a:hover,.actions .play:hover,.nav .play:hover,.seeks button:hover,.seeks button:focus-visible{background:#ffdf87;color:var(--ink)}:focus-visible{outline:3px solid #996618;outline-offset:3px}
+.article{max-width:872px;padding:38px 0 90px}.article p{color:#3f3a32;text-wrap:pretty}.article>section>p{max-width:785px}.article a{text-underline-offset:4px;color:var(--night)}h2{font-size:clamp(32px,4.25vw,46px);font-weight:880;letter-spacing:-.048em;margin-top:72px;line-height:1.1;text-wrap:balance}h3{font-size:23px;letter-spacing:-.025em;text-wrap:pretty}
+figure{margin:0}.article .movie,.article .still,.pair,.formats,.measure,.orbit,.quote,.lab,.results{margin:28px 0}.article img,video{display:block;width:100%;height:auto;object-fit:contain}.article figure figcaption,.article .fine{font-size:14px;color:#655d51;line-height:1.5;margin-top:10px}.article .movie{background:#191a16;border-radius:21px;overflow:hidden;color:var(--paper);box-shadow:0 6px 0 #ded3c1}.movie video{background:#151514}.article .movie figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;margin:0;padding:14px 20px 10px;color:#dcd5c6;font-size:13px}.movie b{color:var(--card);font-size:16px}
+.pair,.formats>div,.orbit{display:grid;grid-template-columns:1fr 1fr;gap:16px}.article .pair img,.still img,.formats img{border-radius:16px}.pair b{color:#835706}.stages b{margin-right:7px}
+.article .prompt-note{font-size:16px;font-style:italic;line-height:1.55}.prompter{margin:12px 0;background:var(--card);border-radius:14px;border:1px solid #cbbda6;overflow:hidden}.prompter summary{display:flex;align-items:center;cursor:pointer;padding:15px 18px;line-height:1.35;font-size:16px;font-weight:750;gap:16px;list-style:none}.prompter summary::-webkit-details-marker{display:none}.prompter summary span{color:#835909;flex:none;letter-spacing:.06em;font-weight:900;font-size:12px}.prompter summary:after{content:"+";font-size:23px;font-weight:500;margin-left:auto;line-height:1}.prompter[open] summary{background:#f7e6ba}.prompter[open] summary:after{content:"−"}.prompter .codebox{border-radius:0;border:0;margin:0}.prompter summary:hover{background:#f8ebcf}.article .codehead{padding:11px 18px}.copy{font-size:13px;padding:8px 14px;min-width:88px}.article pre{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:19px 21px 23px}.prompter pre{font:16px/1.55 system-ui,sans-serif}
+.quote{border-left:6px solid var(--gold);padding:24px 28px;background:var(--night);border-radius:0 19px 19px 0}.quote span{font-size:12px;color:#ffd068;font-weight:850;letter-spacing:.08em}.quote strong{display:block;color:var(--card);font-style:italic;font-size:clamp(26px,4.7vw,48px);line-height:1.15;letter-spacing:-.045em;font-weight:950;margin:5px 0 12px}.article .quote p{color:#fffaee;font-size:16px;margin:0;line-height:1.6}
+.finish{padding:32px 34px;background:#fae8b9}.finish h2{font-size:clamp(29px,3.8vw,39px)}.actions{gap:20px}.actions a{font-size:15px;font-weight:750}.actions a.play{font-size:16px;padding:13px 18px;box-shadow:3px 3px 0 var(--ink)}.article .finish .fine{margin:21px 0 0;color:#554c3b}
+@media(max-width:790px){.measure{padding:19px;gap:20px}.measure .saving{font-size:13px}.orbit{grid-template-columns:1fr;gap:26px}.orbit .movie{width:min(420px,100%);margin:auto}.recipe p{font-size:16px}.recipe h3{font-size:21px}.pair.stages{grid-template-columns:1fr}.article{padding-top:28px}h2{margin-top:54px}}
+@media(max-width:600px){.hero.guarded-cover-hero{padding-top:18px}.guarded-cover{margin:13px 0 23px}.bar{height:58px}.brand{font-size:18px}.nav .play{padding:9px 11px;font-size:13px}.nav{gap:9px}.eyebrow{font-size:10px;letter-spacing:.04em}.eyebrow span:before{width:20px}.lead{font-size:19px;line-height:1.46}.jump{gap:6px;margin-top:16px;padding-bottom:19px}.jump a{font-size:12px;padding:8px 10px}.measure{flex-wrap:wrap;gap:12px;padding:16px;justify-content:space-around}.measure b{font-size:clamp(21px,6.2vw,31px)}.measure .arrow{font-size:21px}.measure span{font-size:12px}.measure .saving{width:100%;text-align:center;padding:7px}.article .movie figcaption{font-size:12px;padding:11px 12px 9px}.movie b{font-size:14px}.seeks,.orbit .seeks{gap:6px;padding:0 12px 14px}.seeks button,.orbit .seeks button{font-size:12px;padding:8px 10px}.article .movie{border-radius:15px}.formats>div,.proof{gap:8px}.formats>div img,.proof img{border-radius:8px}.step{padding:18px 15px 18px 55px}.step::before{left:14px;top:18px;font-size:23px}.step p{font-size:15px}.step h3{font-size:19px}.quote{padding:19px}.results :is(th,td){font-size:clamp(11px,3.2vw,14px);padding:10px 7px}.finish{padding:21px 18px;margin-top:50px;box-shadow:5px 5px 0 var(--ink)}.actions{gap:13px}.actions a.play{font-size:14px}.prompter summary{font-size:15px;gap:8px;padding:14px 12px}.prompter summary span{font-size:10px}.article pre{font-size:12px;padding:15px}.article .prompter pre{font-size:15px}.article .codebox{margin-inline:0}.article .fine,.article figure figcaption{font-size:13px}.article p{line-height:1.62}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.jump,.seeks,.actions,.copy,.lab{display:none}.guarded-cover{max-width:70%;margin-inline:auto}figure,.measure,.step,.results,.codebox{break-inside:avoid}h2,h3{break-after:avoid}.article{padding:20px 0}h2{margin-top:30px}.article .movie figcaption,.article .movie b{color:#111}}
+
+.flow-demo{display:block;border:0;border-radius:17px;width:100%;height:calc(min(100cqw,850px) / 1.55 + 112px);background:#10382d}.demo-wrap{container-type:inline-size;margin:26px 0}.article section{scroll-margin-top:84px}.article .pair img{width:100%;display:block}.article .actions{margin-block:20px}.article pre{white-space:pre-wrap;overflow-wrap:anywhere}.article .pair{grid-template-columns:1fr 1fr}.article figcaption{font-size:14px} @media(max-width:480px){.nav .play{font-size:12px;padding:8px}.bar-in{width:calc(100% - 20px)}.nav .back{font-size:12px}.brand{font-size:16px}.article .pair{gap:8px}}
+</style>
+<!-- nabulines-seo:start -->
+<link rel="canonical" href="https://www.nabulines.com/nabuguides/articles/liquid-reveal-en.html">
+<meta property="og:site_name" content="Nabu Guides">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Liquid Reveal — Build the Nabulines cyborg homepage">
+<meta property="og:description" content="Turn two portraits into a liquid metal reveal. Try the effect, copy the Midjourney prompts and download a working starter for your own site.">
+<meta property="og:url" content="https://www.nabulines.com/nabuguides/articles/liquid-reveal-en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.nabulines.com/nabuguides/assets/liquid-reveal/social.jpg">
+<meta property="og:image:alt" content="Liquid Reveal — Build the Nabulines cyborg homepage">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Liquid Reveal — Build the Nabulines cyborg homepage">
+<meta name="twitter:description" content="Turn two portraits into a liquid metal reveal. Try the effect, copy the Midjourney prompts and download a working starter for your own site.">
+<meta name="twitter:image" content="https://www.nabulines.com/nabuguides/assets/liquid-reveal/social.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="750">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Liquid Reveal — Build the Nabulines cyborg homepage","description":"Turn two portraits into a liquid metal reveal. Try the effect, copy the Midjourney prompts and download a working starter for your own site.","url":"https://www.nabulines.com/nabuguides/articles/liquid-reveal-en.html","inLanguage":"en","image":"https://www.nabulines.com/nabuguides/assets/liquid-reveal/social.jpg","isPartOf":{"@type":"WebSite","name":"Nabu Guides","url":"https://www.nabulines.com/nabuguides/"},"author":{"@type":"Person","name":"Nabu","url":"https://www.nabulines.com/nabuguides/#about"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.nabulines.com/nabuguides/articles/liquid-reveal-en.html"}}</script>
+<script src="../assets/site-move.js"></script>
+<!-- nabulines-seo:end -->
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="brand" href="../index.html">nabu<span>guides</span></a><nav class="nav" aria-label="Site"><a class="back" href="../index.html#library">All guides</a><a class="play" href="https://www.nabulines.com/" target="_blank" rel="noopener">Try the homepage</a></nav></div></header>
+<main>
+<section class="hero guarded-cover-hero">
+<div class="eyebrow">AI &nbsp; / &nbsp; MIDJOURNEY &nbsp; / &nbsp; WEBGL <span>BY NABU</span></div>
+<h1 class="hero-cover-title">Liquid Reveal — Build the Nabulines cyborg homepage</h1>
+<figure class="guarded-cover"><img src="../assets/liquid-reveal/cover.jpg" width="1500" height="600" alt="Liquid Reveal — Part creator. Part machine. A face with glasses on one side and a mechanical eye on the other."></figure>
+
+<p class="lead"><strong>Watch my left eye.</strong> Move the cursor across my glasses and a red lens lights up under the glass. If that lens sits a little too high, you see two faces. Get it in the right place and it feels like you’ve found something under my skin.</p>
+<nav class="jump" aria-label="In this guide"><a href="#demo">Try it</a><a href="#photos">Get the prompts</a><a href="#eyes">Line up the eyes</a><a href="#motion">Make it flow</a><a href="#kit">Download ↓</a></nav>
+</section>
+<article class="article">
+<section id="demo">
+<figure class="movie"><video controls playsinline preload="none" width="960" height="600" poster="../assets/liquid-reveal/still.jpg" src="../assets/liquid-reveal/reveal.mp4" aria-label="The cursor reveals a robot under the portrait, expands it and releases it."></video><figcaption><b>The Nabulines homepage</b><span>10 seconds · Silent · Slowed down for the hold and release</span></figcaption></figure>
+<p><strong>What costs money?</strong> I used a paid Midjourney plan for the portraits. If you already have two images, you can do the rest for free with <a href="https://www.photopea.com/">Photopea</a>, a text editor and a browser. The effect runs on your device. There’s no video generation bill when someone moves their mouse.</p>
+<h2>Try it on my face</h2>
+<p>Move slowly across the glasses. Now sweep sideways and stop. The tail catches up with your cursor. Hold still with the button pressed to fill the frame. On a phone, press and hold without scrolling.</p>
+<div class="demo-wrap"><iframe class="flow-demo" title="Interactive portrait with liquid reveal, alignment overlay and machine view" src="../assets/liquid-reveal/demo.html" loading="lazy"></iframe></div>
+<p>This is the smaller Canvas version you can download. The <a href="https://www.nabulines.com/">live homepage</a> also bends light around the edge and lets you scroll through the transition. Try both and watch what happens to the glasses.</p>
+<div class="actions"><a class="play" download href="../assets/liquid-reveal/starter.zip">Get the starter ↓</a><a href="#eyes">I already have my images →</a></div>
+</section>
+<section id="photos"><h2>01 &nbsp; Make the pair</h2>
+<p>I started with my black-and-white profile photo in round glasses. I attached it in Midjourney and chose <strong>Edit with prompt</strong>. Keep the features people know you by. Swap my glasses, beard and tied hair for your own details before you run the first prompt.</p>
+<figure class="pair"><div><img src="../assets/liquid-reveal/human.webp" loading="lazy" width="940" height="940" alt="Smiling portrait with round glasses and a white background"><figcaption>01 &nbsp; Human · soft daylight</figcaption></div><div><img src="../assets/liquid-reveal/machine.webp" loading="lazy" width="940" height="940" alt="Steel robot with two recessed red lenses on black"><figcaption>02 &nbsp; Machine · hard reflections</figcaption></div></figure>
+<p>These are the two finished images. For the robot I wanted the forehead to catch a long reflection while the eye sockets stayed dark. Naming the materials and specifying where the light came from gave me a much clearer target than asking for “more detail.”</p>
+<details class="prompter"><summary><span>PROMPT 01</span>My profile photo</summary><div class="codebox"><div class="codehead"><b>Midjourney · attach your photo</b><button type="button" class="copy" aria-live="polite">Copy</button></div><pre>Reframe and colorize this exact photograph. Preserve the man’s identity, age, facial proportions, long nose, characteristic warm slight smile, natural full black beard and moustache, high tied curly dark hair with loose spirals. Keep his exact small round black glasses with a fine arched second bridge, silver studs and lightly smoked lenses, brown eyes visible looking straight into the lens. Eye-level, head upright, chin level, shoulders squared to camera. Pull back to a centered mid-chest studio portrait, both outer shoulders fully in frame, clear white space above every curl. Plain black cotton crewneck T-shirt against a seamless pure white background. Natural warm olive skin, subtle pores, individual beard hairs and stray curls, soft directional daylight from camera left with gentle fill on the other cheek. True-to-life unretouched editorial color photograph, 85mm lens at f/5.6. --ar 1:1 --v 9 --raw --s 10 --hd</pre></div></details>
+<details class="prompter"><summary><span>PROMPT 02</span>The steel portrait</summary><div class="codebox"><div class="codehead"><b>Midjourney</b><button type="button" class="copy" aria-live="polite">Copy</button></div><pre>Front-facing studio portrait of a modern T-800 inspired cinematic robot endoskeleton, real full-scale animatronic prop. Perfect bilateral symmetry, anatomically accurate masculine skull, broad uninterrupted titanium forehead, heavy sculpted orbital rims, two incandescent red optical cores buried deep inside dark rectangular sockets, short interlocking steel teeth clenched together, square chin flanked by diagonal polished hydraulic jaw pistons. Open precision engineered neck and shoulder mechanisms. Matte black ceramic, satin steel, smoked sapphire glass and mirror polished bevels. Hyper detailed concentric optical elements, microscopic milling striations, tiny scratches in the brushed finish, light catching individual braided steel tendons. Controlled icy white strip reflections from camera left, warm edge light from right, deep black seamless studio background. Complete head with space above crown, shoulders in frame, centered at eye level, 85mm f/8, sharp industrial macro photography --ar 1:1 --v 9 --raw --hd --s 95 --chaos 12 --no goggles, hair, beard, clothing, weapons, lettering, illustration</pre></div></details>
+
+<p class="prompt-note">These are the saved prompts from the build. If your Midjourney version rejects a setting, remove the model and HD flags and choose the available quality setting in the interface.</p>
+<p>Pick the robot with the closest eye spacing and camera angle. A gorgeous three-quarter view is a bad match for a straight-on selfie. Keep the entire head in frame and leave room around the shoulders for cropping.</p></section>
+<section id="eyes"><h2>02 &nbsp; Make the eyes stay put</h2>
+<p>Go back to the <a href="#demo">demo</a> and select <strong>50% overlay</strong>. Notice how the red optics sit inside the glasses even though the skull and hair have completely different outlines. That’s the alignment test.</p>
+<ol><li>Open the human portrait in Photopea. Crop it square, then choose <strong>File → Open &amp; Place</strong> to put the machine on a second layer.</li>
+<li>Set the machine layer to 50% opacity. Move its first lens over the corresponding pupil. Rotate until the line through both eyes follows the same slope in both images.</li>
+<li>Scale uniformly. If the human pupils are 300 pixels apart and the robot lenses are 250 pixels apart, scale the robot to <strong>300 ÷ 250 = 120%</strong>. Recenter both eyes after scaling.</li>
+<li>Return to 100% opacity. Blink the top layer on and off. If the eyes stay put but the chin jumps sideways, choose a closer head angle before spending time on the effect.</li>
+<li>Export the visible machine layer at full opacity, then hide it and export the human. Keep the canvas fixed for both. Use <strong>File → Export As → WebP</strong> and name them <code>machine.webp</code> and <code>human.webp</code>.</li></ol>
+<div class="quote"><span>THE FIVE-SECOND CHECK</span><strong>Cover the hair and jaw with your hands and flip between the portraits. If your gaze has to move, the eyes are still off.</strong></div>
+</section>
+<section id="motion"><h2>03 &nbsp; Give the cursor some weight</h2>
+<p>The browser draws the human first. A moving window reveals the same coordinates in the robot image. One perfect circle feels like a flashlight. I used <strong>12 overlapping shapes</strong> instead. The first follows the pointer. Each smaller one chases the one ahead of it.</p>
+<p>To tune the starter, open <code>demo.html</code> in a text editor and search for these three numbers. Change one, save, then reload the page.</p>
+<ul><li><strong>53 ms · Tail.</strong> Each point closes part of the gap on every frame. Try 85 for a longer trail or 35 for a tighter one.</li>
+<li><strong>870 ms · Hold.</strong> The first 12% of the hold gives you about a tenth of a second to click without flooding the screen. After that the reveal grows to the farthest corner.</li>
+<li><strong>520 ms · Release.</strong> The pool shrinks faster than it expands. Try 800 if you want it to linger.</li></ul>
+<p>On the production site, a WebGL shader blends the distances to the shapes so they meet smoothly. It bends the image by up to eight pixels inside a narrow 13-pixel rim. That’s why the metal seems wet while the face inside the pool stays sharp.</p>
+<h3>Take it from the demo to your site</h3>
+<p>For a simple embed, put the three demo files together under <code>/reveal/</code> on your site and paste this where you want the interactive example.</p>
+<div class="codebox"><div class="codehead"><b>HTML</b><button type="button" class="copy" aria-live="polite">Copy</button></div><pre>&lt;div style="container-type:inline-size;max-width:850px;margin:auto"&gt;
+  &lt;iframe src="/reveal/demo.html" title="Interactive portrait"
+    style="display:block;border:0;width:100%;height:calc(100cqw / 1.55 + 112px)"&gt;&lt;/iframe&gt;
+&lt;/div&gt;</pre></div>
+<p>For the full-screen version, give your coding assistant the starter and the two aligned exports. Here’s a reusable brief based on the production code.</p>
+<details class="prompter"><summary><span>PROMPT 03</span>Build a full-screen hero</summary><div class="codebox"><div class="codehead"><b>Codex · adaptation brief</b><button type="button" class="copy" aria-live="polite">Copy</button></div><pre>Replace only my homepage hero. Keep existing navigation, links and sections working. Use the supplied human.webp and machine.webp at identical scale and crop. Use a sticky 100svh canvas inside a 224svh section. Start on human. Mix the two textures with a WebGL fragment shader. Merge 12 tapering circles with a smooth minimum. Follow the pointer with the first circle and ease the others toward their predecessors using 1 - exp(-dt/53), with dt in milliseconds. Give the boundary a slow ripple, a thin directional highlight and at most 8px refraction within 13px of the edge. Keep the interior sharp.
+On hold, grow to the farthest corner over 870ms with a 12% dead zone. Shrink over 520ms on release or cancel. Let vertical scrolling reveal the machine without trapping touch scrolling. Keep the headline and controls as accessible HTML. Add a keyboard-operable view switch, use the Canvas demo if WebGL fails and a static switch for reduced motion. Stop rendering offscreen. Test on desktop and narrow phones. Show me a preview before publishing.</pre></div></details>
+
+</section>
+<section id="kit" class="finish"><h2>Try your own pair</h2><p>Unzip the folder and open <strong>demo.html</strong> first. Once you’ve seen my pair working, replace both WebP files with yours and reload. Use the overlay to check the eyes, then press near a corner to test the longest possible reveal.</p>
+<div class="actions"><a class="play" download href="../assets/liquid-reveal/starter.zip">Download starter ZIP ↓</a><a href="https://www.nabulines.com/">Try the original</a></div></section>
+</article></main><footer>nabuguides · free practical guides · 2026</footer>
+<script>document.querySelectorAll('.copy').forEach(b => {
+  b.addEventListener('click', async () => {
+    const pre=b.closest('.codebox').querySelector('pre')
+    try {
+      await navigator.clipboard.writeText(pre.textContent)
+      b.textContent='Copied ✓'
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(pre)
+      const selection = getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      if(document.execCommand('copy')){
+        selection.removeAllRanges()
+        b.textContent='Copied ✓'
+      }else b.textContent='Select and copy'
+    }
+    setTimeout(()=>{b.textContent='Copy'},2000)
+  })
+})
+</script>
+</body></html>
