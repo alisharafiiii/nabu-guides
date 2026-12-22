@@ -2,12 +2,12 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Liquid Reveal · Nabu Guides</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#10382d;color:#fff9e8;font:15px system-ui;text-align:center}main{max-width:850px;margin:auto}canvas{display:block;width:100%;aspect-ratio:1.55;cursor:crosshair;touch-action:pan-y pinch-zoom;background:#f8f7f1}nav{display:flex;justify-content:center;gap:7px;padding:12px 4px 0}button{border:1px solid #ffffff59;color:inherit;background:transparent;border-radius:22px;font:bold clamp(12px,3.4vw,15px) system-ui;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{background:#ffcc57;color:#112b23}p{font-size:clamp(12px,3.5vw,15px);margin:10px 8px 16px}
+*{box-sizing:border-box}body{margin:0;background:#10382d;color:#fff9e8;font:15px system-ui;text-align:center}main{max-width:850px;margin:auto}canvas{display:block;width:100%;aspect-ratio:1.55;cursor:crosshair;touch-action:pinch-zoom;user-select:none;-webkit-touch-callout:none;background:#f8f7f1}nav{display:flex;justify-content:center;gap:7px;padding:12px 4px 0}button{border:1px solid #ffffff59;color:inherit;background:transparent;border-radius:22px;font:bold clamp(12px,3.4vw,15px) system-ui;padding:8px 12px;cursor:pointer}button[aria-pressed=true]{background:#ffcc57;color:#112b23}p{font-size:clamp(12px,3.5vw,15px);margin:10px 8px 16px}
 </style>
 <main>
 <canvas width="930" height="600" aria-label="Human and robot portrait comparison"></canvas>
 <nav aria-label="Preview mode"><button aria-pressed="true">Liquid</button><button aria-pressed="false">50% overlay</button><button aria-pressed="false">Machine</button></nav>
-<p role="status">Move over the face or press and hold. Release to return.</p>
+<p role="status">Drag to explore. Hold still to reveal. Lift to return.</p>
 </main>
 <script>
 const canvas=document.querySelector('canvas'),ctx=canvas.getContext('2d')
@@ -19,7 +19,10 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)')
 const trail=Array.from({length:12},()=>({x:465,y:240}))
 let x=465,y=240,mode=0,active=false,held=false,press=0,radius=0,last=0,raf=0
 const start=()=>{if(!raf)raf=requestAnimationFrame(draw)}
+let startX=0,startY=0
 function move(e){
+  if(!e.isPrimary)return
+  if(e.pointerType==='touch'&&Math.hypot(e.clientX-startX,e.clientY-startY)>10)held=false
   const rect=canvas.getBoundingClientRect()
   x=(e.clientX-rect.left)*930/rect.width
   y=(e.clientY-rect.top)*600/rect.height
@@ -29,13 +32,13 @@ function move(e){
 }
 function leave(){active=held=false;start()}
 canvas.onpointermove=move
-canvas.onpointerdown=e=>{move(e);held=true}
+canvas.onpointerdown=e=>{if(!e.isPrimary)return;startX=e.clientX;startY=e.clientY;move(e);held=true}
 canvas.onpointerleave=canvas.onpointercancel=window.onblur=leave
 window.onpointerup=e=>{held=false;if(e.pointerType!=='mouse')leave()}
 buttons.forEach((button,i)=>button.onclick=()=>{
   mode=i
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
-  document.querySelector('p').textContent=['Move over the face or press and hold. Release to return.','Look at the pupils. Each red light should sit inside a lens.','Choose Liquid to return to the portrait.'][mode]
+  document.querySelector('p').textContent=['Drag to explore. Hold still to reveal. Lift to return.','Look at the pupils. Each red light should sit inside a lens.','Choose Liquid to return to the portrait.'][mode]
   radius=press=0
   leave()
 })
