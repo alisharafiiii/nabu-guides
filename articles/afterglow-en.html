@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f0e5">
+<title>Afterglow — Build an interactive stadium seat preview | nabuguides</title>
+<meta name="description" content="Fly into three concert sections, pick a row and compare the view. Get the Blender scene, Midjourney prompt and working seat picker.">
+
+<link rel="stylesheet" href="../assets/guarded-agent/cover.css">
+<link rel="stylesheet" href="../assets/pressure-points/article.css">
+<style>:root{--night:#10392e;--gold:#f0b539}body{line-height:1.72}strong,b{color:var(--ink)}
+.bar{height:64px}.bar-in{width:min(1120px,calc(100% - 32px))}.brand{font-size:21px;letter-spacing:-.04em}.brand span{color:#b97c00}.nav{gap:20px}.nav .back{font-weight:650}
+.nav a.play,.actions a.play{display:inline-flex;align-items:center;justify-content:center;border:1.6px solid var(--ink);font-size:14px;font-weight:830;color:var(--ink);background:var(--gold);box-shadow:2px 3px 0 var(--ink);line-height:1.25;padding:10px 16px;border-radius:12px;text-decoration:none}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.08em;color:#795415}.eyebrow span{display:flex;gap:12px;align-items:center;color:#635e54}.eyebrow span:before{content:"";height:1px;width:44px;background:var(--line)}
+.hero.guarded-cover-hero{padding-top:28px}.guarded-cover{margin:16px 0 32px}.lead{font-size:clamp(20px,2vw,26px);line-height:1.48;letter-spacing:-.018em;max-width:950px;text-wrap:pretty}.lead strong{font-weight:850}
+.jump,.actions,.seeks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.jump{margin:24px 0 0;padding-bottom:27px;border-bottom:1px solid #d4c7b1}.jump a,.seeks button{font:750 14px/1.2 system-ui,sans-serif;cursor:pointer;border:1px solid #c4b9a5;padding:9px 14px;border-radius:22px;background:var(--card);text-decoration:none}
+.jump a:hover,.actions .play:hover,.nav .play:hover,.seeks button:hover,.seeks button:focus-visible{background:#ffdf87;color:var(--ink)}:focus-visible{outline:3px solid #996618;outline-offset:3px}
+.article{max-width:872px;padding:38px 0 90px}.article p{color:#3f3a32;text-wrap:pretty}.article>section>p{max-width:785px}.article a{text-underline-offset:4px;color:var(--night)}h2{font-size:clamp(32px,4.25vw,46px);font-weight:880;letter-spacing:-.048em;margin-top:72px;line-height:1.1;text-wrap:balance}h3{font-size:23px;letter-spacing:-.025em;text-wrap:pretty}
+figure{margin:0}.article .movie,.article .still,.pair,.formats,.measure,.orbit,.quote,.lab,.results{margin:28px 0}.article img,video{display:block;width:100%;height:auto;object-fit:contain}.article figure figcaption,.article .fine{font-size:14px;color:#655d51;line-height:1.5;margin-top:10px}.article .movie{background:#191a16;border-radius:21px;overflow:hidden;color:var(--paper);box-shadow:0 6px 0 #ded3c1}.movie video{background:#151514}.article .movie figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;margin:0;padding:14px 20px 10px;color:#dcd5c6;font-size:13px}.movie b{color:var(--card);font-size:16px}
+.pair,.formats>div,.orbit{display:grid;grid-template-columns:1fr 1fr;gap:16px}.article .pair img,.still img,.formats img{border-radius:16px}.pair b{color:#835706}.stages b{margin-right:7px}
+.article .prompt-note{font-size:16px;font-style:italic;line-height:1.55}.prompter{margin:12px 0;background:var(--card);border-radius:14px;border:1px solid #cbbda6;overflow:hidden}.prompter summary{display:flex;align-items:center;cursor:pointer;padding:15px 18px;line-height:1.35;font-size:16px;font-weight:750;gap:16px;list-style:none}.prompter summary::-webkit-details-marker{display:none}.prompter summary span{color:#835909;flex:none;letter-spacing:.06em;font-weight:900;font-size:12px}.prompter summary:after{content:"+";font-size:23px;font-weight:500;margin-left:auto;line-height:1}.prompter[open] summary{background:#f7e6ba}.prompter[open] summary:after{content:"−"}.prompter .codebox{border-radius:0;border:0;margin:0}.prompter summary:hover{background:#f8ebcf}.article .codehead{padding:11px 18px}.copy{font-size:13px;padding:8px 14px;min-width:88px}.article pre{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:19px 21px 23px}.prompter pre{font:16px/1.55 system-ui,sans-serif}
+.quote{border-left:6px solid var(--gold);padding:24px 28px;background:var(--night);border-radius:0 19px 19px 0}.quote span{font-size:12px;color:#ffd068;font-weight:850;letter-spacing:.08em}.quote strong{display:block;color:var(--card);font-style:italic;font-size:clamp(26px,4.7vw,48px);line-height:1.15;letter-spacing:-.045em;font-weight:950;margin:5px 0 12px}.article .quote p{color:#fffaee;font-size:16px;margin:0;line-height:1.6}
+.finish{padding:32px 34px;background:#fae8b9}.finish h2{font-size:clamp(29px,3.8vw,39px)}.actions{gap:20px}.actions a{font-size:15px;font-weight:750}.actions a.play{font-size:16px;padding:13px 18px;box-shadow:3px 3px 0 var(--ink)}.article .finish .fine{margin:21px 0 0;color:#554c3b}
+@media(max-width:790px){.measure{padding:19px;gap:20px}.measure .saving{font-size:13px}.orbit{grid-template-columns:1fr;gap:26px}.orbit .movie{width:min(420px,100%);margin:auto}.recipe p{font-size:16px}.recipe h3{font-size:21px}.pair.stages{grid-template-columns:1fr}.article{padding-top:28px}h2{margin-top:54px}}
+@media(max-width:600px){.hero.guarded-cover-hero{padding-top:18px}.guarded-cover{margin:13px 0 23px}.bar{height:58px}.brand{font-size:18px}.nav .play{padding:9px 11px;font-size:13px}.nav{gap:9px}.eyebrow{font-size:10px;letter-spacing:.04em}.eyebrow span:before{width:20px}.lead{font-size:19px;line-height:1.46}.jump{gap:6px;margin-top:16px;padding-bottom:19px}.jump a{font-size:12px;padding:8px 10px}.measure{flex-wrap:wrap;gap:12px;padding:16px;justify-content:space-around}.measure b{font-size:clamp(21px,6.2vw,31px)}.measure .arrow{font-size:21px}.measure span{font-size:12px}.measure .saving{width:100%;text-align:center;padding:7px}.article .movie figcaption{font-size:12px;padding:11px 12px 9px}.movie b{font-size:14px}.seeks,.orbit .seeks{gap:6px;padding:0 12px 14px}.seeks button,.orbit .seeks button{font-size:12px;padding:8px 10px}.article .movie{border-radius:15px}.formats>div,.proof{gap:8px}.formats>div img,.proof img{border-radius:8px}.step{padding:18px 15px 18px 55px}.step::before{left:14px;top:18px;font-size:23px}.step p{font-size:15px}.step h3{font-size:19px}.quote{padding:19px}.results :is(th,td){font-size:clamp(11px,3.2vw,14px);padding:10px 7px}.finish{padding:21px 18px;margin-top:50px;box-shadow:5px 5px 0 var(--ink)}.actions{gap:13px}.actions a.play{font-size:14px}.prompter summary{font-size:15px;gap:8px;padding:14px 12px}.prompter summary span{font-size:10px}.article pre{font-size:12px;padding:15px}.article .prompter pre{font-size:15px}.article .codebox{margin-inline:0}.article .fine,.article figure figcaption{font-size:13px}.article p{line-height:1.62}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.jump,.seeks,.actions,.copy,.lab{display:none}.guarded-cover{max-width:70%;margin-inline:auto}figure,.measure,.step,.results,.codebox{break-inside:avoid}h2,h3{break-after:avoid}.article{padding:20px 0}h2{margin-top:30px}.article .movie figcaption,.article .movie b{color:#111}}
+
+.flow-demo{display:block;border:0;border-radius:17px;width:100%;height:calc(min(100cqw,850px) / 1.55 + 112px);background:#10382d}.demo-wrap{container-type:inline-size;margin:26px 0}.article section{scroll-margin-top:84px}.article .pair img{width:100%;display:block}.article .actions{margin-block:20px}.article pre{white-space:pre-wrap;overflow-wrap:anywhere}.article .pair{grid-template-columns:1fr 1fr}.article figcaption{font-size:14px} @media(max-width:480px){.nav .play{font-size:12px;padding:8px}.bar-in{width:calc(100% - 20px)}.nav .back{font-size:12px}.brand{font-size:16px}.article .pair{gap:8px}}
+.arena{border:0;border-radius:20px;background:#090917;width:100%;height:clamp(480px,67svh,650px);display:block;margin:20px auto}.article .pair{gap:14px}.article .pair img{border-radius:12px}.article figure figcaption{line-height:1.45;margin-top:6px}.article li{margin:12px 0}.article .finish{border-radius:18px}.article .finish h2{margin-top:0}@media(max-width:570px){.article .pair{grid-template-columns:1fr}.finish{padding:20px}.arena{height:480px}}</style>
+<!-- nabulines-seo:start -->
+<link rel="canonical" href="https://www.nabulines.com/nabuguides/articles/afterglow-en.html">
+<meta property="og:site_name" content="Nabu Guides">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Afterglow — Build an interactive stadium seat preview">
+<meta property="og:description" content="Fly into three concert sections, pick a row and compare the view. Get the Blender scene, Midjourney prompt and working seat picker.">
+<meta property="og:url" content="https://www.nabulines.com/nabuguides/articles/afterglow-en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.nabulines.com/nabuguides/assets/afterglow/social.jpg">
+<meta property="og:image:alt" content="Afterglow — Build an interactive stadium seat preview">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Afterglow — Build an interactive stadium seat preview">
+<meta name="twitter:description" content="Fly into three concert sections, pick a row and compare the view. Get the Blender scene, Midjourney prompt and working seat picker.">
+<meta name="twitter:image" content="https://www.nabulines.com/nabuguides/assets/afterglow/social.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="750">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Afterglow — Build an interactive stadium seat preview","description":"Fly into three concert sections, pick a row and compare the view. Get the Blender scene, Midjourney prompt and working seat picker.","url":"https://www.nabulines.com/nabuguides/articles/afterglow-en.html","inLanguage":"en","image":"https://www.nabulines.com/nabuguides/assets/afterglow/social.jpg","isPartOf":{"@type":"WebSite","name":"Nabu Guides","url":"https://www.nabulines.com/nabuguides/"},"author":{"@type":"Person","name":"Nabu","url":"https://www.nabulines.com/nabuguides/#about"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.nabulines.com/nabuguides/articles/afterglow-en.html"}}</script>
+<script src="../assets/site-move.js"></script>
+<!-- nabulines-seo:end -->
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="brand" href="../index.html">nabu<span>guides</span></a><nav class="nav" aria-label="Site"><a class="back" href="../index.html#library">All guides</a><a class="play" href="#demo">Try the arena</a></nav></div></header>
+<main>
+<section class="hero guarded-cover-hero">
+<div class="eyebrow">BLENDER + MIDJOURNEY &nbsp; / &nbsp; BUILD LOG <span>BY NABU</span></div>
+<h1 class="hero-cover-title">Afterglow — Build an interactive stadium seat preview</h1>
+<figure class="guarded-cover"><img src="../assets/afterglow/cover.jpg" width="1500" height="600" alt="Afterglow — See the show from your seat. Illustrated arena and cursor."></figure>
+
+
+<p class="lead"><strong>Would you spend an extra $60 to sit in the middle?</strong> Pick two seats in West, then try the same pair in Centre. Watch what happens to the runway in front of the stage. That’s the difference you’re paying for.</p>
+<nav class="jump" aria-label="Guide sections"><a href="#demo">Try the arena</a><a href="#start">Get the files</a><a href="#seats">Map the seats</a><a href="#camera">Build the fly-in</a><a href="#prompts">Copy the prompts</a></nav></section>
+<article class="article">
+<section id="demo">
+<p><strong>What you’ll need</strong> · The demo, files and Blender are free. I used a paid Midjourney plan for the artwork. You only need that subscription if you want to generate fresh images with Midjourney. The starter runs in a browser with a local server.</p>
+<iframe class="arena" loading="lazy" title="Afterglow interactive concert seating preview" src="../assets/afterglow/demo.html"></iframe>
+<div class="actions"><a class="play" href="../assets/afterglow/demo.html" target="_blank" rel="noopener">Open full screen</a><a download href="../assets/afterglow/starter.zip">Download starter ZIP ↓</a></div>
+<p>Click the <strong>West</strong> label, choose <strong>Row F</strong> and tap <strong>10 + 11</strong>. Look at the angle of the runway. Tap <strong>Map</strong>, click the orange block at the bottom of the bowl for <strong>Centre</strong> and choose the same seats. Then try the orange block on the right for <strong>East</strong>.</p>
+<p>West costs $130 CAD for two. Centre costs $190. In Centre, the end of the runway lines up with the glowing ring. From West, you can see how far the runway extends into the crowd. I’d take West and keep the $60.</p>
+<p>This fictional Toronto show was inspired by <a href="https://odecreative.gumroad.com/l/halcyon-stadium-full-guide">Ode Creative’s Halcyon Stadium</a>. Afterglow is a visual prototype. All prices are examples and no seats are sold.</p></section>
+<section id="start"><h2>01 &nbsp; Put the stage in the right place</h2>
+<p>Unzip the starter, open a terminal in the folder containing <code>index.html</code> and run <code>python3 -m http.server 8000 --bind 127.0.0.1</code>. On Windows, replace <code>python3</code> with <code>py</code>. Visit <code>http://127.0.0.1:8000</code>. Change the first number in <code>prices=[65,95,75]</code> to 70 and refresh. A pair in West should now cost $140.</p>
+<p>Open <code>source/Afterglow.blend</code> in Blender and press Numpad 0 for the camera view. Find three landmarks in the scene. The ring sits at the far end, the runway points down the centre and the aisles split the stands. They need to stay put through every image edit.</p>
+<div class="pair"><figure><img src="../assets/afterglow/layout.png" loading="lazy" alt="Blender layout with the ring and runway"><figcaption>The Blender render fixes the layout.</figcaption></figure><figure><img src="../assets/afterglow/aerial.webp" loading="lazy" alt="Finished overhead concert photograph"><figcaption>The finished map adds the city, smoke and crowd.</figcaption></figure></div>
+<p>For a new venue, edit the layout, set a local render path and render with F12. Save the result and attach it as an image reference in Midjourney. You can also start with <code>source/Aerial.png</code>. Use the first prompt below. Reject any version that adds a runway, bends the aisles or crops the rim. Those changes will throw off your click targets.</p></section>
+<section id="seats"><h2>02 &nbsp; Match each block to its view</h2>
+<p>There are six base views. West, Centre and East each have an upper view and a closer runway view. Keep the ring the same size across a tier. Check the singer’s height against the stage before adding detail to the crowd.</p>
+<div class="pair"><figure><img loading="lazy" src="../assets/afterglow/upper-west.webp" alt="West looking diagonally across the runway"><figcaption>West · Look across the runway.</figcaption></figure><figure><img loading="lazy" src="../assets/afterglow/upper-centre.webp" alt="Centre looking straight along the runway"><figcaption>Centre · Look straight down it.</figcaption></figure></div>
+<p>In <code>index.html</code>, the SVG map uses a 1200 × 752 grid. <code>bodies</code> traces the upper blocks and <code>pit</code> traces the floor. The label and shape for each section share one click handler. If you replace the aerial, trace the new blocks on that grid and move the pins in <code>cameras</code> with them.</p>
+<p>Rows E, F and G use the same section image at roughly 111%, 105% and 100% scale. The left and right seat pairs use a perspective adjustment in <code>seatView()</code>. That gives you 54 choices from six images. It can’t predict whether a railing blocks a particular seat. For real ticket sales, check each sightline against venue data.</p></section>
+<section id="camera"><h2>03 &nbsp; Hide the cut into the crowd</h2>
+<p>Open the first MP4 listed in <code>flights</code>. Scrub to its first and last frames. The opening matches the aerial without any labels. The landing matches the West view without the chair backs. The browser adds the clickable rows once the clip finishes.</p>
+<p>To replace a flight, put the aerial and the matching section view on two layers in your video editor. Start wide. Keyframe the aerial so the chosen block moves towards the centre as you zoom. At peak speed, blend into the destination and ease to a stop. Export about 1.9 seconds of silent H.264 at 1280 × 800. Replace the corresponding file in <code>flights</code>. The first three are upper stands, the next three are runway, both in West, Centre, East order.</p>
+<p>Test the join with the video paused at the end. If the ring jumps when the seats appear, match the final frame to the section WebP before changing the timing. If the stage lights wobble, keep the light bars fixed in the destination image and move the whole frame.</p></section>
+<section id="prompts"><h2>04 &nbsp; Copy the prompts</h2><p>The first is the saved aerial prompt. The other two are templates for making your own version.</p>
+<details class="prompter"><summary><span>PROMPT 01</span>Turn the layout into a concert</summary><div class="codebox"><div class="codehead"><b>Midjourney</b><button type="button" class="copy">Copy</button></div><pre>Attach Aerial.png as an edit reference in Midjourney. One grid, default resolution, aspect inherited from reference (8:5).
+
+Transform this architectural blockout into an extraordinarily lifelike professional aerial concert photograph taken by a helicopter at night, matching this exact high oblique angle, centered framing and scale. Preserve the full continuous elliptical stadium rim, every tier, the far central stage with its single huge incandescent amber eclipse ring and the short straight runway ending at midfield. Thousands of densely packed individual spectators and cool white phone lights, radial aisles clearly visible, realistic concrete grandstands, black steel trusses, hanging speaker arrays. Thin vermilion laser fans cutting through drifting orange pyrotechnic smoke around the stage, deep indigo shadows and rich natural contrast. Surround the entire stadium with a dense realistic downtown Toronto street grid with warm streetlights, traffic and lit office windows. Editorial live music photography, realistic exposure, fine atmospheric detail, no text or interface --v 9 --raw --s 35</pre></div></details><details class="prompter"><summary><span>PROMPT 02</span>Make a matching seat view</summary><div class="codebox"><div class="codehead"><b>Image editor</b><button type="button" class="copy">Copy</button></div><pre>Use the attached aerial for stage design and the attached seat view for framing. Photograph the same show from [upper West / Centre / East] at seated eye height. Keep the performer, live band, single amber ring, runway length and straight light bars consistent. Match the distance and horizon of the seat reference. Include phone lights and atmospheric haze. No foreground chairs, lettering or UI. Landscape 8:5.</pre></div></details><details class="prompter"><summary><span>PROMPT 03</span>Adapt the picker</summary><div class="codebox"><div class="codehead"><b>Coding assistant</b><button type="button" class="copy">Copy</button></div><pre>Open index.html. Rename the event to [name] and set West, Centre and East to [prices] CAD per seat. Keep the existing map geometry, keyboard navigation and reduced-motion fallback. Confirm that a label and its highlighted block open the same section. Test both tiers, rows E through G, all three pairs, the total for two and the Map button.</pre></div></details></section>
+<section id="kit" class="finish"><h2>Would you still pick Centre?</h2><p>Switch to Runway and try the same comparison from closer to the stage.</p><div class="actions"><a class="play" href="#demo">Try the arena</a><a download href="../assets/afterglow/starter.zip">Get the files ↓</a></div></section>
+</article></main><footer>nabuguides · free practical guides · 2026</footer>
+<script>document.querySelectorAll('.copy').forEach(b => {
+  b.addEventListener('click', async () => {
+    const pre=b.closest('.codebox').querySelector('pre')
+    try {
+      await navigator.clipboard.writeText(pre.textContent)
+      b.textContent='Copied ✓'
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(pre)
+      const selection = getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      if(document.execCommand('copy')){
+        selection.removeAllRanges()
+        b.textContent='Copied ✓'
+      }else b.textContent='Select and copy'
+    }
+    setTimeout(()=>{b.textContent='Copy'},2000)
+  })
+})
+</script>
+</body></html>
