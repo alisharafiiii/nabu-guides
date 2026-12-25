@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101110">
+<meta name="description" content="Follow one boxing shot from flat gym light to a cinematic close-up, then try 12 techniques with annotated images and copyable prompts.">
+<title>12 ways to make AI video look cinematic — Nabu Guides</title>
+<style>@font-face{font-family:DM;src:url(../assets/cinematic/sans.woff2) format("woff2");font-weight:100 1000;font-display:swap}
+@font-face{font-family:IS;src:url(../assets/cinematic/italic.woff2) format("woff2");font-style:italic;font-display:swap}
+@font-face{font-family:IBM;src:url(../assets/cinematic/mono.woff2) format("woff2");font-weight:500;font-display:swap}
+:root{color-scheme:dark;--bg:#101110;--ivory:#f6f4ee;--accent:#ff7242;--mute:#b5b4af;--line:#30312f;--mono:IBM,monospace;--pad:clamp(28px,5.9vw,115px);--nav:78px;--toolbar:92px}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body,h1,h2,p,figure{margin:0}
+html{background:var(--bg);scroll-padding-top:var(--toolbar);-webkit-text-size-adjust:100%}
+body{color:var(--ivory);font-family:DM,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body:has(dialog[open]){overflow:hidden}
+::selection{background:#ff8158;color:#100f0e}
+a,button{cursor:pointer;color:inherit;text-decoration:none;touch-action:manipulation;transition:background-color .18s,border-color .18s,color .18s}
+button,input{font:inherit;padding:0;border:0;border-radius:0;background:none;color:inherit}
+button,a{display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap;font-size:14px;font-weight:550}
+a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.ic{width:18px;height:18px;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.sr,.skip:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap;overflow:hidden}
+.skip:focus{position:fixed;z-index:20;padding:10px;background:var(--ivory);color:#111}
+.inner{width:calc(100% - 2 * var(--pad));max-width:1380px;margin:auto}
+.small{font:500 11px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.12em}
+header{position:relative;z-index:1;background:#0d0e0d;border-bottom:1px solid #ffffff19}
+.topbar,.actions,.wordmark,.toolbar,.filters,.search,.viewer-bar,.viewer-head,.viewer-bar>div,.eyebrow,.meta,.prompt-head,.formats,.tools{display:flex;align-items:center}
+.topbar{height:calc(var(--nav) - 1px)}
+.wordmark{gap:8px;font-size:30px;letter-spacing:-.079em;line-height:1;font-weight:780}
+.wordmark svg{width:34px;height:26px;color:var(--accent)}
+.handle{color:#aaa9a5;font-size:13px;margin-left:22px;border-left:1px solid #393a38;padding-left:22px;line-height:18px}
+.actions{margin-left:auto;gap:32px}
+.bundle{color:#deded9;font-size:14px}
+.bundle:hover,.cover-note:hover,.reset:hover,footer a:hover,#save:hover{color:var(--accent)}
+.play{border:1px solid #50514d;border-radius:30px;padding:0 17px;height:40px;gap:10px}
+.play .ic{color:var(--accent);width:15px}
+.play span{font:500 12px var(--mono);color:var(--mute)}
+.play:hover{border-color:#969691;background:#ffffff0e}
+.cover{position:relative;isolation:isolate;background:#0c0d0c;overflow:hidden}
+.cover-img{position:absolute;right:0;top:0;width:max(75%,calc(50% + 365px));height:100%;object-fit:cover;object-position:50% 59%;z-index:-3}
+.cover:before,.cover:after{content:"";position:absolute;inset:0;z-index:-2}
+.cover:before{background:linear-gradient(90deg,#0c0d0c 0%,#0c0d0c 25%,rgba(12,13,12,.91) 32%,rgba(12,13,12,.63) 42%,rgba(12,13,12,.05) 61%,transparent 75%)}
+.cover:after{background:linear-gradient(0deg,#090a09a1,transparent 29%),linear-gradient(270deg,#0909095e,transparent 26%)}
+.cover-in{min-height:clamp(375px,30vw,502px);padding:clamp(41px,3.6vw,63px) 0;display:flex;align-items:center;justify-content:space-between;position:relative}
+.eyebrow{gap:12px;color:var(--accent);letter-spacing:.16em}
+.eyebrow i{width:25px;height:2px;background:currentColor}
+h1{font-size:clamp(59px,5.95vw,99px);line-height:.97;font-weight:560;letter-spacing:-.071em;margin:23px 0 24px -.056em}
+h1 em{display:inline-block;font:italic 400 1.16em/.95 IS,Georgia,serif;letter-spacing:-.032em;margin-left:.035em}
+h1 em span,footer h2 span{color:var(--accent)}
+.heading p{font-size:clamp(16px,1.23vw,20px);line-height:1.48;color:#cbc9c3;letter-spacing:-.016em}
+.cover-note{position:absolute;right:0;bottom:27px;font-size:13px;font-weight:500;gap:10px;text-shadow:0 1px 4px #111}
+.cover-note span{color:var(--accent);font:500 12px var(--mono);display:flex;align-items:center;gap:12px}
+.cover-note span:after{content:"";display:inline-block;width:20px;height:1px;background:#ffffff88}
+.cover-note .ic{transform:rotate(45deg);width:16px}
+.finder{position:sticky;top:0;z-index:5;background:#121311f7;border-block:1px solid var(--line);backdrop-filter:blur(18px)}
+.toolbar{height:calc(var(--toolbar) - 2px);gap:clamp(18px,3vw,58px)}
+.search{gap:12px;height:45px;background:#1c1d1b;border:1px solid #383936;padding:0 13px 0 15px;border-radius:9px;flex:1;max-width:464px;color:#aeaeaa;min-width:0}
+.search:focus-within{border-color:var(--accent)}
+.search .ic{width:19px;height:19px}
+input{width:100%;min-width:0;outline:none;font-size:15px;letter-spacing:-.02em;color:var(--ivory);appearance:none}
+input::-webkit-search-cancel-button{display:none}
+input::placeholder{color:#acada9}
+kbd{font:500 12px var(--mono);border:1px solid #41433f;border-radius:5px;line-height:21px;width:22px;flex:none;text-align:center;color:#bdbcb7}
+.search:focus-within kbd,.search:has(input:not(:placeholder-shown)) kbd{display:none}
+#clear{height:34px;width:27px}
+.filters{gap:clamp(1px,.45vw,10px)}
+.filters button{height:36px;border-radius:20px;color:#bebfba;font-weight:500;font-size:14px;padding:0 clamp(10px,1.1vw,19px)}
+.filters button span{font:500 11px var(--mono);opacity:.77}
+.filters button:hover,.formats button:hover,.round:hover,.dismiss:hover{background:#ffffff10;color:white}
+.filters [aria-pressed=true],.filters [aria-pressed=true]:hover{background:var(--ivory);color:#171815}
+.highlight{margin-left:auto;gap:10px;color:#e4e3de;height:40px;font-weight:500}
+.switch{position:relative;width:35px;height:20px;border-radius:15px;background:#575955;transition:background .17s}
+.switch:after{content:"";position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:100%;background:white;transition:transform .2s}
+.highlight[aria-checked=true] .switch{background:var(--accent)}
+.highlight[aria-checked=true] .switch:after{transform:translateX(15px)}
+#status{display:flex;align-items:center;justify-content:space-between;padding-top:24px;color:#bcbcb6;font-size:14px}
+.reset{color:#ecebe6}
+#empty{text-align:center;padding:80px 0 130px}
+#empty>.ic{width:34px;height:34px;margin-bottom:21px;color:var(--accent)}
+#empty p{margin:16px auto 24px;color:var(--mute)}
+#empty button{padding:10px 16px;border:1px solid #454642;border-radius:26px}
+article{display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,1fr);gap:clamp(32px,4.1vw,70px);align-items:center;padding:clamp(42px,4.2vw,70px) 0}
+article:first-child{padding-top:clamp(36px,3.25vw,55px)}
+article+article{border-top:1px solid var(--line)}
+article[hidden]+article{border-top:none}
+.stage{display:block;position:relative;aspect-ratio:3/2;background:#191a18;isolation:isolate;width:100%;overflow:hidden}
+article .stage{border-radius:9px;cursor:zoom-in}
+.stage img,.stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.stage img{object-fit:cover}
+.stage>svg{pointer-events:none;transition:opacity .18s}
+.clean .stage>svg{opacity:0}
+.expand{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;position:absolute;right:14px;bottom:14px;background:#0b0c0a80;border:1px solid #ffffff47;backdrop-filter:blur(6px);transition:background .2s}
+.stage:hover .expand{background:#181818}
+.expand .ic{width:17px}
+.meta{gap:13px;font:500 11.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.13em;color:#a8a9a4}
+.meta b{color:var(--accent);font:inherit;font-size:14px;letter-spacing:.04em}
+.meta:before{content:"";width:25px;height:1px;background:#585a56;order:1}
+.meta span{order:2}
+h2{font-size:clamp(34px,3.05vw,52px);font-weight:550;line-height:1.08;letter-spacing:-.053em;text-wrap:balance}
+article h2{margin:13px 0 15px}
+.description{color:#c2c2bc;line-height:1.54;font-size:clamp(16px,1.18vw,19px);letter-spacing:-.014em;max-width:55ch}
+.prompt{margin-top:clamp(21px,1.9vw,34px);border-top:1px solid #383935;padding-top:19px}
+.prompt-head{justify-content:space-between;gap:10px}
+.formats{background:#1b1c1a;border:1px solid #323430;padding:3px;border-radius:9px;gap:3px}
+.formats button,.copy{font-size:13px;font-weight:550}
+.formats button{height:32px;padding:0 12px;gap:7px;border-radius:6px;color:#a6a7a0}
+.formats [aria-pressed=true],.formats [aria-pressed=true]:hover{background:#383a36;color:#fbfaf4;box-shadow:0 1px 3px #0003}
+.formats .ic,.copy .ic{width:16px;height:16px}
+.copy{padding:0 14px;height:38px;border:1px solid #545550;border-radius:8px;min-width:130px}
+.copy:hover,.copy.good{background:var(--ivory);border-color:var(--ivory);color:var(--bg)}
+.copy.good{min-width:130px}
+.sample{font-size:clamp(14px,1.01vw,16px);line-height:1.58;letter-spacing:.005em;color:#aeafa9;margin-top:15px;cursor:text}
+.sample .flags{font:500 .9em/1.4 var(--mono);color:#d8bdad}
+mark{background:#764128;color:#fff8ee;border-radius:3px}
+footer{background:#171815;border-top:1px solid var(--line);padding:65px 0}
+footer .inner{display:flex;justify-content:space-between;gap:34px}
+footer h2{font-size:34px;margin-top:16px}
+footer p{color:var(--mute);max-width:580px;line-height:1.55;font-size:15px;margin:12px 0 0}
+.credits{text-align:right;align-self:flex-end}
+.credits a{margin-top:16px}
+.credits .ic{transform:rotate(-90deg)}
+dialog{margin:auto;max-width:96vw;max-height:96dvh;padding:0;color:var(--ivory);background:#151613;border:1px solid #44453f;border-radius:14px;overscroll-behavior:contain}
+dialog::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(9px)}
+.viewer-bar,.viewer-head{padding:11px 17px;gap:14px}
+.viewer-head{min-height:55px}
+.viewer-head .small{color:var(--accent)}
+.viewer-head strong{font-size:17px;font-weight:550;letter-spacing:-.03em}
+.round,.dismiss{border-radius:50%;width:35px;height:35px}
+.dismiss{margin-left:auto}
+.dismiss .ic{width:24px;height:24px}
+.round{border:1px solid #474844}
+.round:disabled{opacity:.3;cursor:default}
+#zoom{width:min(94vw, (100dvh - 160px) * 1.5, 1450px)}
+.viewer-bar{justify-content:space-between;min-height:62px}
+.viewer-bar>div{gap:8px}
+.viewer-bar .highlight{margin:0}
+#prev svg{transform:rotate(180deg)}
+#film{width:min(92vw, (100dvh - 100px) * .5625, 560px);aspect-ratio:9/16;display:block;background:black}
+@media(min-width:1800px){.cover-img{width:calc(50% + 440px);object-position:50% 60%}.cover:before{background:linear-gradient(90deg,#0c0d0c calc(50% - 440px),transparent calc(50% + 260px))}}
+@media(max-width:1100px){
+:root{--pad:4vw;--toolbar:80px;--nav:70px}
+.filters button{font-size:13px;padding:0 10px}
+.toolbar{gap:18px}
+article{grid-template-columns:1.17fr 1fr;gap:30px}
+.search{gap:8px}
+.heading p{font-size:16px}
+.cover-in{min-height:350px}
+.cover-img{width:78%}
+.prompt{margin-top:16px;padding-top:15px}
+.description{font-size:15px}
+.sample{font-size:14px;margin-top:12px;line-height:1.53}
+article h2{margin:9px 0 13px}
+}
+@media(max-width:940px){
+:root{--pad:5vw;--toolbar:120px}
+.toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto;row-gap:10px;column-gap:24px;padding:12px 0}
+.search{width:100%;max-width:none}
+.filters{grid-row:2;grid-column:1/-1;gap:9px}
+.filters button{padding:0 14px;font-size:14px}
+input{font-size:16px}
+article{display:block;margin:auto;max-width:760px;padding:44px 0}
+.copy-side{margin-top:24px}
+.prompt{margin-top:21px;padding-top:20px}
+.description{max-width:none;font-size:17px}
+.sample{font-size:15px}
+.heading p{font-size:15px}
+h1{font-size:clamp(46px,6.6vw,62px)}
+.cover-in{min-height:325px}
+.cover-img{width:70%;object-position:50% 61%}
+.cover-note{bottom:21px;font-size:12px}
+.cover:before{background:linear-gradient(90deg,#0c0d0c 30%,#0c0d0cd9 39%,#0c0d0c44 60%,transparent 73%)}
+.actions{gap:20px}
+}
+@media(max-width:680px){
+:root{--nav:61px;--pad:5vw;--toolbar:111px}
+.wordmark{font-size:26px;gap:5px}
+.wordmark svg{width:28px}
+.handle{display:none}
+.bundle{width:36px;height:36px}
+.bundle span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.actions{gap:10px}
+.play{height:34px;gap:7px;padding:0 12px;font-size:12px}
+.play .ic{width:13px}
+.play span{font-size:11px}
+.cover-img{width:100%;height:100%;object-position:35% 54%;transform:translateX(14%);object-fit:cover}
+.cover:before{background:linear-gradient(90deg,#0c0d0c 14%,#0c0d0c88 40%,#0c0d0c00 96%)}
+.cover:after{background:linear-gradient(0deg,#0a0b0af0,#090a09b0 25%,#090a0922 68%,#090a0944)}
+.cover-in{min-height:316px;padding:36px 0;align-items:flex-start}
+.eyebrow{font-size:10px;gap:9px}
+h1{font-size:clamp(38px,10.6vw,64px);margin:23px 0 0}
+h1 em{font-size:1.31em}
+.heading p{font-size:14px;position:absolute;bottom:32px;width:100%;line-height:1.5}
+.cover-note{display:none}
+.toolbar{column-gap:15px;row-gap:10px;padding:11px 0}
+.search{height:41px;padding:0 9px;gap:6px}
+.search .ic{width:17px;height:17px}
+input::placeholder{font-size:13px}
+kbd{display:none}
+.filters{gap:2px;justify-content:space-between;overflow-x:auto;scrollbar-width:none;margin:0 -4px;padding:0 4px}
+.filters button{padding:0 clamp(7px,2.47vw,18px);height:33px;font-size:13px;gap:6px}
+.filters button span{font-size:10px}
+.highlight{font-size:13px;gap:7px}
+.switch{width:31px;height:18px}
+.switch:after{width:12px;height:12px}
+.highlight[aria-checked=true] .switch:after{transform:translateX(13px)}
+article,article:first-child{padding:30px 0 35px}
+article:first-child{padding-top:25px}
+.expand{height:30px;width:30px;right:10px;bottom:10px}
+.copy-side{margin-top:21px}
+.meta{font-size:10px;gap:10px}
+.meta b{font-size:13px}
+article h2{font-size:32px;margin:10px 0 13px}
+.description{font-size:16px}
+.sample{font-size:14px;line-height:1.6}
+.formats button{padding:0 10px;font-size:13px;gap:5px}
+.copy{min-width:121px;padding:0 11px;gap:6px}
+.copy.good{min-width:121px}
+footer{padding:38px 0}
+footer .inner{display:block}
+.credits{text-align:left;margin-top:24px}
+.viewer-bar,.viewer-head{padding:9px 10px;gap:8px}
+#zoom{width:96vw}
+.viewer-head strong{font-size:15px}
+#save{font-size:13px;gap:4px}
+}
+@media(max-width:380px){
+.filters button{padding:0 7px;font-size:12px}
+.formats button{padding:0 7px}
+.copy,.copy.good{min-width:108px;padding:0 8px;font-size:12px}
+.toolbar{column-gap:10px}
+.search input::placeholder{font-size:12px}
+.heading p{font-size:13px}
+#save span{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+#save{width:38px;height:38px}
+}
+@media(max-height:520px){.finder{position:relative}html{scroll-padding-top:0}#zoom{width:min(92vw,690px)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.stage>svg text{font-family:DM,Arial,sans-serif;font-weight:520;letter-spacing:-.02em}
+.sample .flags{white-space:nowrap}
+@media(max-width:560px){
+ .stage>svg{font-size:19px;stroke-width:1.8px}
+ .stage>svg g:first-child{stroke-width:3.25px}
+ .stage>svg text{font-weight:560}
+ .stage>svg g:last-child{filter:drop-shadow(0 1px 1.5px #0005)}
+ .heading p{font-size:clamp(13px,3.65vw,16px)}
+}
+@media(max-width:370px){
+ .stage>svg{font-size:20px}
+ .search:has(input:not(:placeholder-shown)){gap:2px}
+ .filters button{min-height:34px}
+}
+@media(max-width:330px){
+ .formats button .ic{display:none}
+ .filters button{font-size:12px}
+}
+
+.feature,.sequence,.chapter,.endnote .inner{display:grid;align-items:center;grid-template-columns:1fr 1.12fr;gap:clamp(34px,5vw,95px)}
+.feature{padding:clamp(38px,4.4vw,78px) 0}
+.feature h1{font-size:clamp(50px,5.45vw,90px);line-height:.99;margin:24px 0 27px}
+.feature h1 em{font-size:1.34em;line-height:.93;letter-spacing:-.04em}
+.handle{color:#b6b5b2;font-family:var(--mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.byline{font-size:14px;color:#b7b6b0;display:flex;align-items:center;gap:5px}
+.byline b{font-weight:600;color:var(--ivory)}
+.byline span:before{content:"·";padding:0 9px 0 4px;color:#87887e}
+.opening{margin:clamp(26px,2.35vw,44px) 0 22px;max-width:51ch}
+.opening p,.lead-note p,.return p,.chapter p{font-size:clamp(16px,1.22vw,19px);color:#c7c7c1;line-height:1.53;letter-spacing:-.014em}
+.opening p+p,.return p+p{margin-top:14px}
+.opening .hook{font-size:clamp(19px,1.45vw,23px);color:var(--ivory);font-weight:560;letter-spacing:-.03em}
+.jump,#again{gap:10px;color:var(--accent);font-weight:580}
+.jump .ic{transform:rotate(90deg)}
+.jump:hover,#again:hover{color:var(--ivory)}
+.portrait{width:100%;min-width:0}
+.compare{--split:43%;position:relative;aspect-ratio:1/1;overflow:hidden;border-radius:9px;isolation:isolate;background:#333}
+.compare img,.compare input{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 33%;display:block;pointer-events:none;user-select:none}
+.compare img.start{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.compare .tag{position:absolute;top:19px;border-radius:4px;z-index:1;padding:6px 10px 7px;font:500 11px var(--mono);background:#0c0d0c88;backdrop-filter:blur(6px);color:#fff;letter-spacing:.09em;text-transform:uppercase;transition:opacity .1s}
+.start-tag{left:19px}
+.finish-tag{right:19px}
+.compare input{opacity:0;pointer-events:auto;cursor:ew-resize;appearance:none;margin:0;z-index:4;touch-action:pan-y}
+.compare input::-webkit-slider-thumb{appearance:none;display:block;width:1px;height:100%;border:0}
+.compare input::-moz-range-thumb{background:transparent;width:1px;border:0}
+.compare:focus-within{outline:2px solid var(--accent);outline-offset:4px}
+.divider{position:absolute;top:0;bottom:0;width:1.5px;z-index:2;left:var(--split);background:white;box-shadow:0 0 5px #0005}
+.divider span{position:absolute;top:79%;left:0;transform:translate(-50%,-50%);border-radius:100%;display:flex;align-items:center;justify-content:center;background:var(--ivory);box-shadow:0 1px 6px #0003;color:#121210;width:43px;height:43px}
+.divider .ic{width:17px;stroke-width:2;margin:0 -1px}
+.divider .ic:first-child{transform:rotate(180deg)}
+.portrait figcaption{display:flex;justify-content:space-between;gap:10px;color:#aaa9a4;font-size:13px;letter-spacing:-.01em;padding-top:13px}
+.portrait figcaption b{color:#dbd9d3;font-weight:550}
+.sequence{padding:clamp(38px,4.6vw,74px) 0;border-block:1px solid var(--line);grid-template-columns:1fr 1.48fr;gap:clamp(29px,4.2vw,76px)}
+.lead-note h2,.return h2{margin:18px 0;font-size:clamp(35px,3.6vw,57px);line-height:1.03}
+#again{margin-top:24px}
+#again .ic{width:15px}
+.strip{display:grid;gap:5px;grid-template-columns:repeat(4,1fr);border-radius:6px;overflow:hidden}
+.strip button{display:block;min-width:0;position:relative;overflow:hidden}
+.strip button:focus-visible{outline-offset:-3px}
+.strip button img{display:block;width:100%;height:auto;transition:transform .35s}
+.strip button span{position:absolute;bottom:7px;left:7px;font:500 11px var(--mono);background:#080909b8;border-radius:4px;padding:4px 6px;display:inline-flex;gap:4px;align-items:center;color:white}
+.strip button span .ic{width:11px;height:11px}
+.strip button:hover img{transform:scale(1.04)}
+.strip button:hover span{background:var(--accent);color:#111}
+.reader-note{display:grid;grid-template-columns:1.3fr 1fr;gap:8%;padding:clamp(30px,3.7vw,63px) 0;align-items:center}
+.reader-note p{color:#eceae6;font-size:clamp(19px,1.6vw,27px);font-weight:440;letter-spacing:-.028em;line-height:1.4}
+.reader-note .instructions{color:#b1b1ac;font-size:16px;line-height:1.55;letter-spacing:-.01em;font-weight:400}
+.instructions b{color:#e9e8e4;font-weight:520}
+.chapter{grid-template-columns:1fr .82fr;align-items:center;padding:clamp(38px,4.4vw,76px) 0 0}
+.chapter:not(:first-child){border-top:1px solid #504c41}
+.chapter span{color:var(--accent);display:block;margin-bottom:16px}
+.chapter h2{font-size:clamp(36px,3.6vw,58px);max-width:21ch}
+.chapter p{color:#b5b5ad;max-width:48ch}
+.searching .chapter,.searching .endnote{display:none}
+article{grid-template-columns:1.13fr 1fr;gap:clamp(32px,4.1vw,70px);align-items:start}
+article h3{font-size:clamp(29px,2.55vw,44px);font-weight:550;line-height:1.09;letter-spacing:-.05em;margin:13px 0 15px;text-wrap:balance}
+article .description,article .detail{color:#d0cfca;line-height:1.54;font-size:clamp(16px,1.13vw,19px);letter-spacing:-.012em}
+article .detail{margin-top:12px}
+article .stage{position:sticky;top:calc(var(--toolbar) + 32px)}
+article .prompt{border-top-color:#353631;padding-top:17px;margin-top:22px}
+article .sample{color:#bcbcb4}
+.endnote{background:#1a1a17;padding:clamp(50px,5.3vw,82px) 0;border-top:1px solid var(--line)}
+.endnote h2 span{color:var(--accent)}
+.return p{max-width:46ch}
+.exercise{background:#111210;padding:clamp(20px,2.2vw,38px);border-radius:10px;border:1px solid #343530}
+.exercise .small{color:var(--accent)}
+.exercise .sample{color:#d1d1c9;font-size:16px;line-height:1.6}
+footer{background:var(--bg);padding:26px 0}
+footer .inner{align-items:center}
+footer p{margin:0;font-size:14px}
+footer strong{color:var(--ivory);font-weight:550}
+@media(max-width:1150px){
+.feature{grid-template-columns:1fr 1fr;gap:4%}
+.feature h1{font-size:5.4vw;margin:20px 0}
+.compare{aspect-ratio:.85}
+.opening{margin:22px 0 18px}
+.opening p+p{margin-top:10px}
+article{grid-template-columns:1fr 1fr}
+}
+@media(max-width:940px){
+.feature{grid-template-columns:1fr 1fr;gap:25px}
+.compare{aspect-ratio:.73}
+.feature h1{font-size:5.64vw}
+.opening p{font-size:15px}
+.portrait figcaption{font-size:12px}
+.sequence,.chapter{grid-template-columns:1fr 1fr;gap:5%}
+.reader-note{grid-template-columns:1.15fr 1fr;gap:5%}
+.strip{gap:3px}
+.strip button span{font-size:10px;bottom:4px;left:4px}
+article .stage{position:relative;top:0}
+article .description,article .detail{font-size:17px}
+article h3{font-size:34px}
+.chapter h2{font-size:35px}
+.endnote .inner{gap:28px;grid-template-columns:1fr 1.15fr}
+}
+@media(max-width:760px){
+.feature,.sequence,.chapter,.reader-note,.endnote .inner{display:flex;flex-direction:column;gap:24px;align-items:stretch}
+.feature{padding:34px 0}
+.title-column{display:contents}
+.feature h1{font-size:clamp(38px,10.5vw,72px);order:2;margin:-6px 0 -5px;line-height:.98}
+.feature h1 em{font-size:1.3em}
+.feature .eyebrow{order:1}
+.feature .byline{order:3;font-size:13px}
+.portrait{order:4}
+.feature .opening{order:5;max-width:none;margin:0}
+.feature .jump{order:6;align-self:flex-start}
+.opening p,.chapter p{font-size:17px}
+.opening .hook{font-size:21px}
+.compare{aspect-ratio:1.15}
+.divider span{width:38px;height:38px;top:84%}
+.compare .tag{font-size:9px;top:12px}
+.start-tag{left:12px}
+.finish-tag{right:12px}
+.portrait figcaption{padding-top:9px}
+.sequence{padding:34px 0}
+.lead-note h2{margin:16px 0}
+.strip{gap:4px}
+.reader-note{gap:16px}
+.reader-note .instructions{font-size:15px}
+.chapter{gap:14px}
+.chapter h2{max-width:none;font-size:34px}
+.chapter span{margin-bottom:13px}
+.chapter p,.return p{max-width:none}
+article h3{font-size:30px;margin:9px 0 14px}
+article .description,article .detail,.exercise .sample{font-size:16px}
+.exercise .small{font-size:10px;letter-spacing:.06em}
+footer .inner{display:flex;flex-direction:column;align-items:flex-start;gap:17px}
+footer p{font-size:13px}
+}
+@media(max-width:365px){
+.exercise .small{font-size:9px}
+.exercise{padding:14px}
+.portrait figcaption{font-size:11px}
+}
+@media(max-height:590px){article .stage{position:relative;top:0}}
+</style>
+<style>.brand{font-size:24px;letter-spacing:-1.4px;gap:0;font-weight:750}.brand svg{width:33px;margin-right:8px}.brand span{color:#efb942}.allguides{margin-left:25px;color:#cbc9c3}.brand svg rect{stroke:#777;stroke-width:3px}@media(max-width:820px){.allguides{display:none}}@media(max-width:470px){.brand{font-size:20px}.brand svg{width:24px;margin-right:5px}.actions{gap:4px}}@media(max-width:365px){.play span{display:none}}</style>
+<link rel="canonical" href="https://www.nabulines.com/nabuguides/articles/cinematic-en.html"><meta property="og:url" content="https://www.nabulines.com/nabuguides/articles/cinematic-en.html"><meta property="og:site_name" content="Nabu Guides"><meta property="og:type" content="article"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="12 ways to make AI video look cinematic"><meta name="twitter:description" content="Compare the same boxing shot before and after. Explore 12 annotated frames and search 25 image and video prompts."><meta name="twitter:image" content="https://www.nabulines.com/nabuguides/assets/cinematic/cover.jpg"><meta property="og:title" content="12 ways to make AI video look cinematic"><meta property="og:description" content="Compare the same boxing shot before and after. Explore 12 annotated frames and search 25 image and video prompts."><meta property="og:image" content="https://www.nabulines.com/nabuguides/assets/cinematic/cover.jpg"><script src="../assets/site-move.js?v=5"></script></head>
+<body id="top">
+<svg width="0" height="0" aria-hidden="true" style="display:block;position:absolute" xmlns="http://www.w3.org/2000/svg">
+<symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4Q6 2 8 3L21 11Q22.5 12 21 13L8 21Q6 22 6 20Z"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="search-icon" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.25"/><path d="m16 16 5 5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V5q0-2-2-2H5Q3 3 3 5v8q0 2 2 2h3"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-11"/></symbol>
+<symbol id="still" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.3"/><path d="m4 19 6-6 3 3 3-4 5 6"/></symbol>
+<symbol id="video" viewBox="0 0 24 24"><rect x="2" y="5" width="13.5" height="14" rx="2"/><path d="m15.5 10 6-3.5v11l-6-3.5Z"/></symbol>
+<symbol id="brand" viewBox="0 0 37 25"><path fill="currentColor" stroke="none" d="M0 24 9 1h7L7 24zm10 0 9-23h7l-9 23zm10 0 9-23h7l-9 23z"/></symbol>
+</svg>
+<a class="skip" href="#finder">Find a prompt</a>
+<header>
+  <div class="inner topbar">
+    <a class="brand" href="../"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="nabu-icon" aria-hidden="true"><rect width="100" height="100" rx="19" fill="#171713"/><path fill="#f6f0e5" transform="translate(-3 0)" d="M18 28H32V35C39 24 66 21 66 47V73H51V49C51 36 33 36 33 50V73H18Z"/><circle fill="#e2a51d" cx="79" cy="62" r="11"/><g transform="translate(79 62.34) scale(.11)" fill="none" stroke="#171713"><path stroke-width="11" d="M-40 60a72 72 0 1 1 80 0"/><path stroke-width="9" d="M-13 -82v72M13 -82v72M0 -72V15"/><circle cy="34" r="19" stroke-width="10"/></g></svg>nabu<span>guides</span></a><a class="allguides" href="../#library">All guides ↗</a>
+    <div class="actions">
+    <a class="bundle" href="../assets/cinematic/prompts.txt" download="Cinematography-Prompts.txt"><svg class="ic"><use href="#down"/></svg><span>Download prompts</span></a>
+    <button class="play" id="watch"><svg class="ic"><use href="#play"/></svg>Watch reel <span>0:12</span></button>
+    </div>
+  </div>
+</header>
+<main>
+<section class="feature inner" aria-labelledby="title"><div class="title-column"><div class="eyebrow small"><i></i>Cinematography</div><h1 id="title">12 ways to make<br> AI video look<br> <em>cinematic<span>.</span></em></h1><div class="byline">By <b>@nabushhh</b><span>6 min read</span></div><div class="opening"><p class="hook">The red rope was stealing the shot.</p><p class="">Look at the boxer’s eyes. Now look at the rope behind her. It runs right through her eye line, and in the first image, it’s almost as sharp as her face.</p><p class="">I wanted you to catch the second she decides to get back up. So I gave the rope less detail, let one cheek fall into shadow and picked out a single wet braid with window light.</p></div><a class="jump" href="#finder">Jump to the prompts <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a></div><figure class="portrait"><div class="compare" style="--split:43%"><img alt="Finished boxer portrait with directional sunlight and deep shadow" src="../assets/cinematic/after.jpg"><img class="start" alt="Initial boxer portrait under flat gym light" src="../assets/cinematic/before.jpg"><span class="tag start-tag">Before</span><span class="tag finish-tag">After</span><div class="divider"><span><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg><svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></span></div><input id="wipe" type="range" aria-label="Compare boxer portraits. Move right to show more of the original." min="0" max="100" value="43"></div><figcaption><b>Between Rounds</b><span>Drag to compare lighting</span></figcaption></figure></section><section class="sequence inner" aria-labelledby="one"><div class="lead-note"><div class="eyebrow small"><i></i>Between Rounds</div><h2 id="one">One shot, four changes</h2><p class="">The 12-second reel shows four changes in the same moving shot. Watch it once for the boxer. Then play it again and follow the light from the window to her shoulder.</p><button id="again"><svg class="ic" aria-hidden="true"><use href="#play"/></svg> Watch the reel</button></div><div class="strip"><button class="moment" data-time="2.9" aria-label="Play reel from Negative fill"><img src="../assets/cinematic/step-0.jpg" width="540" height="960" alt="Negative fill in the boxing gym"><span><svg class="ic" aria-hidden="true"><use href="#play"/></svg>0:02</span></button><button class="moment" data-time="5.2" aria-label="Play reel from Shallow focus"><img src="../assets/cinematic/step-1.jpg" width="540" height="960" alt="Shallow focus in the boxing gym"><span><svg class="ic" aria-hidden="true"><use href="#play"/></svg>0:05</span></button><button class="moment" data-time="7.5" aria-label="Play reel from Side lighting"><img src="../assets/cinematic/step-2.jpg" width="540" height="960" alt="Side lighting in the boxing gym"><span><svg class="ic" aria-hidden="true"><use href="#play"/></svg>0:07</span></button><button class="moment" data-time="9.3" aria-label="Play reel from Atmosphere"><img src="../assets/cinematic/step-3.jpg" width="540" height="960" alt="Atmosphere in the boxing gym"><span><svg class="ic" aria-hidden="true"><use href="#play"/></svg>0:09</span></button></div></section><section class="reader-note inner"><p>When I write a prompt, I ask where I want your eye to land, what can go soft and what should stay still when the camera moves. Here’s how those decisions play out in twelve frames.</p><p class="instructions">Each frame has a Midjourney prompt and a six-second video prompt. Turn off <b>Highlights</b> and open a frame to save the clean image.</p></section><div id="finder" class="finder">
+<div class="inner toolbar">
+  <div class="search" role="search">
+    <svg class="ic"><use href="#search-icon"/></svg>
+    <input id="q" type="search" aria-label="Search effects or prompts" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="Search effects or prompts…" aria-controls="library">
+    <kbd>/</kbd><button hidden id="clear" type="button" aria-label="Clear search"><svg class="ic"><use href="#close"/></svg></button>
+  </div>
+  <div class="filters" role="group" aria-label="Filter techniques">
+    <button aria-pressed="true" data-filter="All">All <span>12</span></button><button aria-pressed="false" data-filter="Lighting">Lighting</button><button aria-pressed="false" data-filter="Focus">Focus</button><button aria-pressed="false" data-filter="Motion">Motion</button><button aria-pressed="false" data-filter="Texture">Texture</button>
+  </div>
+  <button role="switch" aria-checked="true" class="highlight"><span class="switch"></span>Highlights</button>
+</div>
+</div>
+<div class="inner results">
+<div id="status" hidden><span role="status" aria-live="polite"></span><button class="reset">Reset filters <svg class="ic"><use href="#close"/></svg></button></div>
+<div id="empty" hidden><svg class="ic"><use href="#search-icon"/></svg><h2>No matching techniques</h2><p>Try “window”, “motion blur” or “skin”.</p><button class="reset">Show all 12 techniques</button></div>
+<div id="library"><section class="chapter"><div><span class="small">Chapter 01</span><h2>Give the eye somewhere to land</h2></div><p>The first four techniques work together in the boxing reel. To see what each one contributes, look at the same decision in a different scene.</p></section><article id="negative-fill" aria-labelledby="title-01"><button class="stage" aria-label="Open frame 01, Negative fill"><img loading="lazy" src="../assets/cinematic/frame-1.jpg" alt="A deckhand in an orange raincoat turns toward a cold cabin window. One side of his face disappears into the dark." width="1344" height="896"><svg xmlns="http://www.w3.org/2000/svg" width="1344" height="896" viewBox="0 0 600 400" aria-hidden="true" font-family="Arial, sans-serif" font-size="15" font-weight="500" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fff"><g opacity=".75" transform="translate(0 0.65)" stroke-width="2.5" stroke="#111"><path d="M371 140 Q390 162 368 198" stroke-dasharray="4 4"/><path d="M451 91 Q406 92 379 163"/><circle fill="#111" stroke="none" cx="379" cy="163" r="3"/><text stroke="#111" fill="#111" x="456" y="82">Negative fill</text><path d="M82 336 Q114 310 96 252"/><circle fill="#111" stroke="none" cx="96" cy="252" r="3"/><text stroke="#111" fill="#111" x="36" y="354">Window light</text></g><g><path d="M371 140 Q390 162 368 198" stroke-dasharray="4 4"/><path d="M451 91 Q406 92 379 163"/><circle fill="#fff" stroke="none" cx="379" cy="163" r="3"/><text stroke="none" fill="#fff" x="456" y="82">Negative fill</text><path d="M82 336 Q114 310 96 252"/><circle fill="#fff" stroke="none" cx="96" cy="252" r="3"/><text stroke="none" fill="#fff" x="36" y="354">Window light</text></g></svg><span class="expand"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span></button><div class="copy-side"><div class="meta"><b>01</b><span>Lighting</span></div><h3 id="title-01">Negative fill</h3><p class="description">The deckhand’s nose catches the window light. A few inches away, his jaw almost disappears into the cabin. That change in brightness gives his face its shape.</p><p class="detail">On set, you could place a sheet of black fabric opposite the window to absorb bounced light. In a prompt, specify which cheek stays dark and what you can still see there. Here, it’s the stubble.</p><div class="prompt"><div class="prompt-head"><div class="formats" role="group" aria-label="Prompt format for Negative fill"><button data-kind="image" aria-pressed="true" title="Midjourney image prompt"><svg class="ic" aria-hidden="true"><use href="#still"/></svg>Image</button><button data-kind="video" aria-pressed="false" title="Six-second video prompt"><svg class="ic" aria-hidden="true"><use href="#video"/></svg>Video</button></div><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">Close portrait of a deckhand in orange oilskins inside a dark wheelhouse. Cold daylight from a single window on the left, black negative fill on the right, deep shadow on the far cheek, a trace of detail in the beard. 50mm, weathered skin, muted blue sea. --ar 3:2 --raw --s 60</p></div></div></article><article id="shallow-focus" aria-labelledby="title-02"><button class="stage" aria-label="Open frame 02, Shallow focus"><img loading="lazy" src="../assets/cinematic/frame-2.jpg" alt="A split red boxing glove hangs on a ring rope. Behind it, a distant boxer and rows of blue lights dissolve into blur." width="1344" height="896"><svg xmlns="http://www.w3.org/2000/svg" width="1344" height="896" viewBox="0 0 600 400" aria-hidden="true" font-family="Arial, sans-serif" font-size="15" font-weight="500" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fff"><g opacity=".75" transform="translate(0 0.65)" stroke-width="2.5" stroke="#111"><path d="M155 188 Q208 168 257 187" stroke-dasharray="4 4"/><path d="M89 76 Q155 81 205 180"/><circle fill="#111" stroke="none" cx="205" cy="180" r="3"/><text stroke="#111" fill="#111" x="36" y="67">Sharp seam</text><path d="M460 323 Q495 306 480 244"/><circle fill="#111" stroke="none" cx="480" cy="244" r="3"/><text stroke="#111" fill="#111" x="388" y="344">Soft background</text></g><g><path d="M155 188 Q208 168 257 187" stroke-dasharray="4 4"/><path d="M89 76 Q155 81 205 180"/><circle fill="#fff" stroke="none" cx="205" cy="180" r="3"/><text stroke="none" fill="#fff" x="36" y="67">Sharp seam</text><path d="M460 323 Q495 306 480 244"/><circle fill="#fff" stroke="none" cx="480" cy="244" r="3"/><text stroke="none" fill="#fff" x="388" y="344">Soft background</text></g></svg><span class="expand"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span></button><div class="copy-side"><div class="meta"><b>02</b><span>Focus</span></div><h3 id="title-02">Shallow focus</h3><p class="description">You can follow the split seam across the glove. You can tell there’s a boxer at the far end of the gym, but you’d have a hard time describing the boxer’s face.</p><p class="detail">That’s the balance I wanted for the red rope. Name one detail that must stay sharp and one that can soften. Leave enough of the background intact to tell us where we are.</p><div class="prompt"><div class="prompt-head"><div class="formats" role="group" aria-label="Prompt format for Shallow focus"><button data-kind="image" aria-pressed="true" title="Midjourney image prompt"><svg class="ic" aria-hidden="true"><use href="#still"/></svg>Image</button><button data-kind="video" aria-pressed="false" title="Six-second video prompt"><svg class="ic" aria-hidden="true"><use href="#video"/></svg>Video</button></div><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">A battered red boxing glove hanging over a ring rope in a blue gym. Extreme detail in the torn seam, shallow depth of field, 85mm at f/1.8. A boxer several metres behind the rope is a soft silhouette. Overhead lights dissolve into round bokeh. --ar 3:2 --raw --s 60</p></div></div></article><article id="side-lighting" aria-labelledby="title-03"><button class="stage" aria-label="Open frame 03, Side lighting"><img loading="lazy" src="../assets/cinematic/frame-3.jpg" alt="A boxer leans forward under a gym window. Warm light skims one temple, a wet braid and the top of her shoulder." width="1344" height="896"><svg xmlns="http://www.w3.org/2000/svg" width="1344" height="896" viewBox="0 0 600 400" aria-hidden="true" font-family="Arial, sans-serif" font-size="15" font-weight="500" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fff"><g opacity=".75" transform="translate(0 0.65)" stroke-width="2.5" stroke="#111"><path d="M391 181 Q427 207 398 269" stroke-dasharray="4 4"/><path d="M476 316 Q480 267 408 228"/><circle fill="#111" stroke="none" cx="408" cy="228" r="3"/><text stroke="#111" fill="#111" x="449" y="337">Side light</text></g><g><path d="M391 181 Q427 207 398 269" stroke-dasharray="4 4"/><path d="M476 316 Q480 267 408 228"/><circle fill="#fff" stroke="none" cx="408" cy="228" r="3"/><text stroke="none" fill="#fff" x="449" y="337">Side light</text></g></svg><span class="expand"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span></button><div class="copy-side"><div class="meta"><b>03</b><span>Lighting</span></div><h3 id="title-03">Side lighting</h3><p class="description">Follow the braid down the bright side of her face. Each bead of sweat catches the window at a slightly different angle. You can almost feel how hot the gym is.</p><p class="detail">Put the window high on camera right. As she lifts her chin, ask for the highlight to travel down her temple. That small change tells us she’s moving through a fixed patch of light.</p><div class="prompt"><div class="prompt-head"><div class="formats" role="group" aria-label="Prompt format for Side lighting"><button data-kind="image" aria-pressed="true" title="Midjourney image prompt"><svg class="ic" aria-hidden="true"><use href="#still"/></svg>Image</button><button data-kind="video" aria-pressed="false" title="Six-second video prompt"><svg class="ic" aria-hidden="true"><use href="#video"/></svg>Video</button></div><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">Intimate ringside portrait of a tired boxer with wet braids leaning forward between rounds. Warm late sun from a high window on camera right rakes across her temple, beads of sweat and shoulder. Shadow on the other cheek, faded red rope behind her, 50mm. --ar 3:2 --raw --s 60</p></div></div></article><article id="atmosphere" aria-labelledby="title-04"><button class="stage" aria-label="Open frame 04, Atmosphere"><img loading="lazy" src="../assets/cinematic/frame-4.jpg" alt="A worker passes through a diagonal shaft of sunlight in a dark railway shed. Dust makes the shaft visible above him." width="1344" height="896"><svg xmlns="http://www.w3.org/2000/svg" width="1344" height="896" viewBox="0 0 600 400" aria-hidden="true" font-family="Arial, sans-serif" font-size="15" font-weight="500" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fff"><g opacity=".75" transform="translate(0 0.65)" stroke-width="2.5" stroke="#111"><path d="M216 126 L281 231" stroke-dasharray="4 4"/><path d="M289 132 L361 240" stroke-dasharray="4 4"/><path d="M387 92 Q336 94 294 164"/><circle fill="#111" stroke="none" cx="294" cy="164" r="3"/><text stroke="#111" fill="#111" x="377" y="81">Light in the dust</text></g><g><path d="M216 126 L281 231" stroke-dasharray="4 4"/><path d="M289 132 L361 240" stroke-dasharray="4 4"/><path d="M387 92 Q336 94 294 164"/><circle fill="#fff" stroke="none" cx="294" cy="164" r="3"/><text stroke="none" fill="#fff" x="377" y="81">Light in the dust</text></g></svg><span class="expand"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span></button><div class="copy-side"><div class="meta"><b>04</b><span>Lighting</span></div><h3 id="title-04">Atmosphere</h3><p class="description">The worker is standing in a dark shed. You can see the sunlight long before it reaches him because a little dust scatters it toward the camera.</p><p class="detail">Give the dust a boundary. Let it appear inside the shaft of light and disappear beyond the edge. In the boxing shot, that keeps the air behind her visible and her eyes clear.</p><div class="prompt"><div class="prompt-head"><div class="formats" role="group" aria-label="Prompt format for Atmosphere"><button data-kind="image" aria-pressed="true" title="Midjourney image prompt"><svg class="ic" aria-hidden="true"><use href="#still"/></svg>Image</button><button data-kind="video" aria-pressed="false" title="Six-second video prompt"><svg class="ic" aria-hidden="true"><use href="#video"/></svg>Video</button></div><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">Wide film still of a lone worker crossing an old railway shed. Early sunlight cuts diagonally through high windows. A thin veil of suspended dust reveals one shaft of light against a dark wall, crisp silhouette below, steel and warm amber, 35mm. --ar 3:2 --raw --s 60</p></div></div></article><section class="chapter"><div><span class="small">Chapter 02</span><h2>Make the light believable</h2></div><p>A face can be beautifully lit and still feel out of place. Look for clues that put the person in the room, from the color of the lamp to the shape it leaves in an eye.</p></section><article id="motivated-lighting" aria-labelledby="title-05"><button class="stage" aria-label="Open frame 05, Motivated lighting"><img loading="lazy" src="../assets/cinematic/frame-5.jpg" alt="A woman reads a letter in a night diner. A small amber table lamp casts warm light onto her cheek against a cool, rainy window." width="1344" height="896"><svg xmlns="http://www.w3.org/2000/svg" width="1344" height="896" viewBox="0 0 600 400" aria-hidden="true" font-family="Arial, sans-serif" font-size="15" font-weight="500" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fff"><g opacity=".75" transform="translate(0 0.65)" stroke-width="2.5" stroke="#111"><path d="M399 194 Q334 168 263 163" stroke-dasharray="4 4"/><path d="M471 83 Q492 102 467 153"/><circle fill="#111" stroke="none" cx="467" cy="153" r="3"/><text stroke="#111" fill="#111" x="449" y="73">Source</text><path d="M123 263 Q168 258 214 177"/><circle fill="#111" stroke="none" cx="214" cy="177" r="3"/><text stroke="#111" fill="#111" x="49" y="272">Warm spill</text></g><g><path d="M399 194 Q334 168 263 163" stroke-dasharray="4 4"/><path d="M471 83 Q492 102 467 153"/><circle fill="#fff" stroke="none" cx="467" cy="153" r="3"/><text stroke="none" fill="#fff" x="449" y="73">Source</text><path d="M123 263 Q168 258 214 177"/><circle fill="#fff" stroke="none" cx="214" cy="177" r="3"/><text stroke="none" fill="#fff" x="49" y="272">Warm spill</text></g></svg><span class="expand"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span></button><div class="copy-side"><div class="meta"><b>05</b><span>Lighting</span></div><h3 id="title-05">Motivated lighting</h3><p class="description">Cover the lamp with your thumb. The amber light on the reader’s face still looks good, but you’ve lost a reason for it to be there. Uncover it and the whole booth makes sense.</p><p class="detail">Put the source in the scene, then describe what it touches. As the reader lifts the letter, the paper catches the light and bounces a little warmth under her chin.</p><div class="prompt"><div class="prompt-head"><div class="formats" role="group" aria-label="Prompt format for Motivated lighting"><button data-kind="image" aria-pressed="true" title="Midjourney image prompt"><svg class="ic" aria-hidden="true"><use href="#still"/></svg>Image</button><button data-kind="video" aria-pressed="false" title="Six-second video prompt"><svg class="ic" aria-hidden="true"><use href="#video"/></svg>Video</button></div><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">Rainy midnight diner, a woman in a burgundy jacket reading a letter. A shaded amber table lamp on the right motivates the warm light on her face and hands. Cool blue window behind her, soft reflections on the dark tabletop, intimate 35mm film still. --ar 3:2 --raw --s 60</p></div></div></article><article id="catchlights" aria-labelledby="title-06"><button class="stage" aria-label="Open frame 06, Catchlights"><img loading="lazy" src="../assets/cinematic/frame-6.jpg" alt="An amber eye fills the frame. A small, bright rectangle reflects a window just above and to the left of the pupil." width="1344" height="896"><svg xmlns="http://www.w3.org/2000/svg" width="1344" height="896" viewBox="0 0 600 400" aria-hidden="true" font-family="Arial, sans-serif" font-size="15" font-weight="500" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fff"><g opacity=".75" transform="translate(0 0.65)" stroke-width="2.5" stroke="#111"><path d="M284 157 A21 21 0 1 1 319 164 A21 21 0 0 1 284 157" stroke-dasharray="4 4"/><path d="M154 93 Q223 93 278 139"/><circle fill="#111" stroke="none" cx="278" cy="139" r="3"/><text stroke="#111" fill="#111" x="34" y="83">Window reflection</text></g><g><path d="M284 157 A21 21 0 1 1 319 164 A21 21 0 0 1 284 157" stroke-dasharray="4 4"/><path d="M154 93 Q223 93 278 139"/><circle fill="#fff" stroke="none" cx="278" cy="139" r="3"/><text stroke="none" fill="#fff" x="34" y="83">Window reflection</text></g></svg><span class="expand"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span></button><div class="copy-side"><div class="meta"><b>06</b><span>Focus</span></div><h3 id="title-06">Catchlights</h3><p class="description">That tiny white rectangle tells you there’s a window just outside the frame. Its shape can tell us more about the room than the blurred background does.</p><p class="detail">Describe one soft window above eye level. When the person glances away, watch how the reflection moves across the curved surface of the eye. A bright dot fixed to the pupil can make a living face feel painted.</p><div class="prompt"><div class="prompt-head"><div class="formats" role="group" aria-label="Prompt format for Catchlights"><button data-kind="image" aria-pressed="true" title="Midjourney image prompt"><svg class="ic" aria-hidden="true"><use href="#still"/></svg>Image</button><button data-kind="video" aria-pressed="false" title="Six-second video prompt"><svg class="ic" aria-hidden="true"><use href="#video"/></svg>Video</button></div><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">Extreme macro portrait of a hazel eye in soft daylight. One small rectangular window catchlight high on the left of the iris. Sharp amber fibers and fine lashes, a moist lower lid, natural skin, 100mm macro lens, no ring light. --ar 3:2 --raw --s 60</p></div></div></article><article id="natural-skin-texture" aria-labelledby="title-07"><button class="stage" aria-label="Open frame 07, Natural skin texture"><img loading="lazy" src="../assets/cinematic/frame-7.jpg" alt="Warm mountain light falls across a climber’s freckles, cheek pores and the fine creases beside her eye." width="1344" height="896"><svg xmlns="http://www.w3.org/2000/svg" width="1344" height="896" viewBox="0 0 600 400" aria-hidden="true" font-family="Arial, sans-serif" font-size="15" font-weight="500" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fff"><g opacity=".75" transform="translate(0 0.65)" stroke-width="2.5" stroke="#111"><path d="M314 186 Q349 153 392 189 Q419 232 371 247" stroke-dasharray="4 4"/><path d="M482 65 Q437 66 395 115"/><circle fill="#111" stroke="none" cx="395" cy="115" r="3"/><text stroke="#111" fill="#111" x="462" y="55">Fine lines</text><path d="M139 342 Q233 373 335 236"/><circle fill="#111" stroke="none" cx="335" cy="236" r="3"/><text stroke="#111" fill="#111" x="95" y="347">Pores</text></g><g><path d="M314 186 Q349 153 392 189 Q419 232 371 247" stroke-dasharray="4 4"/><path d="M482 65 Q437 66 395 115"/><circle fill="#fff" stroke="none" cx="395" cy="115" r="3"/><text stroke="none" fill="#fff" x="462" y="55">Fine lines</text><path d="M139 342 Q233 373 335 236"/><circle fill="#fff" stroke="none" cx="335" cy="236" r="3"/><text stroke="none" fill="#fff" x="95" y="347">Pores</text></g></svg><span class="expand"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span></button><div class="copy-side"><div class="meta"><b>07</b><span>Texture</span></div><h3 id="title-07">Natural skin texture</h3><p class="description">The skin below the climber’s eye is different from the skin across her nose. Fine lines gather in one place, freckles in another. A uniform layer of pores would erase that difference.</p><p class="detail">Give the face a small action. When she squints, the creases should deepen and relax. Pick one freckle and follow it through the shot. It should move with her skin.</p><div class="prompt"><div class="prompt-head"><div class="formats" role="group" aria-label="Prompt format for Natural skin texture"><button data-kind="image" aria-pressed="true" title="Midjourney image prompt"><svg class="ic" aria-hidden="true"><use href="#still"/></svg>Image</button><button data-kind="video" aria-pressed="false" title="Six-second video prompt"><svg class="ic" aria-hidden="true"><use href="#video"/></svg>Video</button></div><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">Close profile of a sun-weathered mountaineer in a red shell. Low alpine sun skims her cheek, varied freckles across the nose, fine creases beside the eye, visible pores and tiny pale hairs. Unretouched editorial photograph, 85mm, soft mountains behind. --ar 3:2 --raw --s 60</p></div></div></article><section class="chapter"><div><span class="small">Chapter 03</span><h2>Decide what moves with the camera</h2></div><p>Picture yourself walking, riding or turning with the subject. Which part of the frame could you keep steady? Everything else moves in relation to it.</p></section><article id="subtle-handheld-movement" aria-labelledby="title-08"><button class="stage" aria-label="Open frame 08, Subtle handheld movement"><img loading="lazy" src="../assets/cinematic/frame-8.jpg" alt="A man in a yellow jacket glances over his shoulder in a crowded market." width="1344" height="896"><svg xmlns="http://www.w3.org/2000/svg" width="1344" height="896" viewBox="0 0 600 400" aria-hidden="true" font-family="Arial, sans-serif" font-size="15" font-weight="500" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fff"><g opacity=".75" transform="translate(0 0.65)" stroke-width="2.5" stroke="#111"><path d="M235 161 L235 126 H255 M306 126 H329 V147 M329 191 V215 H309" stroke-dasharray="4 4"/><path d="M221 69 Q263 71 280 117"/><circle fill="#111" stroke="none" cx="280" cy="117" r="3"/><text stroke="#111" fill="#111" x="162" y="59">Hold the face</text><path d="M348 339 C366 337 367 323 385 323 S414 344 435 338 S459 320 474 323 S502 345 524 337 L548 328 M538 326 L548 328 L542 337"/><text stroke="#111" fill="#111" x="355" y="302">Gentle rise and fall</text></g><g><path d="M235 161 L235 126 H255 M306 126 H329 V147 M329 191 V215 H309" stroke-dasharray="4 4"/><path d="M221 69 Q263 71 280 117"/><circle fill="#fff" stroke="none" cx="280" cy="117" r="3"/><text stroke="none" fill="#fff" x="162" y="59">Hold the face</text><path d="M348 339 C366 337 367 323 385 323 S414 344 435 338 S459 320 474 323 S502 345 524 337 L548 328 M538 326 L548 328 L542 337"/><text stroke="none" fill="#fff" x="355" y="302">Gentle rise and fall</text></g></svg><span class="expand"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span></button><div class="copy-side"><div class="meta"><b>08</b><span>Motion</span></div><h3 id="title-08">Subtle handheld movement</h3><p class="description">Imagine following the yellow jacket through the market. You’re a step behind him when he turns. Your next footfall brings the frame up a little, and then you stop.</p><p class="detail">Tie the movement to the operator’s steps. Give it an ending, too. The moment the camera settles on his glance is what makes the walk feel purposeful.</p><div class="prompt"><div class="prompt-head"><div class="formats" role="group" aria-label="Prompt format for Subtle handheld movement"><button data-kind="image" aria-pressed="true" title="Midjourney image prompt"><svg class="ic" aria-hidden="true"><use href="#still"/></svg>Image</button><button data-kind="video" aria-pressed="false" title="Six-second video prompt"><svg class="ic" aria-hidden="true"><use href="#video"/></svg>Video</button></div><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">Shoulder-height documentary still following a man in a yellow jacket through a crowded night market. He glances back, eyes sharp, a soft passing shoulder clips the right edge, slight off-center framing, practical stall lights, 35mm lens. --ar 3:2 --raw --s 60</p></div></div></article><article id="foreground-parallax" aria-labelledby="title-09"><button class="stage" aria-label="Open frame 09, Foreground parallax"><img loading="lazy" src="../assets/cinematic/frame-9.jpg" alt="A cream station wagon drives behind bridge posts with still water and distant hills in the background." width="1344" height="896"><svg xmlns="http://www.w3.org/2000/svg" width="1344" height="896" viewBox="0 0 600 400" aria-hidden="true" font-family="Arial, sans-serif" font-size="15" font-weight="500" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fff"><g opacity=".75" transform="translate(0 0.65)" stroke-width="2.5" stroke="#111"><text stroke="#111" fill="#111" x="261" y="122">Far · slow</text><path d="M262 156 H302 M294 151 L302 156 L294 161"/><text stroke="#111" fill="#111" x="49" y="318">Near · fast</text><path d="M50 340 H235 M227 335 L235 340 L227 345"/></g><g><text stroke="none" fill="#fff" x="261" y="122">Far · slow</text><path d="M262 156 H302 M294 151 L302 156 L294 161"/><text stroke="none" fill="#fff" x="49" y="318">Near · fast</text><path d="M50 340 H235 M227 335 L235 340 L227 345"/></g></svg><span class="expand"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span></button><div class="copy-side"><div class="meta"><b>09</b><span>Motion</span></div><h3 id="title-09">Foreground parallax</h3><p class="description">Imagine riding alongside this car. Each bridge post briefly hides it. The hills beyond the water barely change position.</p><p class="detail">For parallax, give the camera a path through space. Track left at the car’s speed and put the posts close to the lens. The arrows show the relative distance each layer should travel across the screen.</p><div class="prompt"><div class="prompt-head"><div class="formats" role="group" aria-label="Prompt format for Foreground parallax"><button data-kind="image" aria-pressed="true" title="Midjourney image prompt"><svg class="ic" aria-hidden="true"><use href="#still"/></svg>Image</button><button data-kind="video" aria-pressed="false" title="Six-second video prompt"><svg class="ic" aria-hidden="true"><use href="#video"/></svg>Video</button></div><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">Side-on tracking photograph of a cream station wagon driving left along a coastal bridge. Sharp car in a gap between dark steel uprights close to the lens. Near posts streak past, the sea and distant hills stay clear, warm low sun, 50mm. --ar 3:2 --raw --s 60</p></div></div></article><article id="180-shutter-angle" aria-labelledby="title-10"><button class="stage" aria-label="Open frame 10, 180° shutter angle"><img loading="lazy" src="../assets/cinematic/frame-10.jpg" alt="A panning shot keeps a red cyclist relatively sharp against horizontal streaks on the velodrome wall." width="1344" height="896"><svg xmlns="http://www.w3.org/2000/svg" width="1344" height="896" viewBox="0 0 600 400" aria-hidden="true" font-family="Arial, sans-serif" font-size="15" font-weight="500" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fff"><g opacity=".75" transform="translate(0 0.65)" stroke-width="2.5" stroke="#111"><path d="M450 111 Q427 127 393 176"/><circle fill="#111" stroke="none" cx="393" cy="176" r="3"/><text stroke="#111" fill="#111" x="384" y="99">Pan with the rider</text><text stroke="#111" fill="#111" x="45" y="185">Motion blur</text><path d="M46 201 H209 M77 207 H231 M46 213 H184"/></g><g><path d="M450 111 Q427 127 393 176"/><circle fill="#fff" stroke="none" cx="393" cy="176" r="3"/><text stroke="none" fill="#fff" x="384" y="99">Pan with the rider</text><text stroke="none" fill="#fff" x="45" y="185">Motion blur</text><path d="M46 201 H209 M77 207 H231 M46 213 H184"/></g></svg><span class="expand"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span></button><div class="copy-side"><div class="meta"><b>10</b><span>Motion</span></div><h3 id="title-10">180° shutter angle</h3><p class="description">The rider’s helmet is easy to pick out. The crowd has stretched into horizontal bands. That combination comes from following the cyclist while the background sweeps past during each exposure.</p><p class="detail">At 24 frames per second, a 180° shutter exposes each frame for 1/48 second. Use those settings when available. In a text prompt, also specify what stays legible and which way the blur runs.</p><div class="prompt"><div class="prompt-head"><div class="formats" role="group" aria-label="Prompt format for 180° shutter angle"><button data-kind="image" aria-pressed="true" title="Midjourney image prompt"><svg class="ic" aria-hidden="true"><use href="#still"/></svg>Image</button><button data-kind="video" aria-pressed="false" title="Six-second video prompt"><svg class="ic" aria-hidden="true"><use href="#video"/></svg>Video</button></div><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">Panning sports photograph of a cyclist in red sprinting left on a golden velodrome. Follow the rider with a 50mm lens at 1/48 second. Defined helmet and torso, blurred spokes, long horizontal streaks across the stands, warm tungsten light. --ar 3:2 --raw --s 60</p></div></div></article><section class="chapter"><div><span class="small">Chapter 04</span><h2>Leave detail in the frame</h2></div><p>Pause on the brightest cloth or a quiet stretch of gray. These are good places to judge what the final treatment is doing to the image.</p></section><article id="soft-highlight-roll-off" aria-labelledby="title-11"><button class="stage" aria-label="Open frame 11, Soft highlight roll-off"><img loading="lazy" src="../assets/cinematic/frame-11.jpg" alt="A white linen curtain billows into a dim coastal room. The weave is visible where the cloth catches the sun." width="1344" height="896"><svg xmlns="http://www.w3.org/2000/svg" width="1344" height="896" viewBox="0 0 600 400" aria-hidden="true" font-family="Arial, sans-serif" font-size="15" font-weight="500" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fff"><g opacity=".75" transform="translate(0 0.65)" stroke-width="2.5" stroke="#111"><path d="M222 121 Q232 171 266 222" stroke-dasharray="4 4"/><path d="M251 120 Q266 150 275 191" stroke-dasharray="4 4"/><path d="M328 328 Q297 300 263 207"/><circle fill="#111" stroke="none" cx="263" cy="207" r="3"/><text stroke="#111" fill="#111" x="309" y="346">Detail in the whites</text></g><g><path d="M222 121 Q232 171 266 222" stroke-dasharray="4 4"/><path d="M251 120 Q266 150 275 191" stroke-dasharray="4 4"/><path d="M328 328 Q297 300 263 207"/><circle fill="#fff" stroke="none" cx="263" cy="207" r="3"/><text stroke="none" fill="#fff" x="309" y="346">Detail in the whites</text></g></svg><span class="expand"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span></button><div class="copy-side"><div class="meta"><b>11</b><span>Texture</span></div><h3 id="title-11">Soft highlight roll-off</h3><p class="description">Start at the shaded edge of the curtain and trace a fold toward the sun. You can still see the weave as the linen approaches white. That gradual transition is highlight roll-off.</p><p class="detail">Give the brightest part of the picture a texture worth keeping. As the curtain crosses the window, hold exposure steady so the whole room doesn’t brighten and darken with it.</p><div class="prompt"><div class="prompt-head"><div class="formats" role="group" aria-label="Prompt format for Soft highlight roll-off"><button data-kind="image" aria-pressed="true" title="Midjourney image prompt"><svg class="ic" aria-hidden="true"><use href="#still"/></svg>Image</button><button data-kind="video" aria-pressed="false" title="Six-second video prompt"><svg class="ic" aria-hidden="true"><use href="#video"/></svg>Video</button></div><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">Quiet coastal room, a white linen curtain billowing inward through an open window. Backlit folds with soft highlight roll-off, the linen weave visible even in the brightest cream tones. Blue sea beyond, a seated figure deep in shadow, 35mm film still. --ar 3:2 --raw --s 60</p></div></div></article><article id="fine-film-grain" aria-labelledby="title-12"><button class="stage" aria-label="Open frame 12, Fine film grain"><img loading="lazy" src="../assets/cinematic/frame-12.jpg" alt="A black-and-white silhouette of a trumpet player against a gray, visibly grainy backdrop." width="1344" height="896"><svg xmlns="http://www.w3.org/2000/svg" width="1344" height="896" viewBox="0 0 600 400" aria-hidden="true" font-family="Arial, sans-serif" font-size="15" font-weight="500" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#fff"><g opacity=".75" transform="translate(0 0.65)" stroke-width="2.5" stroke="#111"><path d="M484 155 A38 38 0 1 0 557 168 A38 38 0 0 0 484 155" stroke-dasharray="4 4"/><path d="M425 321 Q498 317 519 220"/><circle fill="#111" stroke="none" cx="519" cy="220" r="3"/><text stroke="#111" fill="#111" x="272" y="337">Grain in the midtones</text></g><g><path d="M484 155 A38 38 0 1 0 557 168 A38 38 0 0 0 484 155" stroke-dasharray="4 4"/><path d="M425 321 Q498 317 519 220"/><circle fill="#fff" stroke="none" cx="519" cy="220" r="3"/><text stroke="none" fill="#fff" x="272" y="337">Grain in the midtones</text></g></svg><span class="expand"><svg class="ic" aria-hidden="true"><use href="#expand"/></svg></span></button><div class="copy-side"><div class="meta"><b>12</b><span>Texture</span></div><h3 id="title-12">Fine film grain</h3><p class="description">The easiest place to judge grain is the gray air above the trumpet. A little variation there ties the bright brass and the black silhouette together.</p><p class="detail">Watch the outline of the bell during playback. The fine pattern should change from frame to frame while the metal keeps its shape. If the edge starts crawling, dial the grain back.</p><div class="prompt"><div class="prompt-head"><div class="formats" role="group" aria-label="Prompt format for Fine film grain"><button data-kind="image" aria-pressed="true" title="Midjourney image prompt"><svg class="ic" aria-hidden="true"><use href="#still"/></svg>Image</button><button data-kind="video" aria-pressed="false" title="Six-second video prompt"><svg class="ic" aria-hidden="true"><use href="#video"/></svg>Video</button></div><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">Black-and-white 35mm jazz photograph. A trumpet player in dark silhouette against soft silver stage haze. Fine irregular monochrome film grain in the gray midtones, crisp brass highlights, deep blacks, a clean profile, no scratches or dust marks. --ar 3:2 --raw --s 60</p></div></div></article></div></div><section class="endnote" id="exercise"><div class="inner"><div class="return"><div class="eyebrow small"><i></i>Try it yourself</div><h2>Back in the ring<span>.</span></h2><p class="">By the time the glove comes toward the lens, the red rope is still there. It tells you she’s in a ring. Her eyes tell you the rest.</p><p class="">Try two passes with the same starting frame. In the first, give the boxer one action. In the second, change only the focus. Watch both at normal speed and see which detail you remember first.</p></div><div class="exercise"><div class="prompt-head"><span class="small">Video · 6 seconds</span><button class="copy"><svg class="ic" aria-hidden="true"><use href="#copy"/></svg>Copy prompt</button></div><p class="sample">One continuous six-second shot of a boxer between rounds, red gloves resting on her knees. She takes a breath, lifts her eyes at the bell and starts to stand. Stay at eye level as she rises. Hold focus on her eyes and let the red rope behind her fall soft. High window light from camera right catches a wet braid. Negative fill keeps the opposite cheek in shadow. A trace of chalk dust drifts through the beam behind her. Hear her breath, the bell and the creak of leather. No music or text.</p></div></div></section></main><footer><div class="inner"><p>Written by <strong>@nabushhh</strong> · Midjourney stills · Seedance reel</p><a href="#top">Back to top <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a></div></footer><dialog id="zoom" aria-label="Frame viewer">
+  <div class="viewer-head"><span id="z-no" class="small"></span><strong id="z-title"></strong>
+    <button class="dismiss" aria-label="Close frame" autofocus><svg class="ic"><use href="#close"/></svg></button>
+  </div>
+  <div id="z-frame" class="stage"></div>
+  <div class="viewer-bar">
+    <div><button id="prev" class="round" aria-label="Previous frame"><svg class="ic"><use href="#arrow"/></svg></button><button id="next" class="round" aria-label="Next frame"><svg class="ic"><use href="#arrow"/></svg></button></div>
+    <button role="switch" aria-checked="true" class="highlight"><span class="switch"></span>Highlights</button>
+    <a id="save"><svg class="ic"><use href="#down"/></svg><span>Save frame</span></a>
+  </div>
+</dialog>
+<dialog id="reel" aria-label="Watch Between Rounds">
+  <div class="viewer-head"><strong>Between Rounds</strong><span class="small">0:12</span><button class="dismiss" aria-label="Close reel" autofocus><svg class="ic"><use href="#close"/></svg></button></div>
+  <video id="film" playsinline controls preload="none" aria-label="Boxing reel demonstrating negative fill, shallow focus, side lighting and atmosphere" src="../assets/cinematic/reel.mp4"></video>
+</dialog>
+<div class="sr" role="status" id="copied" aria-live="polite"></div>
+<noscript>Open this file in a browser with JavaScript enabled to browse and copy the prompts.</noscript>
+<script>'use strict';
+const items=[{"n":"01","id":"negative-fill","name":"Negative fill","group":"Lighting","cue":"Let the cheek away from the window fall into shadow.","alt":"A deckhand in an orange raincoat turns toward a cold cabin window. One side of his face disappears into the dark.","text":"The deckhand’s nose catches the window light. A few inches away, his jaw almost disappears into the cabin. That change in brightness gives his face its shape.","keys":"low key contrast subtractive lighting shadow flag bounce light fisherman sea","image":"Close portrait of a deckhand in orange oilskins inside a dark wheelhouse. Cold daylight from a single window on the left, black negative fill on the right, deep shadow on the far cheek, a trace of detail in the beard. 50mm, weathered skin, muted blue sea. --ar 3:2 --raw --s 60","video":"Six seconds, one continuous close-up. A deckhand in orange oilskins turns a few degrees toward a cold window on the left. Hold negative fill on the right so light skims his nose and the far cheek stays dark. The boat rolls gently. Keep exposure fixed.","download":"../assets/cinematic/illustration-1.jpg","detail":"On set, you could place a sheet of black fabric opposite the window to absorb bounced light. In a prompt, specify which cheek stays dark and what you can still see there. Here, it’s the stubble."},{"n":"02","id":"shallow-focus","name":"Shallow focus","group":"Focus","cue":"Hold the stitching sharp and let the gym fall out of focus.","alt":"A split red boxing glove hangs on a ring rope. Behind it, a distant boxer and rows of blue lights dissolve into blur.","text":"You can follow the split seam across the glove. You can tell there’s a boxer at the far end of the gym, but you’d have a hard time describing the boxer’s face.","keys":"dof lens blur bokeh shallow focus depth background isolation rack boxing","image":"A battered red boxing glove hanging over a ring rope in a blue gym. Extreme detail in the torn seam, shallow depth of field, 85mm at f/1.8. A boxer several metres behind the rope is a soft silhouette. Overhead lights dissolve into round bokeh. --ar 3:2 --raw --s 60","video":"Six seconds, one take. A worn red glove hangs on a ring rope. Push in slowly, holding focus on a single unraveled stitch. A boxer crosses the far end of the gym, fully out of focus throughout. Let the overhead lights stay soft and round. No focus pull.","download":"../assets/cinematic/illustration-2.jpg","detail":"That’s the balance I wanted for the red rope. Name one detail that must stay sharp and one that can soften. Leave enough of the background intact to tell us where we are."},{"n":"03","id":"side-lighting","name":"Side lighting","group":"Lighting","cue":"Skim light across the skin to pick out tiny beads of sweat.","alt":"A boxer leans forward under a gym window. Warm light skims one temple, a wet braid and the top of her shoulder.","text":"Follow the braid down the bright side of her face. Each bead of sweat catches the window at a slightly different angle. You can almost feel how hot the gym is.","keys":"side light sidelight key rim edge hard light split sunlight boxer sweat boxing gym","image":"Intimate ringside portrait of a tired boxer with wet braids leaning forward between rounds. Warm late sun from a high window on camera right rakes across her temple, beads of sweat and shoulder. Shadow on the other cheek, faded red rope behind her, 50mm. --ar 3:2 --raw --s 60","video":"Six seconds, one take at eye level. A boxer leans forward, breathes out and lifts her chin. Strong side light from a high gym window on the right catches sweat along her temple and the edge of a braid. Keep the other cheek in shadow. Follow her eyes with focus.","download":"../assets/cinematic/illustration-3.jpg","detail":"Put the window high on camera right. As she lifts her chin, ask for the highlight to travel down her temple. That small change tells us she’s moving through a fixed patch of light."},{"n":"04","id":"atmosphere","name":"Atmosphere","group":"Lighting","cue":"Put a little haze between a bright window and a dark wall.","alt":"A worker passes through a diagonal shaft of sunlight in a dark railway shed. Dust makes the shaft visible above him.","text":"The worker is standing in a dark shed. You can see the sunlight long before it reaches him because a little dust scatters it toward the camera.","keys":"dust haze fog volumetric light rays beam smoke god rays train sunlight","image":"Wide film still of a lone worker crossing an old railway shed. Early sunlight cuts diagonally through high windows. A thin veil of suspended dust reveals one shaft of light against a dark wall, crisp silhouette below, steel and warm amber, 35mm. --ar 3:2 --raw --s 60","video":"Six seconds, locked wide shot of a dark railway shed. A worker crosses a diagonal shaft of morning sun. Fine dust drifts slowly inside the light and vanishes into shadow at its edge. Expose for the sunlit floor and keep the rest of the shed dark.","download":"../assets/cinematic/illustration-4.jpg","detail":"Give the dust a boundary. Let it appear inside the shaft of light and disappear beyond the edge. In the boxing shot, that keeps the air behind her visible and her eyes clear."},{"n":"05","id":"motivated-lighting","name":"Motivated lighting","group":"Lighting","cue":"Give the light on a face a source the viewer can see.","alt":"A woman reads a letter in a night diner. A small amber table lamp casts warm light onto her cheek against a cool, rainy window.","text":"Cover the lamp with your thumb. The amber light on the reader’s face still looks good, but you’ve lost a reason for it to be there. Uncover it and the whole booth makes sense.","keys":"practical lamp tungsten believable source interior cinematic warm cool color motivated light diner night","image":"Rainy midnight diner, a woman in a burgundy jacket reading a letter. A shaded amber table lamp on the right motivates the warm light on her face and hands. Cool blue window behind her, soft reflections on the dark tabletop, intimate 35mm film still. --ar 3:2 --raw --s 60","video":"Six seconds in a rainy diner, one steady medium shot. A woman raises a letter toward a small amber lamp on her right. The page catches the light first, then reflects a little warmth onto her chin. Keep the blue window cool. All warm light comes from the lamp.","download":"../assets/cinematic/illustration-5.jpg","detail":"Put the source in the scene, then describe what it touches. As the reader lifts the letter, the paper catches the light and bounces a little warmth under her chin."},{"n":"06","id":"catchlights","name":"Catchlights","group":"Focus","cue":"Place one small window reflection high in the iris.","alt":"An amber eye fills the frame. A small, bright rectangle reflects a window just above and to the left of the pupil.","text":"That tiny white rectangle tells you there’s a window just outside the frame. Its shape can tell us more about the room than the blurred background does.","keys":"eyes eye reflections pupil glint sparkle specular highlight portrait closeup macro catch light","image":"Extreme macro portrait of a hazel eye in soft daylight. One small rectangular window catchlight high on the left of the iris. Sharp amber fibers and fine lashes, a moist lower lid, natural skin, 100mm macro lens, no ring light. --ar 3:2 --raw --s 60","video":"Six seconds, locked macro of a hazel eye. One soft rectangular window reflects high on the iris. The gaze shifts slightly toward the window, then the eyelid blinks once. Keep the reflection tied to that same window and hold focus on the iris.","download":"../assets/cinematic/illustration-6.jpg","detail":"Describe one soft window above eye level. When the person glances away, watch how the reflection moves across the curved surface of the eye. A bright dot fixed to the pupil can make a living face feel painted."},{"n":"07","id":"natural-skin-texture","name":"Natural skin texture","group":"Texture","cue":"Let freckles, fine lines and pores vary across the face.","alt":"Warm mountain light falls across a climber’s freckles, cheek pores and the fine creases beside her eye.","text":"The skin below the climber’s eye is different from the skin across her nose. Fine lines gather in one place, freckles in another. A uniform layer of pores would erase that difference.","keys":"skin realism face retouch pore freckle fine line wrinkle imperfections beauty climber","image":"Close profile of a sun-weathered mountaineer in a red shell. Low alpine sun skims her cheek, varied freckles across the nose, fine creases beside the eye, visible pores and tiny pale hairs. Unretouched editorial photograph, 85mm, soft mountains behind. --ar 3:2 --raw --s 60","video":"Six seconds, a close profile of a mountaineer in low sun. She squints into the distance and relaxes. Fine lines gather beside her eye. Keep individual freckles anchored to the skin as her expression changes. Natural pores, no smoothing or flickering texture.","download":"../assets/cinematic/illustration-7.jpg","detail":"Give the face a small action. When she squints, the creases should deepen and relax. Pick one freckle and follow it through the shot. It should move with her skin."},{"n":"08","id":"subtle-handheld-movement","name":"Subtle handheld movement","group":"Motion","cue":"Let the frame rise and settle with the operator’s steps.","alt":"A man in a yellow jacket glances over his shoulder in a crowded market.","text":"Imagine following the yellow jacket through the market. You’re a step behind him when he turns. Your next footfall brings the frame up a little, and then you stop.","keys":"camera shake shoulder drift breathing sway walk human movement handheld tracking follow night market","image":"Shoulder-height documentary still following a man in a yellow jacket through a crowded night market. He glances back, eyes sharp, a soft passing shoulder clips the right edge, slight off-center framing, practical stall lights, 35mm lens. --ar 3:2 --raw --s 60","video":"Six seconds, one handheld follow shot through a night market. Stay one step behind a man in yellow. Let the camera rise and settle a few centimeters with each footfall, then ease to a stop as he looks back. Keep his eyes steady in frame. No random shake.","download":"../assets/cinematic/illustration-8.jpg","detail":"Tie the movement to the operator’s steps. Give it an ending, too. The moment the camera settles on his glance is what makes the walk feel purposeful."},{"n":"09","id":"foreground-parallax","name":"Foreground parallax","group":"Motion","cue":"Track the car so nearby posts pass faster than distant hills.","alt":"A cream station wagon drives behind bridge posts with still water and distant hills in the background.","text":"Imagine riding alongside this car. Each bridge post briefly hides it. The hills beyond the water barely change position.","keys":"depth near far layers foreground parallax car truck dolly tracking lateral speed bridge hills","image":"Side-on tracking photograph of a cream station wagon driving left along a coastal bridge. Sharp car in a gap between dark steel uprights close to the lens. Near posts streak past, the sea and distant hills stay clear, warm low sun, 50mm. --ar 3:2 --raw --s 60","video":"Six seconds, unbroken lateral tracking shot. Drive left alongside a cream station wagon at its speed. Hold the car near center. Close bridge posts sweep right across the lens, the water moves more slowly and distant mountains barely drift. Keep the lens fixed.","download":"../assets/cinematic/illustration-9.jpg","detail":"For parallax, give the camera a path through space. Track left at the car’s speed and put the posts close to the lens. The arrows show the relative distance each layer should travel across the screen."},{"n":"10","id":"180-shutter-angle","name":"180° shutter angle","group":"Motion","cue":"At 24 fps, a 180° shutter exposes each frame for 1/48 second.","alt":"A panning shot keeps a red cyclist relatively sharp against horizontal streaks on the velodrome wall.","text":"The rider’s helmet is easy to pick out. The crowd has stretched into horizontal bands. That combination comes from following the cyclist while the background sweeps past during each exposure.","keys":"shutter speed 180 degrees angle motion blur fps frame rate panning bike cyclist exposure streaks","image":"Panning sports photograph of a cyclist in red sprinting left on a golden velodrome. Follow the rider with a 50mm lens at 1/48 second. Defined helmet and torso, blurred spokes, long horizontal streaks across the stands, warm tungsten light. --ar 3:2 --raw --s 60","video":"Six seconds, side view of a cyclist in red sprinting left around a velodrome. Pan smoothly at the rider’s speed. Aim for 24 fps with a 180-degree shutter, 1/48 second exposure. Keep the torso readable while the track streaks and the spinning wheels blur.","download":"../assets/cinematic/illustration-10.jpg","detail":"At 24 frames per second, a 180° shutter exposes each frame for 1/48 second. Use those settings when available. In a text prompt, also specify what stays legible and which way the blur runs."},{"n":"11","id":"soft-highlight-roll-off","name":"Soft highlight roll-off","group":"Texture","cue":"Keep the weave visible as the curtain approaches white.","alt":"A white linen curtain billows into a dim coastal room. The weave is visible where the cloth catches the sun.","text":"Start at the shaded edge of the curtain and trace a fold toward the sun. You can still see the weave as the linen approaches white. That gradual transition is highlight roll-off.","keys":"dynamic range highlights white clipping clipped overexposed rolloff tone mapping grading contrast fabric linen curtain window","image":"Quiet coastal room, a white linen curtain billowing inward through an open window. Backlit folds with soft highlight roll-off, the linen weave visible even in the brightest cream tones. Blue sea beyond, a seated figure deep in shadow, 35mm film still. --ar 3:2 --raw --s 60","video":"Six seconds, fixed camera in a dark seaside room. Wind lifts a sunlit white linen curtain toward the lens. Let its folds brighten smoothly with soft highlight roll-off. Preserve the woven texture as the cloth crosses the window. Hold exposure steady.","download":"../assets/cinematic/illustration-11.jpg","detail":"Give the brightest part of the picture a texture worth keeping. As the curtain crosses the window, hold exposure steady so the whole room doesn’t brighten and darken with it."},{"n":"12","id":"fine-film-grain","name":"Fine film grain","group":"Texture","cue":"Look for fine, irregular grain in the gray behind the player.","alt":"A black-and-white silhouette of a trumpet player against a gray, visibly grainy backdrop.","text":"The easiest place to judge grain is the gray air above the trumpet. A little variation there ties the bright brass and the black silhouette together.","keys":"35mm analog film grain noir noise monochrome jazz trumpet black white midtones texture finish","image":"Black-and-white 35mm jazz photograph. A trumpet player in dark silhouette against soft silver stage haze. Fine irregular monochrome film grain in the gray midtones, crisp brass highlights, deep blacks, a clean profile, no scratches or dust marks. --ar 3:2 --raw --s 60","video":"Six seconds, a steady black-and-white profile of a trumpet player. Fingers press the valves as a soft stage light catches the bell. Fine monochrome film grain changes independently on every frame, most visible in the gray haze. Keep edges stable and brightness constant.","download":"../assets/cinematic/illustration-12.jpg","detail":"Watch the outline of the bell during playback. The fine pattern should change from frame to frame while the metal keeps its shape. If the edge starts crawling, dial the grain back."}];
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s))
+const icon=s=>'<svg class="ic" aria-hidden="true"><use href="#'+s+'"/></svg>'
+const q=$('#q'),statusLine=$('#status'),lib=$('#library'),zoom=$('#zoom'),reel=$('#reel'),film=$('#film')
+let group='All',visible=items,highlights=true,current=null,words=[]
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()
+const safe=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function highlight(text){
+ if(!words.length)return safe(text)
+ const pattern=new RegExp('('+words.filter(w=>w.length>1).sort((a,b)=>b.length-a.length).join('|')+')','ig')
+ if(!words.some(w=>w.length>1))return safe(text)
+ return safe(text).replace(pattern,'<mark>$1</mark>')
+}
+function syncPrompt(t){
+ const isImg=t.type==='image',s=t[t.type],r=t.el
+ r.querySelectorAll('.formats button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.kind===t.type)))
+ let [main,flags]=s.split(' --ar ')
+ const prompt=r.querySelector('.sample')
+ prompt.innerHTML=highlight(main)+(flags?' <span class="flags">--ar '+highlight(flags)+'</span>':'')
+ prompt.setAttribute('aria-label',isImg?'Midjourney image prompt':'Video prompt')
+ r.querySelector('.copy').title='Copy '+t.name+' '+t.type+' prompt'
+ restore(t)
+}
+function restore(t){
+ clearTimeout(t.timer)
+ const btn=t.el.querySelector('.copy')
+ btn.innerHTML=icon('copy')+'Copy prompt'
+ btn.classList.remove('good')
+}
+function fallback(str){
+ const temp=document.createElement('textarea')
+ temp.value=str
+ temp.setAttribute('readonly','')
+ temp.style.cssText='position:fixed;opacity:0;top:0;left:0;font-size:16px'
+ document.body.append(temp)
+ const prev=document.activeElement
+ let success=false
+ try{
+  temp.focus({preventScroll:true});temp.select();temp.setSelectionRange(0,temp.value.length)
+  success=document.execCommand('copy')
+ }catch{}
+ temp.remove();prev?.focus({preventScroll:true})
+ return success
+}
+async function copyText(t){
+ const btn=t.el.querySelector('.copy'),type=t.type,text=t[type]
+ let ok=false
+ try{await navigator.clipboard.writeText(text);ok=true}catch{ok=fallback(text)}
+ if(t.type!==type)return
+ clearTimeout(t.timer)
+ if(ok){
+  btn.classList.add('good')
+  btn.innerHTML=icon('check')+'Copied'
+  $('#copied').textContent=t.name+' '+type+' prompt copied.'
+ }else{
+  const range=document.createRange()
+  range.selectNodeContents(t.el.querySelector('.sample'))
+  const selection=window.getSelection()
+  selection.removeAllRanges();selection.addRange(range)
+  btn.textContent=/Mac|iPhone|iPad/.test(navigator.platform)?'Press ⌘C':'Press Ctrl+C'
+  $('#copied').textContent='Prompt selected. Use your device’s copy command.'
+ }
+ t.timer=setTimeout(()=>restore(t),ok?2100:5000)
+}
+function init(t){
+ const r=document.getElementById(t.id)
+ t.el=r;t.type='image'
+ t.base=norm([t.name,t.group,t.cue,t.text,t.detail,t.alt,t.keys].join(' '))
+ t.imgKeys=norm(t.image+' Midjourney MJ still')
+ t.vidKeys=norm(t.video+' video Seedance')
+ t.index=t.n+' '+String(Number(t.n))+' '+t.base+' '+t.imgKeys+' '+t.vidKeys
+ r.querySelector('.stage').addEventListener('click',()=>{openFrame(t);zoom.showModal()})
+ r.querySelectorAll('[data-kind]').forEach(b=>b.onclick=()=>{t.type=b.dataset.kind;syncPrompt(t)})
+ r.querySelector('.copy').onclick=()=>copyText(t)
+ syncPrompt(t)
+}
+items.forEach(init)
+const wipe=$('#wipe')
+const moveSlide=()=>{
+ const value=Number(wipe.value)
+ wipe.parentElement.style.setProperty('--split',value+'%')
+ wipe.setAttribute('aria-valuetext',value+' percent original, '+(100-value)+' percent finished')
+ $('.start-tag').style.opacity=value<19?'0':'1'
+ $('.finish-tag').style.opacity=value>81?'0':'1'
+}
+wipe.addEventListener('input',moveSlide)
+moveSlide()
+const last={type:'video',name:'Between Rounds',video:$('.exercise .sample').innerText,el:$('.exercise')}
+$('.exercise .copy').onclick=()=>copyText(last)
+$('.jump').onclick=e=>{e.preventDefault();reset();q.focus({preventScroll:true})}
+all('#watch,#again,.moment').forEach(b=>b.onclick=()=>{
+ const at=Number(b.dataset.time||0)
+ reel.showModal()
+ const seek=()=>{film.currentTime=at}
+ if(film.readyState>=1)seek()
+ else film.addEventListener('loadedmetadata',seek,{once:true})
+ film.play().catch(()=>{})
+})
+function updateDownload(){
+ if(!current)return
+ $('#save').href=highlights?current.download:current.el.querySelector('.stage img').src
+ $('#save').download=current.n+'-'+current.id+(highlights?'-illustrated':'-clean')+'.jpg'
+ $('#save').title=highlights?'Save illustrated frame':'Save clean frame'
+}
+function openFrame(t){
+ current=t
+ $('#z-frame').replaceChildren(t.el.querySelector('img').cloneNode(),t.el.querySelector('.stage>svg').cloneNode(true))
+ $('#z-frame img').loading='eager'
+ $('#z-title').textContent=t.name
+ $('#z-no').textContent=t.n
+ $('#prev').disabled=$('#next').disabled=visible.length<2
+ updateDownload()
+}
+function step(delta){
+ const i=visible.indexOf(current)
+ openFrame(visible[(i+delta+visible.length)%visible.length])
+}
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1)
+all('.highlight').forEach(b=>b.onclick=()=>{
+ highlights=!highlights
+ document.body.classList.toggle('clean',!highlights)
+ all('.highlight').forEach(btn=>btn.setAttribute('aria-checked',String(highlights)))
+ updateDownload()
+})
+
+reel.addEventListener('close',()=>film.pause())
+all('dialog').forEach(d=>{
+ d.querySelector('.dismiss').onclick=()=>d.close()
+ d.onclick=e=>{
+  const b=d.getBoundingClientRect()
+  if(e.target===d&&(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom))d.close()
+ }
+})
+function positionResults(){
+ const top=$('#finder').offsetTop
+ const isSticky=getComputedStyle($('#finder')).position==='sticky'
+ const y=Math.round($('.reader-note').getBoundingClientRect().bottom+window.scrollY)
+ if(isSticky||window.scrollY>y)window.scrollTo(0,y)
+ else window.scrollTo(0,top)
+}
+function refresh(reposition=true){
+ const term=norm(q.value)
+ words=term?term.split(' '):[]
+ const active=group!=='All'||!!q.value
+ document.body.classList.toggle('searching',active)
+ $('#clear').hidden=!q.value
+ all('[data-filter]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===group)))
+ const exact=items.find(t=>term===norm(t.name)||term===t.n||term===String(Number(t.n)))
+ visible=items.filter(t=>{
+  const match=(!exact||t===exact)&&(group==='All'||t.group===group)&&words.every(word=>t.index.includes(word))
+  t.el.hidden=!match
+  if(match){
+   if(words.length){
+    const score=str=>words.reduce((v,w)=>v+(str.includes(w)?1:0),0)
+    const diff=score(t.vidKeys)-score(t.imgKeys)
+    if(diff!==0)t.type=diff>0?'video':'image'
+   }
+   t.el.querySelector('.description').innerHTML=highlight(t.text)
+   t.el.querySelector('.detail').innerHTML=highlight(t.detail)
+   syncPrompt(t)
+  }
+  return match
+ })
+ statusLine.hidden=!active
+ $('#empty').hidden=visible.length!==0
+ $('#status span').textContent=visible.length+' '+(visible.length===1?'technique':'techniques')+(group==='All'?'':' in '+group)
+ if(reposition)positionResults()
+}
+function reset(move=true){q.value='';group='All';refresh(move)}
+q.addEventListener('input',()=>refresh())
+q.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();q.blur();positionResults()}})
+$('#clear').onclick=()=>{q.value='';refresh();q.focus({preventScroll:true})}
+all('.reset').forEach(b=>b.onclick=()=>reset())
+all('[data-filter]').forEach(b=>b.onclick=()=>{group=b.dataset.filter;refresh()})
+
+document.addEventListener('keydown',e=>{
+ if(zoom.open){
+  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
+  return
+ }
+ if(reel.open)return
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&document.activeElement!==q){
+  e.preventDefault();q.focus({preventScroll:true});q.select();positionResults()
+ }
+ if(e.key==='Escape'&&document.activeElement===q){
+  e.preventDefault()
+  if(q.value){q.value='';refresh()}else q.blur()
+ }
+})
+if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView()
+</script><!-- Font license notices
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts) DMSans-Italic[opsz,wght].ttf: Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+–––––––––––––––––––––––––––––-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+–––––––––––––––––––––––––––––-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting – in part or in whole – any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif) InstrumentSerif-Italic.ttf: Copyright 2022 The Instrument Serif Project Authors (https://github.com/Instrument/instrument-serif)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+–––––––––––––––––––––––––––––-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+–––––––––––––––––––––––––––––-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting – in part or in whole – any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ThinItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLight.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-ExtraLightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Light.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-LightItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Regular.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Italic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Medium.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-MediumItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-SemiBoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-Bold.ttf: Copyright 2017 IBM Corp. All rights reserved. IBMPlexMono-BoldItalic.ttf: Copyright 2017 IBM Corp. All rights reserved.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+–––––––––––––––––––––––––––––-
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+–––––––––––––––––––––––––––––-
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded,
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting – in part or in whole – any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+-->
+</body>
+</html>

@@ -1,0 +1,105 @@
+12 WAYS TO MAKE AI VIDEO LOOK CINEMATIC
+By @nabushhh
+
+12 Midjourney prompts · 12 video prompts · 1 boxing exercise
+
+
+01  Negative fill
+
+MIDJOURNEY
+Close portrait of a deckhand in orange oilskins inside a dark wheelhouse. Cold daylight from a single window on the left, black negative fill on the right, deep shadow on the far cheek, a trace of detail in the beard. 50mm, weathered skin, muted blue sea. --ar 3:2 --raw --s 60
+
+VIDEO · 6 SECONDS
+Six seconds, one continuous close-up. A deckhand in orange oilskins turns a few degrees toward a cold window on the left. Hold negative fill on the right so light skims his nose and the far cheek stays dark. The boat rolls gently. Keep exposure fixed.
+
+02  Shallow focus
+
+MIDJOURNEY
+A battered red boxing glove hanging over a ring rope in a blue gym. Extreme detail in the torn seam, shallow depth of field, 85mm at f/1.8. A boxer several metres behind the rope is a soft silhouette. Overhead lights dissolve into round bokeh. --ar 3:2 --raw --s 60
+
+VIDEO · 6 SECONDS
+Six seconds, one take. A worn red glove hangs on a ring rope. Push in slowly, holding focus on a single unraveled stitch. A boxer crosses the far end of the gym, fully out of focus throughout. Let the overhead lights stay soft and round. No focus pull.
+
+03  Side lighting
+
+MIDJOURNEY
+Intimate ringside portrait of a tired boxer with wet braids leaning forward between rounds. Warm late sun from a high window on camera right rakes across her temple, beads of sweat and shoulder. Shadow on the other cheek, faded red rope behind her, 50mm. --ar 3:2 --raw --s 60
+
+VIDEO · 6 SECONDS
+Six seconds, one take at eye level. A boxer leans forward, breathes out and lifts her chin. Strong side light from a high gym window on the right catches sweat along her temple and the edge of a braid. Keep the other cheek in shadow. Follow her eyes with focus.
+
+04  Atmosphere
+
+MIDJOURNEY
+Wide film still of a lone worker crossing an old railway shed. Early sunlight cuts diagonally through high windows. A thin veil of suspended dust reveals one shaft of light against a dark wall, crisp silhouette below, steel and warm amber, 35mm. --ar 3:2 --raw --s 60
+
+VIDEO · 6 SECONDS
+Six seconds, locked wide shot of a dark railway shed. A worker crosses a diagonal shaft of morning sun. Fine dust drifts slowly inside the light and vanishes into shadow at its edge. Expose for the sunlit floor and keep the rest of the shed dark.
+
+05  Motivated lighting
+
+MIDJOURNEY
+Rainy midnight diner, a woman in a burgundy jacket reading a letter. A shaded amber table lamp on the right motivates the warm light on her face and hands. Cool blue window behind her, soft reflections on the dark tabletop, intimate 35mm film still. --ar 3:2 --raw --s 60
+
+VIDEO · 6 SECONDS
+Six seconds in a rainy diner, one steady medium shot. A woman raises a letter toward a small amber lamp on her right. The page catches the light first, then reflects a little warmth onto her chin. Keep the blue window cool. All warm light comes from the lamp.
+
+06  Catchlights
+
+MIDJOURNEY
+Extreme macro portrait of a hazel eye in soft daylight. One small rectangular window catchlight high on the left of the iris. Sharp amber fibers and fine lashes, a moist lower lid, natural skin, 100mm macro lens, no ring light. --ar 3:2 --raw --s 60
+
+VIDEO · 6 SECONDS
+Six seconds, locked macro of a hazel eye. One soft rectangular window reflects high on the iris. The gaze shifts slightly toward the window, then the eyelid blinks once. Keep the reflection tied to that same window and hold focus on the iris.
+
+07  Natural skin texture
+
+MIDJOURNEY
+Close profile of a sun-weathered mountaineer in a red shell. Low alpine sun skims her cheek, varied freckles across the nose, fine creases beside the eye, visible pores and tiny pale hairs. Unretouched editorial photograph, 85mm, soft mountains behind. --ar 3:2 --raw --s 60
+
+VIDEO · 6 SECONDS
+Six seconds, a close profile of a mountaineer in low sun. She squints into the distance and relaxes. Fine lines gather beside her eye. Keep individual freckles anchored to the skin as her expression changes. Natural pores, no smoothing or flickering texture.
+
+08  Subtle handheld movement
+
+MIDJOURNEY
+Shoulder-height documentary still following a man in a yellow jacket through a crowded night market. He glances back, eyes sharp, a soft passing shoulder clips the right edge, slight off-center framing, practical stall lights, 35mm lens. --ar 3:2 --raw --s 60
+
+VIDEO · 6 SECONDS
+Six seconds, one handheld follow shot through a night market. Stay one step behind a man in yellow. Let the camera rise and settle a few centimeters with each footfall, then ease to a stop as he looks back. Keep his eyes steady in frame. No random shake.
+
+09  Foreground parallax
+
+MIDJOURNEY
+Side-on tracking photograph of a cream station wagon driving left along a coastal bridge. Sharp car in a gap between dark steel uprights close to the lens. Near posts streak past, the sea and distant hills stay clear, warm low sun, 50mm. --ar 3:2 --raw --s 60
+
+VIDEO · 6 SECONDS
+Six seconds, unbroken lateral tracking shot. Drive left alongside a cream station wagon at its speed. Hold the car near center. Close bridge posts sweep right across the lens, the water moves more slowly and distant mountains barely drift. Keep the lens fixed.
+
+10  180° shutter angle
+
+MIDJOURNEY
+Panning sports photograph of a cyclist in red sprinting left on a golden velodrome. Follow the rider with a 50mm lens at 1/48 second. Defined helmet and torso, blurred spokes, long horizontal streaks across the stands, warm tungsten light. --ar 3:2 --raw --s 60
+
+VIDEO · 6 SECONDS
+Six seconds, side view of a cyclist in red sprinting left around a velodrome. Pan smoothly at the rider’s speed. Aim for 24 fps with a 180-degree shutter, 1/48 second exposure. Keep the torso readable while the track streaks and the spinning wheels blur.
+
+11  Soft highlight roll-off
+
+MIDJOURNEY
+Quiet coastal room, a white linen curtain billowing inward through an open window. Backlit folds with soft highlight roll-off, the linen weave visible even in the brightest cream tones. Blue sea beyond, a seated figure deep in shadow, 35mm film still. --ar 3:2 --raw --s 60
+
+VIDEO · 6 SECONDS
+Six seconds, fixed camera in a dark seaside room. Wind lifts a sunlit white linen curtain toward the lens. Let its folds brighten smoothly with soft highlight roll-off. Preserve the woven texture as the cloth crosses the window. Hold exposure steady.
+
+12  Fine film grain
+
+MIDJOURNEY
+Black-and-white 35mm jazz photograph. A trumpet player in dark silhouette against soft silver stage haze. Fine irregular monochrome film grain in the gray midtones, crisp brass highlights, deep blacks, a clean profile, no scratches or dust marks. --ar 3:2 --raw --s 60
+
+VIDEO · 6 SECONDS
+Six seconds, a steady black-and-white profile of a trumpet player. Fingers press the valves as a soft stage light catches the bell. Fine monochrome film grain changes independently on every frame, most visible in the gray haze. Keep edges stable and brightness constant.
+
+BETWEEN ROUNDS · FINAL EXERCISE
+
+One continuous six-second shot of a boxer between rounds, red gloves resting on her knees. She takes a breath, lifts her eyes at the bell and starts to stand. Stay at eye level as she rises. Hold focus on her eyes and let the red rope behind her fall soft. High window light from camera right catches a wet braid. Negative fill keeps the opposite cheek in shadow. A trace of chalk dust drifts through the beam behind her. Hear her breath, the bell and the creak of leather. No music or text.
