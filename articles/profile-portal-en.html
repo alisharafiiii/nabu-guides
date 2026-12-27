@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f6f0e5">
+<title>Profile Portal — Climb out of your X profile for Christmas | nabuguides</title>
+<meta name="description" content="Make a 15-second Christmas video with Seedance 2.5. Build two profile images in your browser, copy the timed prompt and fix text that changes during the reveal.">
+
+<link rel="stylesheet" href="../assets/guarded-agent/cover.css">
+<link rel="stylesheet" href="../assets/pressure-points/article.css">
+<style>:root{--night:#10392e;--gold:#f0b539}body{line-height:1.72}strong,b{color:var(--ink)}
+.bar{height:64px}.bar-in{width:min(1120px,calc(100% - 32px))}.brand{font-size:21px;letter-spacing:-.04em}.brand span{color:#b97c00}.nav{gap:20px}.nav .back{font-weight:650}
+.nav a.play,.actions a.play{display:inline-flex;align-items:center;justify-content:center;border:1.6px solid var(--ink);font-size:14px;font-weight:830;color:var(--ink);background:var(--gold);box-shadow:2px 3px 0 var(--ink);line-height:1.25;padding:10px 16px;border-radius:12px;text-decoration:none}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:12px;letter-spacing:.08em;color:#795415}.eyebrow span{display:flex;gap:12px;align-items:center;color:#635e54}.eyebrow span:before{content:"";height:1px;width:44px;background:var(--line)}
+.hero.guarded-cover-hero{padding-top:28px}.guarded-cover{margin:16px 0 32px}.lead{font-size:clamp(20px,2vw,26px);line-height:1.48;letter-spacing:-.018em;max-width:950px;text-wrap:pretty}.lead strong{font-weight:850}
+.jump,.actions,.seeks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.jump{margin:24px 0 0;padding-bottom:27px;border-bottom:1px solid #d4c7b1}.jump a,.seeks button{font:750 14px/1.2 system-ui,sans-serif;cursor:pointer;border:1px solid #c4b9a5;padding:9px 14px;border-radius:22px;background:var(--card);text-decoration:none}
+.jump a:hover,.actions .play:hover,.nav .play:hover,.seeks button:hover,.seeks button:focus-visible{background:#ffdf87;color:var(--ink)}:focus-visible{outline:3px solid #996618;outline-offset:3px}
+.article{max-width:872px;padding:38px 0 90px}.article p{color:#3f3a32;text-wrap:pretty}.article>section>p{max-width:785px}.article a{text-underline-offset:4px;color:var(--night)}h2{font-size:clamp(32px,4.25vw,46px);font-weight:880;letter-spacing:-.048em;margin-top:72px;line-height:1.1;text-wrap:balance}h3{font-size:23px;letter-spacing:-.025em;text-wrap:pretty}
+figure{margin:0}.article .movie,.article .still,.pair,.formats,.measure,.orbit,.quote,.lab,.results{margin:28px 0}.article img,video{display:block;width:100%;height:auto;object-fit:contain}.article figure figcaption,.article .fine{font-size:14px;color:#655d51;line-height:1.5;margin-top:10px}.article .movie{background:#191a16;border-radius:21px;overflow:hidden;color:var(--paper);box-shadow:0 6px 0 #ded3c1}.movie video{background:#151514}.article .movie figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px;margin:0;padding:14px 20px 10px;color:#dcd5c6;font-size:13px}.movie b{color:var(--card);font-size:16px}
+.pair,.formats>div,.orbit{display:grid;grid-template-columns:1fr 1fr;gap:16px}.article .pair img,.still img,.formats img{border-radius:16px}.pair b{color:#835706}.stages b{margin-right:7px}
+.article .prompt-note{font-size:16px;font-style:italic;line-height:1.55}.prompter{margin:12px 0;background:var(--card);border-radius:14px;border:1px solid #cbbda6;overflow:hidden}.prompter summary{display:flex;align-items:center;cursor:pointer;padding:15px 18px;line-height:1.35;font-size:16px;font-weight:750;gap:16px;list-style:none}.prompter summary::-webkit-details-marker{display:none}.prompter summary span{color:#835909;flex:none;letter-spacing:.06em;font-weight:900;font-size:12px}.prompter summary:after{content:"+";font-size:23px;font-weight:500;margin-left:auto;line-height:1}.prompter[open] summary{background:#f7e6ba}.prompter[open] summary:after{content:"−"}.prompter .codebox{border-radius:0;border:0;margin:0}.prompter summary:hover{background:#f8ebcf}.article .codehead{padding:11px 18px}.copy{font-size:13px;padding:8px 14px;min-width:88px}.article pre{font-size:14px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;padding:19px 21px 23px}.prompter pre{font:16px/1.55 system-ui,sans-serif}
+.quote{border-left:6px solid var(--gold);padding:24px 28px;background:var(--night);border-radius:0 19px 19px 0}.quote span{font-size:12px;color:#ffd068;font-weight:850;letter-spacing:.08em}.quote strong{display:block;color:var(--card);font-style:italic;font-size:clamp(26px,4.7vw,48px);line-height:1.15;letter-spacing:-.045em;font-weight:950;margin:5px 0 12px}.article .quote p{color:#fffaee;font-size:16px;margin:0;line-height:1.6}
+.finish{padding:32px 34px;background:#fae8b9}.finish h2{font-size:clamp(29px,3.8vw,39px)}.actions{gap:20px}.actions a{font-size:15px;font-weight:750}.actions a.play{font-size:16px;padding:13px 18px;box-shadow:3px 3px 0 var(--ink)}.article .finish .fine{margin:21px 0 0;color:#554c3b}
+@media(max-width:790px){.measure{padding:19px;gap:20px}.measure .saving{font-size:13px}.orbit{grid-template-columns:1fr;gap:26px}.orbit .movie{width:min(420px,100%);margin:auto}.recipe p{font-size:16px}.recipe h3{font-size:21px}.pair.stages{grid-template-columns:1fr}.article{padding-top:28px}h2{margin-top:54px}}
+@media(max-width:600px){.hero.guarded-cover-hero{padding-top:18px}.guarded-cover{margin:13px 0 23px}.bar{height:58px}.brand{font-size:18px}.nav .play{padding:9px 11px;font-size:13px}.nav{gap:9px}.eyebrow{font-size:10px;letter-spacing:.04em}.eyebrow span:before{width:20px}.lead{font-size:19px;line-height:1.46}.jump{gap:6px;margin-top:16px;padding-bottom:19px}.jump a{font-size:12px;padding:8px 10px}.measure{flex-wrap:wrap;gap:12px;padding:16px;justify-content:space-around}.measure b{font-size:clamp(21px,6.2vw,31px)}.measure .arrow{font-size:21px}.measure span{font-size:12px}.measure .saving{width:100%;text-align:center;padding:7px}.article .movie figcaption{font-size:12px;padding:11px 12px 9px}.movie b{font-size:14px}.seeks,.orbit .seeks{gap:6px;padding:0 12px 14px}.seeks button,.orbit .seeks button{font-size:12px;padding:8px 10px}.article .movie{border-radius:15px}.formats>div,.proof{gap:8px}.formats>div img,.proof img{border-radius:8px}.step{padding:18px 15px 18px 55px}.step::before{left:14px;top:18px;font-size:23px}.step p{font-size:15px}.step h3{font-size:19px}.quote{padding:19px}.results :is(th,td){font-size:clamp(11px,3.2vw,14px);padding:10px 7px}.finish{padding:21px 18px;margin-top:50px;box-shadow:5px 5px 0 var(--ink)}.actions{gap:13px}.actions a.play{font-size:14px}.prompter summary{font-size:15px;gap:8px;padding:14px 12px}.prompter summary span{font-size:10px}.article pre{font-size:12px;padding:15px}.article .prompter pre{font-size:15px}.article .codebox{margin-inline:0}.article .fine,.article figure figcaption{font-size:13px}.article p{line-height:1.62}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{.bar,.jump,.seeks,.actions,.copy,.lab{display:none}.guarded-cover{max-width:70%;margin-inline:auto}figure,.measure,.step,.results,.codebox{break-inside:avoid}h2,h3{break-after:avoid}.article{padding:20px 0}h2{margin-top:30px}.article .movie figcaption,.article .movie b{color:#111}}
+
+.flow-demo{display:block;border:0;border-radius:17px;width:100%;height:calc(min(100cqw,850px) / 1.55 + 112px);background:#10382d}.demo-wrap{container-type:inline-size;margin:26px 0}.article section{scroll-margin-top:84px}.article .pair img{width:100%;display:block}.article .actions{margin-block:20px}.article pre{white-space:pre-wrap;overflow-wrap:anywhere}.article .pair{grid-template-columns:1fr 1fr}.article figcaption{font-size:14px} @media(max-width:480px){.nav .play{font-size:12px;padding:8px}.bar-in{width:calc(100% - 20px)}.nav .back{font-size:12px}.brand{font-size:16px}.article .pair{gap:8px}}
+.article section{scroll-margin-top:80px}.article .finish{border-radius:18px}.article .finish h2,.article .watch h2{margin-top:0}.cost{margin-top:20px;line-height:1.55;color:#4d473c;font-size:16px}
+.watch{display:grid;grid-template-columns: .95fr 1.05fr;align-items:center;gap:30px}
+.watch video{background:#070808;aspect-ratio:560/752;border-radius:20px;box-shadow:0 6px 0 var(--shadow-color,#ded3c1)}
+.watch .fine{margin:14px 0 0}.watch h2{font-size:clamp(27px,3vw,38px);margin-bottom:12px}
+.cue{width:100%;text-align:left;cursor:pointer;display:flex;align-items:center;gap:14px;padding:13px 10px;border:0;border-bottom:1px solid #d6cdbf;background:none;color:var(--ink);font:600 16px/1.4 system-ui,sans-serif}
+.cue span{font:700 14px ui-monospace,monospace;color:#76510b}.cue[aria-current=true],.cue:hover{background:#fae7b6;border-radius:9px;border-color:transparent}.cue:hover{box-shadow:inset 0 0 0 1px #9e7018}
+.studio{padding:24px;background:#fffaf0;border:1.5px solid var(--ink);border-radius:22px;box-shadow:5px 5px 0 var(--ink);margin:26px 0 34px}
+.inputs,.screens{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.studio label{font-size:14px;font-weight:750;display:block;min-width:0}
+.studio input{display:block;width:100%;font:500 16px system-ui;border:1px solid #bcb19e;border-radius:10px;background:#fffefb;padding:10px 12px;margin-top:5px;color:#18170e}
+.filebox{display:flex;align-items:end;gap:10px;margin:14px 0 0}.filebox label{flex:1}.studio input[type=file]{padding:7px;font-size:14px}.filebox button{padding:8px 10px;font:650 14px system-ui;height:40px;background:none;border:1px solid #bcb19e;border-radius:10px;cursor:pointer}
+input::file-selector-button{padding:4px 10px;background:#f7e6ba;border:none;border-radius:4px;margin-right:9px;cursor:pointer}
+.screens{max-width:616px;margin:22px auto 0}.screens figure{min-width:0}
+.screens canvas{display:block;width:100%;height:auto;border-radius:12px;background:#000}
+.screens button{font:800 15px system-ui;color:var(--ink);background:var(--gold);padding:12px 5px;border:1.5px solid var(--ink);border-radius:10px;box-shadow:2px 2px 0 var(--ink);width:100%;margin-top:10px;cursor:pointer}
+.screens button:hover,.filebox button:hover{background:#ffdc84}.slots{padding:0;margin:20px 0;list-style:none}.slots li{display:flex;padding:15px 0;gap:20px;border-top:1px solid var(--line);font-size:17px;line-height:1.52}.slots b{font:700 16px/1.6 ui-monospace,monospace;color:#76510b}
+#recipe{max-height:420px;overflow-y:auto;font:15px/1.65 ui-monospace,monospace}.article .codehead b{color:#ffd875}.article .finish p{margin-bottom:20px}.article .actions .play{color:var(--ink)}
+@media(max-width:740px){.watch{grid-template-columns:1fr;gap:26px}.watch figure{max-width:380px;margin:auto}.studio{padding:15px}.inputs,.screens{gap:10px}.studio input{padding:9px 6px}.screens button{font-size:14px}.slots li{font-size:16px;gap:11px}.slots b{font-size:14px}.article .finish{padding:19px}.article #recipe{font-size:14px}.cue{padding:11px 10px}.cost{font-size:15px}.article .codehead{padding:12px}.copy{min-width:75px}}
+@media(max-width:400px){.screens button{font-size:12px}.studio label{font-size:13px}.filebox{gap:6px}.studio{padding:12px}.article .codehead b{font-size:10px}}
+</style>
+<!-- nabulines-seo:start -->
+<link rel="canonical" href="https://www.nabulines.com/nabuguides/articles/profile-portal-en.html">
+<meta property="og:site_name" content="Nabu Guides">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Profile Portal — Climb out of your X profile for Christmas">
+<meta property="og:description" content="Make a 15-second Christmas video with Seedance 2.5. Build two profile images in your browser, copy the timed prompt and fix text that changes during the reveal.">
+<meta property="og:url" content="https://www.nabulines.com/nabuguides/articles/profile-portal-en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.nabulines.com/nabuguides/assets/profile-portal/social.jpg">
+<meta property="og:image:alt" content="Profile Portal — Climb out of your X profile for Christmas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Profile Portal — Climb out of your X profile for Christmas">
+<meta name="twitter:description" content="Make a 15-second Christmas video with Seedance 2.5. Build two profile images in your browser, copy the timed prompt and fix text that changes during the reveal.">
+<meta name="twitter:image" content="https://www.nabulines.com/nabuguides/assets/profile-portal/social.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="750">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Profile Portal — Climb out of your X profile for Christmas","description":"Make a 15-second Christmas video with Seedance 2.5. Build two profile images in your browser, copy the timed prompt and fix text that changes during the reveal.","url":"https://www.nabulines.com/nabuguides/articles/profile-portal-en.html","inLanguage":"en","image":"https://www.nabulines.com/nabuguides/assets/profile-portal/social.jpg","isPartOf":{"@type":"WebSite","name":"Nabu Guides","url":"https://www.nabulines.com/nabuguides/"},"author":{"@type":"Person","name":"Nabu","url":"https://www.nabulines.com/nabuguides/#about"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.nabulines.com/nabuguides/articles/profile-portal-en.html"}}</script>
+<script src="../assets/site-move.js"></script>
+<!-- nabulines-seo:end -->
+</head>
+<body>
+<header class="bar"><div class="bar-in"><a class="brand" href="../index.html">nabu<span>guides</span></a><nav class="nav" aria-label="Site"><a class="back" href="../index.html#library">All guides</a><a class="play" href="#make">Make yours</a></nav></div></header>
+<main>
+<section class="hero guarded-cover-hero">
+<div class="eyebrow">SEEDANCE 2.5 &nbsp; / &nbsp; BUILD LOG <span>BY NABU</span></div>
+<h1 class="hero-cover-title">Profile Portal — Climb out of your X profile for Christmas</h1>
+<figure class="guarded-cover"><img src="../assets/profile-portal/cover.jpg" width="1500" height="600" alt="Profile Portal. A tiny person climbs through an avatar beside a Christmas tree."></figure>
+
+
+<p class="lead"><strong>My favorite part is the half second when you can only see his eyes.</strong> Then he climbs out of the profile picture, stands on the tabs and pulls a Christmas tree through the same tiny hole.</p>
+<p class="cost"><strong>Before you spend anything</strong> · The profile builder below is free. The video uses <a href="https://fal.ai/models/bytedance/seedance-2.5/us/reference-to-video">Seedance 2.5 Reference to Video on fal</a>, a paid tool. My setup prices out at <strong>about $4.57 for one 15-second test</strong>. Reference length, resolution and retries change the bill. Check the estimate before you run it.</p>
+<nav class="jump" aria-label="Guide sections"><a href="#watch">Watch the test</a><a href="#make">Make the profiles</a><a href="#inputs">Set up fal</a><a href="#prompt">Copy the prompt</a><a href="#fix">Fix the text</a></nav></section>
+<article class="article">
+<section class="watch" id="watch">
+<figure><video id="take" width="560" height="752" controls muted playsinline preload="metadata" poster="../assets/profile-portal/poster.jpg" aria-label="Silent AI test. A man climbs out of a profile, pulls out a tree and switches on the lights." src="../assets/profile-portal/take.mp4"></video><figcaption>Original AI test · 15 seconds · silent. The missing account and its return are part of the skit.</figcaption></figure>
+<div><h2>Watch his feet.</h2><p>The row of tabs gives him a floor. The bottom of the circle gives him a ledge. Those two edges make a flat screenshot feel like a place.</p>
+<p class="fine">Tap a moment to pause on that frame.</p>
+<button class="cue" type="button" data-at="0"><span>00:00</span>Find the empty circle</button>
+<button class="cue" type="button" data-at="1.35"><span>00:01</span>Peek over the rim</button>
+<button class="cue" type="button" data-at="4.55"><span>00:04</span>Stand on the tabs</button>
+<button class="cue" type="button" data-at="9.7"><span>00:09</span>Pull the tree through</button>
+<button class="cue" type="button" data-at="13.45"><span>00:13</span>Check the name in the light</button></div>
+</section>
+<p>See the name change at the end? My motion reference was <a href="https://x.com/yulikay">Yuli Kay’s</a> profile video. Seedance borrowed her profile text along with the movement. I kept this take here because you can see exactly where to fix it.</p>
+<section id="make"><h2>01 &nbsp; Make two versions of your profile</h2>
+<p>Start with the lights off and a hole where the avatar should be. In the second image, bring the avatar back. Keep the header, circle and tabs in exactly the same positions. Leave the right side empty for the tree.</p>
+<div class="studio">
+<div class="inputs"><label>Display name<input id="profileName" type="text" value="Nabu" maxlength="22" autocomplete="off"></label><label>X handle<input id="profileHandle" type="text" value="nabushhh" maxlength="16" autocapitalize="none" autocomplete="off" spellcheck="false"></label></div>
+<div class="filebox"><label>Avatar · optional<input id="avatar" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="clearPhoto" type="button">Reset photo</button></div>
+<p class="fine" id="notice" role="status">The picture stays in this browser. Leave it blank to use your initial.</p>
+<div class="screens">
+<figure><canvas id="emptyPage" width="900" height="1200" aria-label="Opening profile with empty avatar"></canvas><button type="button" data-save="emptyPage" data-file="01-missing.png">Save image 1 ↓</button></figure>
+<figure><canvas id="livePage" width="900" height="1200" aria-label="Restored profile with avatar"></canvas><button type="button" data-save="livePage" data-file="03-restored.png">Save image 3 ↓</button></figure>
+</div>
+<noscript>Enable JavaScript to make and save the images, or prepare two matching 3:4 screenshots manually.</noscript>
+</div>
+<p>Save both PNGs. <strong>Image 2 is your actor.</strong> Use a clear photo of yourself or someone who agreed to appear. I used a brown jacket over a black shirt so you can still see the shoulders against the dark page.</p></section>
+<section id="inputs"><h2>02 &nbsp; Give each reference one job</h2>
+<p>Open <a href="https://fal.ai/models/bytedance/seedance-2.5/us/reference-to-video">Seedance 2.5 Reference to Video</a>. Add three images in this order, then add one video in the video field. The numbers in the prompt refer to the upload order.</p>
+<ul class="slots">
+<li><b>@Image1</b><span><strong>Opening.</strong> Upload <code>01-missing.png</code>. The empty circle is the entrance.</span></li>
+<li><b>@Image2</b><span><strong>Actor.</strong> Use the portrait with the face, hair and outfit you want throughout the shot.</span></li>
+<li><b>@Image3</b><span><strong>Ending.</strong> Upload <code>03-restored.png</code>. This is what the viewer sees after the switch.</span></li>
+<li><b>@Video1</b><span><strong>Movement.</strong> Use a clip you have permission to reuse. Mine ran about 21.5 seconds. The output ran 15.</span></li></ul>
+<h3>How to film your own movement reference</h3>
+<p>Prop up a phone. Film your whole body against a plain wall with a low box on the left and room on the right. Crouch behind the box, peek over it, then plant your hands and step forward. Bow, pull a small tree from behind the box, set it down on the right and tap the star. Hold still for two seconds. Keep the camera locked and any writing out of frame.</p>
+<div class="quote"><span>MY TEST SETTINGS</span><strong>15 seconds · 3:4 portrait · 480p · audio off</strong></div>
+<p>Stay at 480p until the feet land and the branches clear the rim. A higher resolution won’t fix the order of those movements.</p></section>
+<section id="prompt"><h2>03 &nbsp; Copy the timed prompt</h2>
+<p>This is the prompt I ran, adapted for your actor and avatar. Your name and handle update when you edit the fields above. Check the four reference labels before you generate.</p>
+<div class="codebox"><div class="codehead"><b>SEEDANCE 2.5 &nbsp; / &nbsp; ONE TAKE</b><button class="copy" type="button">Copy</button></div><pre id="recipe" tabindex="0">15 seconds, silent fictional Christmas skit. NO BGM. One uninterrupted shot.
+
+REFERENCES
+@Image1 defines the opening black X page, empty circle and error message. @Image2 defines the sole live actor throughout, including their face, hair and outfit. @Image3 defines the restored dark profile with [NAME] and the supplied avatar, visible only after the click. @Video1 defines the miniature physical scale, interaction between person and flat profile, pulling the real tree from the hole and the warm incandescent light effect. Follow the new choreography below.
+
+CAMERA
+Locked screen recording, straight on, full bleed. Static portrait crop. Keep important action inside central 92% height. Top left circular avatar hole, middle profile copy, miniature actor stands on tabs, space at right for tree. Same black background throughout.
+
+0–0.6s Hold completely still on the missing profile. Deep black circular opening.
+
+0.6–3s First the crown of their hair rises slowly over the bottom inner rim INSIDE the circle. Their eyes peek out. Pause. Only now their fingers curl over the lower lip. They plant palms on page, pull their chest then knees through and crawl down onto the tabs on all fours, physically supported at every moment.
+
+3–6s They push themselves slowly upright. They meet the viewer’s gaze, swallow and clasp both hands over their heart. Their eyes drop and shoulders cave in as they bow in silent apology. Chin tucked. Hold for one beat.
+
+6–8s They reach into the empty black circle and pull out a coiled string of unlit bulbs. They cast the loose end up over the header then hook the cable around the profile edge by hand. Bulbs stay dark.
+
+8–11s They brace both feet, reach back inside the same hole and wrestle a full miniature decorated fir out star first, branches compress against rim and spring back. They carry it with two hands to screen right, set the stand firmly down and straighten the star. The tree and account remain dark and the circle empty.
+
+11–12s They raise a switch and visibly press it with their thumb. This physical press triggers the only reveal.
+
+12–13s Warm fairy lights ignite along the header and fir, reflecting in their face and ornaments. Error message clears as account reappears.
+
+13–15s The exact flat avatar artwork from @Image3 emerges from darkness inside the avatar and settles flush in the circle. They stay beside the tree looking up. Hold.
+Real live action fine hair, true fabric folds, contact shadows, 4500K soft key, warm 2400K bulbs. Preserve UI typography. Sound silent, lips closed. English UI {[NAME]} {@[HANDLE]} {This account doesn’t exist}.</pre></div>
+<p>The prompt asks for a remote. In the test his hand goes to the star instead. I’d keep that. Your eye is already on the light when it comes on.</p></section>
+<section id="fix"><h2>04 &nbsp; Keep the name from changing</h2>
+<p>Play the last three seconds at half speed. Watch the name, the handle and the circle separately. Small letters can change even when the actor looks perfect.</p>
+<h3>If the name is wrong</h3>
+<p>In CapCut or Resolve, put image 3 on the track above the video. Start it on the first lit frame. Match the size of the two avatar circles, then crop the overlay to the name and handle only. Keep the left edge aligned and feather the mask by a couple of pixels. If the actor crosses the text, keyframe the mask so his sleeve stays in front.</p>
+<h3>If the tree appears too early</h3>
+<p>Cut the separate string of bulbs from the action. Ask for one object and one trigger. Replace the instructions from second six onward with this shorter version.</p>
+<div class="codebox"><div class="codehead"><b>SIMPLER ENDING &nbsp; / &nbsp; 6–15 SECONDS</b><button class="copy" type="button">Copy</button></div><pre>6–10s. Both hands reach into the empty avatar. A single unlit fir comes through star first. Compress the branches against the rim. Keep the tree dark as the actor carries it right and sets it down.
+10–12s. The actor taps the star. At contact, the tree and header light up together. Warm light reaches the face.
+12–15s. Restore @Image3 in place. Keep the actor beside the tree. Hold the camera still.</pre></div>
+</section>
+<section class="finish"><h2>What else fits through that circle?</h2><p>Try pulling a new product out of the avatar. Keep the same entrance and swap the star tap for the moment you open the box.</p><div class="actions"><a class="play" href="#make">Make my frames ↑</a><a href="cinematic-en.html">12 ways to shoot AI video →</a></div></section>
+</article></main><footer>nabuguides · free practical guides · 2026</footer>
+<script src="../assets/profile-portal/studio.js"></script>
+<script>document.querySelectorAll('.copy').forEach(b => {
+  b.addEventListener('click', async () => {
+    const pre=b.closest('.codebox').querySelector('pre')
+    try {
+      await navigator.clipboard.writeText(pre.textContent)
+      b.textContent='Copied ✓'
+    } catch {
+      const range = document.createRange()
+      range.selectNodeContents(pre)
+      const selection = getSelection()
+      selection.removeAllRanges()
+      selection.addRange(range)
+      if(document.execCommand('copy')){
+        selection.removeAllRanges()
+        b.textContent='Copied ✓'
+      }else b.textContent='Select and copy'
+    }
+    setTimeout(()=>{b.textContent='Copy'},2000)
+  })
+})
+</script>
+</body></html>
