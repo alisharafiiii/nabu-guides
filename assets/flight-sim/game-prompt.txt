@@ -1,0 +1,51 @@
+Build a playable 3D fighter jet simulator with a third-person chase camera. Use the project’s existing engine. For a new browser project, use Three.js. Give me responsive pitch, yaw, roll and throttle controls, a reset key and a short controls legend.
+
+Fly a charcoal delta-wing jet with orange stripes and twin engines down a forested valley, through a sunlit mountain pass, across a lake and into a city at dusk. End with a right bank between two towers. Make the opening narrower than the wingspan with room for a vertical pass. Use collision bounds that rotate with the aircraft.
+
+Start with simple shapes. Make the whole route playable before adding detail. Save one repeatable 40-second flight for before-and-after tests. Add the following upgrades in order. Give each a debug toggle and keep the route, camera, speed and random seed fixed between tests.
+
+TERRAIN
+
+01. Hydraulic erosion
+Bake hydraulic erosion into the terrain heightmap. Carve small channels that join a main valley, with sediment collecting where the slope flattens. Show the untextured result first.
+
+02. Geometry clipmaps
+Use geometry clipmaps with nested terrain grids centered on the moving camera. Blend between levels so the distant ridge stays continuous during a fast bank. Check for cracks and popping.
+
+03. Texture splatting
+Blend grass, exposed rock and snow with texture splatting. Weight each material by slope and altitude. Break up the boundaries with low-frequency noise and keep the steepest faces rocky.
+
+LIGHTING
+
+04. Rayleigh scattering
+Use Rayleigh scattering in the atmosphere model. Fade distant ridges toward the daylight sky color as the viewing distance increases. Preserve the contrast of nearby trees and the jet.
+
+05. Image-based lighting
+Light the jet with image-based lighting from the surrounding sky and terrain. Use a filtered environment map and separate roughness values for painted panels and bare metal. Check the reflections through a bank.
+
+06. Crepuscular rays
+Add subtle crepuscular rays through the gap between the peaks. Use the terrain to block the sunlight and fade the shafts as the sun disappears behind rock. Keep detail in the bright sky.
+
+FLIGHT EFFECTS
+
+07. Wingtip vortices
+Show brief condensation trails along the wingtip vortices in humid, high-lift turns. Spawn them at both wingtips, leave the old trail in world space and let it curl and dissipate as the jet levels out.
+
+08. Shock diamonds
+Render shock diamonds as repeating bright cells inside each afterburner plume. Taper the contrast with distance from the nozzle. Drive intensity with throttle and reserve the brightest values for the core.
+
+09. Vapor cone
+In humid transonic flight, briefly form a translucent vapor cone around the aircraft as local pressure falls. Break it up at the edges and fade it quickly as conditions change. Leave it off in dry air.
+
+CITY & CONTROLS
+
+10. Wave function collapse
+Reserve a continuous flight path through the city. Use wave function collapse with compatible road, corner, intersection and building tiles to fill the surrounding blocks. Validate connectivity and retry a conflicting layout.
+
+11. Interior mapping
+Use interior mapping on the glass facades. Trace the view direction into a virtual room behind each window. Vary room layout and lighting with a stable seed per window so the pattern never flickers.
+
+12. Quaternion rotation
+Store aircraft orientation as a normalized quaternion. Apply player roll in local space and use spherical interpolation for the chase camera. Test a 90-degree bank through the gap, then level out without a camera flip or a sudden snap.
+
+Keep the controls responsive. Target 60 fps on the test device. Profile the same flight after each group and report measured frame times, the test hardware and any shortcuts. If the frame budget is tight, scale back volumetric samples or distant detail. Deliver the runnable project, launch instructions and a way to replay the test flight.

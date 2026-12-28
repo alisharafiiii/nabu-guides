@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101618">
+<title>12 upgrades for a realistic flight sim | nabuguides</title>
+<meta name="description" content="Build a fighter jet game with one copyable prompt. Watch the 40-second flight and search 12 graphics and control techniques, from erosion to the final roll.">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20class%3D%22nabu-icon%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2219%22%20fill%3D%22%23171713%22%2F%3E%3Cpath%20fill%3D%22%23f6f0e5%22%20transform%3D%22translate(-3%200)%22%20d%3D%22M18%2028H32V35C39%2024%2066%2021%2066%2047V73H51V49C51%2036%2033%2036%2033%2050V73H18Z%22%2F%3E%3Ccircle%20fill%3D%22%23e2a51d%22%20cx%3D%2279%22%20cy%3D%2262%22%20r%3D%2211%22%2F%3E%3Cg%20transform%3D%22translate(79%2062.34)%20scale(.11)%22%20fill%3D%22none%22%20stroke%3D%22%23171713%22%3E%3Cpath%20stroke-width%3D%2211%22%20d%3D%22M-40%2060a72%2072%200%201%201%2080%200%22%2F%3E%3Cpath%20stroke-width%3D%229%22%20d%3D%22M-13%20-82v72M13%20-82v72M0%20-72V15%22%2F%3E%3Ccircle%20cy%3D%2234%22%20r%3D%2219%22%20stroke-width%3D%2210%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<link rel="preload" href="../assets/cinematic/sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/flight-sim/pass.jpg" as="image">
+<link rel="stylesheet" href="../assets/flight-sim/flight.css">
+<!-- nabulines-seo:start -->
+<link rel="canonical" href="https://www.nabulines.com/nabuguides/articles/flight-sim-en.html">
+<meta property="og:site_name" content="Nabu Guides">
+<meta property="og:type" content="article">
+<meta property="og:title" content="12 upgrades for a realistic flight sim">
+<meta property="og:description" content="Build a fighter jet game with one copyable prompt. Watch the 40-second flight and search 12 graphics and control techniques, from erosion to the final roll.">
+<meta property="og:url" content="https://www.nabulines.com/nabuguides/articles/flight-sim-en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.nabulines.com/nabuguides/assets/flight-sim/cover.jpg">
+<meta property="og:image:alt" content="One flight. 12 upgrades. An orange-striped fighter jet between sunlit mountains.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="12 upgrades for a realistic flight sim">
+<meta name="twitter:description" content="Build a fighter jet game with one copyable prompt. Watch the 40-second flight and search 12 graphics and control techniques, from erosion to the final roll.">
+<meta name="twitter:image" content="https://www.nabulines.com/nabuguides/assets/flight-sim/cover.jpg">
+<meta property="og:image:width" content="1500">
+<meta property="og:image:height" content="600">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"12 upgrades for a realistic flight sim","description":"Build a fighter jet game with one copyable prompt. Watch the 40-second flight and search 12 graphics and control techniques, from erosion to the final roll.","url":"https://www.nabulines.com/nabuguides/articles/flight-sim-en.html","inLanguage":"en","image":"https://www.nabulines.com/nabuguides/assets/flight-sim/cover.jpg","isPartOf":{"@type":"WebSite","name":"Nabu Guides","url":"https://www.nabulines.com/nabuguides/"},"author":{"@type":"Person","name":"Nabu","url":"https://www.nabulines.com/nabuguides/#about"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.nabulines.com/nabuguides/articles/flight-sim-en.html"}}</script>
+<script src="../assets/site-move.js?v=5"></script>
+<!-- nabulines-seo:end -->
+</head>
+<body id="top">
+<header><nav class="wrap"><a class="brand" href="../#library"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="nabu-icon" aria-hidden="true"><rect width="100" height="100" rx="19" fill="#171713"/><path fill="#f6f0e5" transform="translate(-3 0)" d="M18 28H32V35C39 24 66 21 66 47V73H51V49C51 36 33 36 33 50V73H18Z"/><circle fill="#e2a51d" cx="79" cy="62" r="11"/><g transform="translate(79 62.34) scale(.11)" fill="none" stroke="#171713"><path stroke-width="11" d="M-40 60a72 72 0 1 1 80 0"/><path stroke-width="9" d="M-13 -82v72M13 -82v72M0 -72V15"/><circle cy="34" r="19" stroke-width="10"/></g></svg>nabu<span>guides</span></a><a class="library" href="../#library"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> All guides</a></nav></header>
+<main>
+<section class="hero" aria-labelledby="page-title">
+<div class="scene"><img width="720" height="664" src="../assets/flight-sim/pass.jpg" fetchpriority="high" alt="The orange-striped jet flying through a sunlit pass seen from the chase camera."><div class="overlay" aria-hidden="true"><i></i><i></i><i></i><i></i></div></div>
+<div class="wrap hero-content">
+<div class="flag"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 0 1.4 3.3.5 5.9 9.4 6v1.9l-9.7-2.4-.1 4.5 3.5 2.1v1.2l-5-1-5 1v-1.2l3.5-2.1-.1-4.5-9.7 2.4v-1.9l9.4-6 .5-5.9Z" fill="currentColor" stroke="none"/></svg> Flight sim <span></span> Game development</div>
+<h1 id="page-title">One flight.<br><em>12 upgrades.</em></h1>
+<p>Build a fighter jet game with an AI coding agent. Start over low-poly hills and end with a knife-edge turn between two towers.</p>
+<div class="actions"><button type="button" class="cp primary" data-copy="all-text" aria-label="Copy full game prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy game prompt</span></button><a href="#prompt" class="readlink">Read prompt <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v16M5 13l7 7 7-7"/></svg></a></div>
+<button class="watch" data-time="0" type="button" aria-haspopup="dialog"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> Watch the flight <span>0:40</span></button>
+</div></section>
+<div class="body">
+<section class="wrap brief">
+<h2>Start with a flight you can repeat.</h2>
+<div class="lede"><p>In the opening seconds, the trees are cones and the ground is bright green. That’s enough to test the part I care about first. Can I bank through the gap without the camera flipping?</p>
+<p>Give your coding agent the full prompt below, or use one upgrade at a time in a game you already have. Save a replay before you touch the lighting. It’s much easier to spot a change when the jet flies the same line twice.</p></div>
+</section>
+<div class="wrap">
+<details id="prompt" class="full"><summary><span class="doc"><b>The full game prompt</b><small>Flight controls, route, 12 upgrades and a performance test</small></span></summary>
+<div class="prompt-inner"><div class="docbar"><button type="button" class="cp primary" data-copy="all-text" aria-label="Copy full game prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy game prompt</span></button><a href="../assets/flight-sim/game-prompt.txt" class="download" download="Nabu-Flight-Sim-Prompt.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download .txt</a></div>
+<pre id="all-text">Build a playable 3D fighter jet simulator with a third-person chase camera. Use the project’s existing engine. For a new browser project, use Three.js. Give me responsive pitch, yaw, roll and throttle controls, a reset key and a short controls legend.
+
+Fly a charcoal delta-wing jet with orange stripes and twin engines down a forested valley, through a sunlit mountain pass, across a lake and into a city at dusk. End with a right bank between two towers. Make the opening narrower than the wingspan with room for a vertical pass. Use collision bounds that rotate with the aircraft.
+
+Start with simple shapes. Make the whole route playable before adding detail. Save one repeatable 40-second flight for before-and-after tests. Add the following upgrades in order. Give each a debug toggle and keep the route, camera, speed and random seed fixed between tests.
+
+TERRAIN
+
+01. Hydraulic erosion
+Bake hydraulic erosion into the terrain heightmap. Carve small channels that join a main valley, with sediment collecting where the slope flattens. Show the untextured result first.
+
+02. Geometry clipmaps
+Use geometry clipmaps with nested terrain grids centered on the moving camera. Blend between levels so the distant ridge stays continuous during a fast bank. Check for cracks and popping.
+
+03. Texture splatting
+Blend grass, exposed rock and snow with texture splatting. Weight each material by slope and altitude. Break up the boundaries with low-frequency noise and keep the steepest faces rocky.
+
+LIGHTING
+
+04. Rayleigh scattering
+Use Rayleigh scattering in the atmosphere model. Fade distant ridges toward the daylight sky color as the viewing distance increases. Preserve the contrast of nearby trees and the jet.
+
+05. Image-based lighting
+Light the jet with image-based lighting from the surrounding sky and terrain. Use a filtered environment map and separate roughness values for painted panels and bare metal. Check the reflections through a bank.
+
+06. Crepuscular rays
+Add subtle crepuscular rays through the gap between the peaks. Use the terrain to block the sunlight and fade the shafts as the sun disappears behind rock. Keep detail in the bright sky.
+
+FLIGHT EFFECTS
+
+07. Wingtip vortices
+Show brief condensation trails along the wingtip vortices in humid, high-lift turns. Spawn them at both wingtips, leave the old trail in world space and let it curl and dissipate as the jet levels out.
+
+08. Shock diamonds
+Render shock diamonds as repeating bright cells inside each afterburner plume. Taper the contrast with distance from the nozzle. Drive intensity with throttle and reserve the brightest values for the core.
+
+09. Vapor cone
+In humid transonic flight, briefly form a translucent vapor cone around the aircraft as local pressure falls. Break it up at the edges and fade it quickly as conditions change. Leave it off in dry air.
+
+CITY &amp; CONTROLS
+
+10. Wave function collapse
+Reserve a continuous flight path through the city. Use wave function collapse with compatible road, corner, intersection and building tiles to fill the surrounding blocks. Validate connectivity and retry a conflicting layout.
+
+11. Interior mapping
+Use interior mapping on the glass facades. Trace the view direction into a virtual room behind each window. Vary room layout and lighting with a stable seed per window so the pattern never flickers.
+
+12. Quaternion rotation
+Store aircraft orientation as a normalized quaternion. Apply player roll in local space and use spherical interpolation for the chase camera. Test a 90-degree bank through the gap, then level out without a camera flip or a sudden snap.
+
+Keep the controls responsive. Target 60 fps on the test device. Profile the same flight after each group and report measured frame times, the test hardware and any shortcuts. If the frame budget is tight, scale back volumetric samples or distant detail. Deliver the runnable project, launch instructions and a way to replay the test flight.</pre>
+</div></details>
+<section class="index" id="library" aria-labelledby="index-title">
+<div class="find"><div><h2 id="index-title">Explore the upgrades</h2><p>Select a frame to watch that part of the flight.</p></div>
+<div class="searchbox"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input type="search" id="search" placeholder="Search effects or prompts" aria-label="Search effects or prompts" autocomplete="off"><span id="count" aria-live="polite">12 / 12</span></div></div>
+<div class="filters" role="group" aria-label="Filter by chapter">
+<button type="button" data-group="0" aria-pressed="true">All</button><button type="button" data-group="1" aria-pressed="false">Terrain</button><button type="button" data-group="2" aria-pressed="false">Lighting</button><button type="button" data-group="3" aria-pressed="false">Flight effects</button><button type="button" data-group="4" aria-pressed="false">City &amp; controls</button>
+</div>
+<div id="empty" hidden><strong>No matching upgrades.</strong><button id="reset" type="button">Clear filters</button></div>
+<section class="chapter" id="stage-1">
+<div class="chapter-head"><div><div class="kicker"><b>01 / 04</b> Terrain</div><h3>Give the valley a shape</h3></div><p>Watch the green hills before the textures arrive. You can already tell which way the river would run. If the ravine only reads once the grass is on, spend another pass on the land itself.</p></div>
+<div class="trio"><article class="term" id="effect-01" data-tags="river mountain land noise water drainage Terrain">
+<button class="still" data-time="3.08" type="button" aria-haspopup="dialog" aria-label="Play the flight from Hydraulic erosion, at 3 seconds">
+<img src="../assets/flight-sim/01.jpg" width="720" height="664" loading="lazy" decoding="async" alt="The green hillside now has channels that meet on the valley floor.">
+<span class="time"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> 0:03</span>
+</button>
+<h4><span>01</span>Hydraulic erosion</h4>
+<p>The first clue is the branching gullies. Water cuts connected paths downhill. Random bumps rarely meet that neatly.</p>
+<div class="tools"><details><summary>Read prompt</summary><p id="text-01">Bake hydraulic erosion into the terrain heightmap. Carve small channels that join a main valley, with sediment collecting where the slope flattens. Show the untextured result first.</p><a class="ref" href="https://docs.unity.com/en-us/engine/6000.5/manual/creating-environments/script-terrain/terrain-height/terrain-erosion/hydraulic" target="_blank" rel="noopener">Further reading · Unity <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></details>
+<button type="button" class="cp " data-copy="text-01" aria-label="Copy Hydraulic erosion prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button></div>
+</article>
+<article class="term" id="effect-02" data-tags="lod level of detail draw distance horizon performance Terrain">
+<button class="still" data-time="7.11" type="button" aria-haspopup="dialog" aria-label="Play the flight from Geometry clipmaps, at 7 seconds">
+<img src="../assets/flight-sim/02.jpg" width="720" height="664" loading="lazy" decoding="async" alt="The jet banks over a green valley with ridges extending into the distance.">
+<span class="time"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> 0:07</span>
+</button>
+<h4><span>02</span>Geometry clipmaps</h4>
+<p>Watch the horizon as the jet turns. Nested grids keep the terrain detailed close to the camera and coarser further away.</p>
+<div class="tools"><details><summary>Read prompt</summary><p id="text-02">Use geometry clipmaps with nested terrain grids centered on the moving camera. Blend between levels so the distant ridge stays continuous during a fast bank. Check for cracks and popping.</p><a class="ref" href="https://developer.nvidia.com/gpugems/gpugems2/part-i-geometric-complexity/chapter-2-terrain-rendering-using-gpu-based-geometry" target="_blank" rel="noopener">Further reading · NVIDIA <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></details>
+<button type="button" class="cp " data-copy="text-02" aria-label="Copy Geometry clipmaps prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button></div>
+</article>
+<article class="term" id="effect-03" data-tags="texture map surface ground material grass snow rock Terrain">
+<button class="still" data-time="9.5" type="button" aria-haspopup="dialog" aria-label="Play the flight from Texture splatting, at 9 seconds">
+<img src="../assets/flight-sim/03.jpg" width="720" height="664" loading="lazy" decoding="async" alt="A blue river cuts through grass, trees and gray slopes behind the aircraft.">
+<span class="time"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> 0:09</span>
+</button>
+<h4><span>03</span>Texture splatting</h4>
+<p>Look at the edge of the grass. A blend of surface textures can follow the slope all the way from the riverbank to the rocky ridge.</p>
+<div class="tools"><details><summary>Read prompt</summary><p id="text-03">Blend grass, exposed rock and snow with texture splatting. Weight each material by slope and altitude. Break up the boundaries with low-frequency noise and keep the steepest faces rocky.</p><a class="ref" href="https://www.decarpentier.nl/downloads/InteractivelySynthesizingAndEditingVirtualOutDoorTerrain_report.pdf#page=59" target="_blank" rel="noopener">Further reading · de Carpentier <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></details>
+<button type="button" class="cp " data-copy="text-03" aria-label="Copy Texture splatting prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button></div>
+</article></div>
+</section>
+<section class="chapter" id="stage-2">
+<div class="chapter-head"><div><div class="kicker"><b>02 / 04</b> Lighting</div><h3>Separate the ridges</h3></div><p>The forest starts to feel big when the far trees lose contrast. Follow the light from the blue cliffs to the wing, then through the narrow opening in the rock. All three changes should agree on where the sun is.</p></div>
+<div class="trio"><article class="term" id="effect-04" data-tags="blue fog aerial perspective distance atmosphere haze mountains Lighting">
+<button class="still" data-time="12.94" type="button" aria-haspopup="dialog" aria-label="Play the flight from Rayleigh scattering, at 12 seconds">
+<img src="../assets/flight-sim/04.jpg" width="720" height="664" loading="lazy" decoding="async" alt="A dark jet flies above a bright clearing with blue ridges behind the trees.">
+<span class="time"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> 0:12</span>
+</button>
+<h4><span>04</span>Rayleigh scattering</h4>
+<p>Compare the nearest trees with the cliffs behind them. The atmosphere shifts distant rock toward the sky color while the foreground keeps its contrast.</p>
+<div class="tools"><details><summary>Read prompt</summary><p id="text-04">Use Rayleigh scattering in the atmosphere model. Fade distant ridges toward the daylight sky color as the viewing distance increases. Preserve the contrast of nearby trees and the jet.</p><a class="ref" href="https://ebruneton.github.io/precomputed_atmospheric_scattering/atmosphere/functions.glsl.html" target="_blank" rel="noopener">Further reading · Bruneton <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></details>
+<button type="button" class="cp " data-copy="text-04" aria-label="Copy Rayleigh scattering prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button></div>
+</article>
+<article class="term" id="effect-05" data-tags="ibl pbr reflections roughness hdr hdri metal materials Lighting">
+<button class="still" data-time="15.46" type="button" aria-haspopup="dialog" aria-label="Play the flight from Image-based lighting, at 15 seconds">
+<img src="../assets/flight-sim/05.jpg" width="720" height="664" loading="lazy" decoding="async" alt="The upper surface of the wing picks up the daylight above the clearing.">
+<span class="time"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> 0:15</span>
+</button>
+<h4><span>05</span>Image-based lighting</h4>
+<p>Watch the top of the wing as it banks. The broad highlight should travel across the metal while the orange paint stays in place.</p>
+<div class="tools"><details><summary>Read prompt</summary><p id="text-05">Light the jet with image-based lighting from the surrounding sky and terrain. Use a filtered environment map and separate roughness values for painted panels and bare metal. Check the reflections through a bank.</p><a class="ref" href="https://learnopengl.com/PBR/IBL/Diffuse-irradiance" target="_blank" rel="noopener">Further reading · LearnOpenGL <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></details>
+<button type="button" class="cp " data-copy="text-05" aria-label="Copy Image-based lighting prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button></div>
+</article>
+<article class="term" id="effect-06" data-tags="god rays sun beams volumetric shadows light shafts bloom Lighting">
+<button class="still" data-time="17.64" type="button" aria-haspopup="dialog" aria-label="Play the flight from Crepuscular rays, at 17 seconds">
+<img src="../assets/flight-sim/06.jpg" width="720" height="664" loading="lazy" decoding="async" alt="Sunlight streams through the narrow rock spires behind the jet.">
+<span class="time"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> 0:17</span>
+</button>
+<h4><span>06</span>Crepuscular rays</h4>
+<p>The sun flashes between the peaks. As a ridge covers the sun, the visible shaft should narrow or disappear.</p>
+<div class="tools"><details><summary>Read prompt</summary><p id="text-06">Add subtle crepuscular rays through the gap between the peaks. Use the terrain to block the sunlight and fade the shafts as the sun disappears behind rock. Keep detail in the bright sky.</p><a class="ref" href="https://developer.nvidia.com/gpugems/gpugems3/part-ii-light-and-shadows/chapter-13-volumetric-light-scattering-post-process" target="_blank" rel="noopener">Further reading · NVIDIA <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></details>
+<button type="button" class="cp " data-copy="text-06" aria-label="Copy Crepuscular rays prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button></div>
+</article></div>
+</section>
+<section class="chapter" id="stage-3">
+<div class="chapter-head"><div><div class="kicker"><b>03 / 04</b> Flight effects</div><h3>Read the air around the jet</h3></div><p>Watch where each effect begins. The trails start at the wingtips, the bright bands sit inside the exhaust and the cloud wraps around the airframe. Give each one its own trigger.</p></div>
+<div class="trio"><article class="term" id="effect-07" data-tags="contrails vapor wake trails turn wings particles Flight effects">
+<button class="still" data-time="19.9" type="button" aria-haspopup="dialog" aria-label="Play the flight from Wingtip vortices, at 19 seconds">
+<img src="../assets/flight-sim/07.jpg" width="720" height="664" loading="lazy" decoding="async" alt="Thin white trails curve over the lake behind the banking aircraft.">
+<span class="time"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> 0:19</span>
+</button>
+<h4><span>07</span>Wingtip vortices</h4>
+<p>Trace a white line back to the wing. The turn leaves a curve in the air even after the plane changes direction. Humid air can make the wake visible.</p>
+<div class="tools"><details><summary>Read prompt</summary><p id="text-07">Show brief condensation trails along the wingtip vortices in humid, high-lift turns. Spawn them at both wingtips, leave the old trail in world space and let it curl and dissipate as the jet levels out.</p><a class="ref" href="https://www.understandingflight.com/wake-vortices/" target="_blank" rel="noopener">Further reading · Understanding Flight <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></details>
+<button type="button" class="cp " data-copy="text-07" aria-label="Copy Wingtip vortices prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button></div>
+</article>
+<article class="term" id="effect-08" data-tags="engine nozzle flames fire exhaust afterburner heat throttle Flight effects">
+<button class="still" data-time="22.39" type="button" aria-haspopup="dialog" aria-label="Play the flight from Shock diamonds, at 22 seconds">
+<img src="../assets/flight-sim/08.jpg" width="720" height="664" loading="lazy" decoding="async" alt="Bright repeating bands run down the two exhaust plumes above the lake.">
+<span class="time"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> 0:22</span>
+</button>
+<h4><span>08</span>Shock diamonds</h4>
+<p>Look immediately behind the nozzles. The alternating bright and dim bands give the exhaust a structure you can still read at speed.</p>
+<div class="tools"><details><summary>Read prompt</summary><p id="text-08">Render shock diamonds as repeating bright cells inside each afterburner plume. Taper the contrast with distance from the nozzle. Drive intensity with throttle and reserve the brightest values for the core.</p><a class="ref" href="https://aerospaceweb.org/question/propulsion/q0224.shtml" target="_blank" rel="noopener">Further reading · Aerospaceweb <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></details>
+<button type="button" class="cp " data-copy="text-08" aria-label="Copy Shock diamonds prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button></div>
+</article>
+<article class="term" id="effect-09" data-tags="vapour mach 1 sound barrier condensation mist speed sonic boom Flight effects">
+<button class="still" data-time="24.63" type="button" aria-haspopup="dialog" aria-label="Play the flight from Vapor cone, at 24 seconds">
+<img src="../assets/flight-sim/09.jpg" width="720" height="664" loading="lazy" decoding="async" alt="A short-lived ring of white mist wraps around the jet near the tunnel entrance.">
+<span class="time"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> 0:24</span>
+</button>
+<h4><span>09</span>Vapor cone</h4>
+<p>A white cloud briefly wraps around the wings. It takes the right humidity and pressure drop to make condensation visible. The cloud alone cannot tell you the jet crossed Mach 1.</p>
+<div class="tools"><details><summary>Read prompt</summary><p id="text-09">In humid transonic flight, briefly form a translucent vapor cone around the aircraft as local pressure falls. Break it up at the edges and fade it quickly as conditions change. Leave it off in dry air.</p><a class="ref" href="https://journals.ametsoc.org/doi/10.1175/2008JAS2767.1" target="_blank" rel="noopener">Further reading · AMS <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></details>
+<button type="button" class="cp " data-copy="text-09" aria-label="Copy Vapor cone prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button></div>
+</article></div>
+</section>
+<section class="chapter" id="stage-4">
+<div class="chapter-head"><div><div class="kicker"><b>04 / 04</b> City &amp; controls</div><h3>Make the last turn count</h3></div><p>The towers give you a reason to bank. A building needs a convincing street below it from a distance, a room behind the glass up close and a collision shape you can trust when you roll past.</p></div>
+<div class="trio"><article class="term" id="effect-10" data-tags="wfc procedural street layout generation buildings roads City &amp; controls">
+<button class="still" data-time="28.56" type="button" aria-haspopup="dialog" aria-label="Play the flight from Wave function collapse, at 28 seconds">
+<img src="../assets/flight-sim/10.jpg" width="720" height="664" loading="lazy" decoding="async" alt="An illuminated avenue runs between towers toward the horizon.">
+<span class="time"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> 0:28</span>
+</button>
+<h4><span>10</span>Wave function collapse</h4>
+<p>Follow one avenue all the way down the block. A tile can connect only to compatible neighbors. Reserve the flight corridor first so a valid block cannot close your route.</p>
+<div class="tools"><details><summary>Read prompt</summary><p id="text-10">Reserve a continuous flight path through the city. Use wave function collapse with compatible road, corner, intersection and building tiles to fill the surrounding blocks. Validate connectivity and retry a conflicting layout.</p><a class="ref" href="https://github.com/mxgmn/WaveFunctionCollapse/blob/master/README.md" target="_blank" rel="noopener">Further reading · Gumin <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></details>
+<button type="button" class="cp " data-copy="text-10" aria-label="Copy Wave function collapse prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button></div>
+</article>
+<article class="term" id="effect-11" data-tags="parallax glass building shader window room facade City &amp; controls">
+<button class="still" data-time="30.765" type="button" aria-haspopup="dialog" aria-label="Play the flight from Interior mapping, at 30 seconds">
+<img src="../assets/flight-sim/11.jpg" width="720" height="664" loading="lazy" decoding="async" alt="Lights and rooms are visible behind the glass as the jet passes the towers.">
+<span class="time"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> 0:30</span>
+</button>
+<h4><span>11</span>Interior mapping</h4>
+<p>Watch the windows at the sides of the frame. A room that shifts with your viewing angle sells depth on a flat wall, even during a fast pass.</p>
+<div class="tools"><details><summary>Read prompt</summary><p id="text-11">Use interior mapping on the glass facades. Trace the view direction into a virtual room behind each window. Vary room layout and lighting with a stable seed per window so the pattern never flickers.</p><a class="ref" href="https://www.proun-game.com/Oogst3D/CODING/InteriorMapping/InteriorMapping.pdf#page=1" target="_blank" rel="noopener">Further reading · van Dongen <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></details>
+<button type="button" class="cp " data-copy="text-11" aria-label="Copy Interior mapping prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button></div>
+</article>
+<article class="term" id="effect-12" data-tags="slerp gimbal lock roll bank chase camera interpolation rotation controls City &amp; controls">
+<button class="still" data-time="35.22" type="button" aria-haspopup="dialog" aria-label="Play the flight from Quaternion rotation, at 35 seconds">
+<img src="../assets/flight-sim/12.jpg" width="720" height="664" loading="lazy" decoding="async" alt="The aircraft rolls almost vertically to clear the last gap between towers.">
+<span class="time"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.8 20 12 6 20.2z" fill="currentColor" stroke-width="1"/></svg> 0:35</span>
+</button>
+<h4><span>12</span>Quaternion rotation</h4>
+<p>The jet turns its wings almost vertical. The roll changes the clearance. Quaternions help keep that rotation continuous as the camera follows.</p>
+<div class="tools"><details><summary>Read prompt</summary><p id="text-12">Store aircraft orientation as a normalized quaternion. Apply player roll in local space and use spherical interpolation for the chase camera. Test a 90-degree bank through the gap, then level out without a camera flip or a sudden snap.</p><a class="ref" href="https://threejs.org/docs/pages/Quaternion.html" target="_blank" rel="noopener">Further reading · Three.js <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5H7m12 0v12"/></svg></a></details>
+<button type="button" class="cp " data-copy="text-12" aria-label="Copy Quaternion rotation prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy</span></button></div>
+</article></div>
+</section>
+</section>
+</div>
+</div>
+<section class="debrief"><div class="wrap finish">
+<div><div class="flag"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 0 1.4 3.3.5 5.9 9.4 6v1.9l-9.7-2.4-.1 4.5 3.5 2.1v1.2l-5-1-5 1v-1.2l3.5-2.1-.1-4.5-9.7 2.4v-1.9l9.4-6 .5-5.9Z" fill="currentColor" stroke="none"/></svg> Final check</div><h2>Fly it twice.</h2></div>
+<div><p>Replay the last turn with the upgrades off, then on. Can you read the gap earlier? Does the wing clear the glass in both runs? Check the slowest frames too. At 60 fps, each frame has about 16.7 ms. If the game stutters over the city, try reducing the distance at which windows show interiors.</p>
+<p class="note">The video illustrates the look of each change. The percentage bar counts upgrades. You’ll need to measure frame time in your own game.</p>
+<div class="actions"><button type="button" class="cp primary" data-copy="all-text" aria-label="Copy full game prompt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg><span>Copy game prompt</span></button><a class="download" download="Nabu-Flight-Sim-Prompt.txt" href="../assets/flight-sim/game-prompt.txt"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> Download .txt</a></div></div>
+</div></section>
+</main>
+<footer><div class="wrap"><div>Guide and flight edit by <a href="https://x.com/nabushhh">@nabushhh</a> · Flight footage adapted from <a href="https://www.instagram.com/ali.builds.things/">@ali.builds.things</a></div>
+<a href="#top">Back to top ↑</a></div></footer>
+<dialog id="player" aria-label="Watch the 40-second flight"><div class="playerbox">
+<div class="playerhead"><span>Flight sim <b>/</b> <span id="playing">Intro</span></span><button type="button" id="close" aria-label="Close video"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<video controls playsinline preload="none" width="720" height="1280" poster="../assets/flight-sim/poster.jpg" src="../assets/flight-sim/flight.mp4"><track kind="captions" src="../assets/flight-sim/flight.vtt" srclang="en" label="English"><a href="../assets/flight-sim/flight.mp4">Open flight video</a></video>
+<div class="playerbar"><button id="prev" type="button"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg> Previous</button><button id="next" type="button">Next <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button></div>
+</div></dialog>
+<dialog id="manual" aria-labelledby="manual-title"><form method="dialog"><h2 id="manual-title">Copy the selected prompt</h2><button aria-label="Close"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form><textarea aria-label="Selected prompt" readonly></textarea></dialog>
+<div role="status" aria-live="polite" class="toast"></div>
+<script src="../assets/flight-sim/flight.js" defer></script>
+</body></html>
