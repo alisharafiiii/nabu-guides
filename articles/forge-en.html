@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101112"><title>I hid the sword in Blender. — Nabu Guides</title>
+<meta name="description" content="How we staged a swordsmith shot in Blender, hid the props, and matched the motion to an AI-generated film clip.">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20class%3D%22nabu-icon%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2219%22%20fill%3D%22%23171713%22%2F%3E%3Cpath%20fill%3D%22%23f6f0e5%22%20transform%3D%22translate(-3%200)%22%20d%3D%22M18%2028H32V35C39%2024%2066%2021%2066%2047V73H51V49C51%2036%2033%2036%2033%2050V73H18Z%22%2F%3E%3Ccircle%20fill%3D%22%23e2a51d%22%20cx%3D%2279%22%20cy%3D%2262%22%20r%3D%2211%22%2F%3E%3Cg%20transform%3D%22translate(79%2062.34)%20scale(.11)%22%20fill%3D%22none%22%20stroke%3D%22%23171713%22%3E%3Cpath%20stroke-width%3D%2211%22%20d%3D%22M-40%2060a72%2072%200%201%201%2080%200%22%2F%3E%3Cpath%20stroke-width%3D%229%22%20d%3D%22M-13%20-82v72M13%20-82v72M0%20-72V15%22%2F%3E%3Ccircle%20cy%3D%2234%22%20r%3D%2219%22%20stroke-width%3D%2210%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>@font-face{font-family:DM;src:url(../assets/cinematic/sans.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+@font-face{font-family:Book;src:url(../assets/cinematic/italic.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:Code;src:url(../assets/cinematic/mono.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--paper:#f6f2e9;--soft:#b5b5b1;--bg:#101112;--line:#323537;--warm:#ff975c;--m:500 12px/1.5 Code,monospace;color-scheme:dark}
+*{box-sizing:border-box}body,figure,p,h1,h2,blockquote{margin:0}body{background:var(--bg);color:var(--paper);font:400 19px/1.61 DM,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{font:inherit;color:inherit;text-decoration:none}button,summary{cursor:pointer}button{border:0;background:transparent;padding:0}
+a:hover,button:hover,summary:hover{color:var(--warm)}:focus-visible{outline:2px solid var(--warm);outline-offset:5px}
+.wrap,header,footer{margin-inline:auto;width:min(91%,1136px)}header,footer,.row,.ribbon,.under{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{border-bottom:1px solid var(--line);height:74px}
+.brand{display:flex;align-items:center;font-weight:740;font-size:22px;line-height:1;letter-spacing:-1.4px}.brand span{color:var(--soft);font-weight:480}
+.brand svg{width:34px;height:34px;margin-right:10px;border-radius:8px;box-shadow:0 0 0 1px #343532}
+.small,.logo,.under,.num,.over,.foot{font:var(--m);letter-spacing:.08em;text-transform:uppercase}.logo{letter-spacing:.14em;color:#babdbf}
+.nav{font:600 14px/1.4 DM,sans-serif}.nav b{margin-left:6px;color:var(--warm)}
+.intro{text-align:center;margin:clamp(40px,5vw,76px) auto 32px}
+.over,.num{color:var(--warm);letter-spacing:.17em}
+h1,h2{font-weight:580;line-height:1.04;text-wrap:balance;letter-spacing:-.055em}
+h1{font-size:clamp(54px,6.5vw,92px);margin:.18em 0 .22em}em{font:italic 1.12em/1 Book,serif;letter-spacing:-.029em;color:var(--warm)}
+.intro p{max-width:685px;margin:auto;color:#cbc9c5;font-size:clamp(17px,1.55vw,21px);line-height:1.46;letter-spacing:-.019em;text-wrap:pretty}
+img,video{display:block;width:100%;height:auto}img{background:#1b1c1d}
+.cover img{aspect-ratio:2}.under{gap:10px;margin-top:11px;color:var(--soft);font-size:11px}
+.under .ruler{height:9px;flex:1;background:repeating-linear-gradient(90deg,#81818166 0 1px,transparent 1px 8px)}
+article{margin-top:clamp(42px,6vw,80px)}
+.read{width:min(100%,694px);margin:0 auto;text-wrap:pretty}.read p{color:#deddd8;margin-bottom:1.05em;letter-spacing:-.018em}
+h2{font-size:clamp(38px,4.3vw,59px);margin:.24em 0 .45em;line-height:1.07}
+section{margin:0 auto clamp(58px,7.4vw,100px);scroll-margin-top:28px}
+.media{margin:30px auto;width:min(100%,942px)}.media video,.compare{aspect-ratio:16/9;background:#080808}.media img{aspect-ratio:16/9}
+figcaption,.note{font-size:14px;line-height:1.5;color:var(--soft);margin-top:12px;text-wrap:pretty}
+.row{gap:0;border-bottom:1px solid var(--line);margin-bottom:14px}.row button{flex:1;font-size:16px;font-weight:580;padding:13px 6px;color:var(--soft);border-bottom:2px solid transparent}
+.row button[aria-pressed=true]{color:var(--warm);border-bottom-color:var(--warm)}.row button:hover{color:var(--paper)}
+.row small{font:var(--m);color:inherit;margin-right:9px}
+[hidden]{display:none!important}.film{position:relative;aspect-ratio:16/9;background:#060606}
+.film video{position:absolute;inset:0;object-fit:contain}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-block:32px}
+.plates figcaption{max-width:56ch}.plates img{aspect-ratio:16/9;object-fit:cover}
+.compare{position:relative;overflow:hidden;isolation:isolate;--cut:47%}.compare img{position:absolute;inset:0;object-fit:cover}
+.top{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.handle{position:absolute;inset-block:0;width:2px;left:var(--cut);transform:translateX(-50%);background:var(--warm);box-shadow:0 0 10px #14120f88}
+.handle:after{content:'‹  ›';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:43px;height:43px;background:var(--warm);border-radius:50%;text-align:center;color:#131416;font:600 24px/40px DM,sans-serif;box-shadow:0 2px 16px #0006}
+.compare input{position:absolute;cursor:ew-resize;inset:0;width:100%;height:100%;opacity:0;margin:0;touch-action:pan-y}
+.compare:focus-within{outline:2px solid var(--warm);outline-offset:4px}
+.tag{position:absolute;top:16px;background:#111b;color:#fdf7ef;font:var(--m);font-size:11px;letter-spacing:.07em;border-radius:4px;padding:5px 10px;pointer-events:none}
+.left{left:16px}.right{right:16px}
+blockquote{font:italic clamp(29px,3.2vw,42px)/1.14 Book,serif;color:#ffb385;padding-left:22px;border-left:2px solid var(--warm);margin:30px 0;text-wrap:pretty}
+details{padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:16px;margin:28px 0}
+summary{font-weight:600}details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 14px/1.62 Code,monospace;color:#c4c5c2;max-height:320px;overflow:auto;padding:16px;background:#191b1d}
+.copy{border-radius:50px;background:var(--paper);color:#161717;padding:9px 20px;font-size:14px;font-weight:650}.copy:hover{color:#111;background:var(--warm)}
+.end{font-size:clamp(22px,2.3vw,29px);font-weight:500;line-height:1.35;letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:28px}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--soft);font-size:15px}.foot{color:var(--warm)}
+@media(max-width:720px){.wrap,header,footer{width:90%}header{height:63px}.logo,.row small{display:none}.brand{font-size:20px}.brand svg{width:30px;height:30px}.intro{margin:33px 0 24px}.over,.num{font-size:10px}.nav{font-size:13px}h1{font-size:clamp(44px,11.8vw,65px);line-height:1;margin:.25em 0 .35em}h1 em{white-space:nowrap}body{font-size:17px;line-height:1.55}.under{font-size:9px}.plates{grid-template-columns:1fr;gap:25px}.row button{font-size:14px;padding:11px 0}.media{margin:22px 0}.tag{font-size:9px;top:8px;padding:3px 6px}.left{left:8px}.right{right:8px}.handle:after{width:34px;height:34px;line-height:31px;font-size:20px}figcaption{font-size:13px}.ribbon{flex-wrap:wrap}.ribbon a{font-size:13px}.foot{font-size:10px}.compare,.film,.edge{width:100vw;margin-inline:-5vw}.edge img{width:100vw}.edge figcaption{margin-inline:5vw}.read p{margin-bottom:1em}footer{padding-bottom:32px}details pre{font-size:13px}.intro p{font-size:16px}}
+</style>
+<!-- nabulines-seo:start -->
+<link rel="canonical" href="https://www.nabulines.com/nabuguides/articles/forge-en.html">
+<meta property="og:site_name" content="Nabu Guides">
+<meta property="og:type" content="article">
+<meta property="og:title" content="I hid the sword in Blender. — Nabu Guides">
+<meta property="og:description" content="How we staged a swordsmith shot in Blender, hid the props, and matched the motion to an AI-generated film clip.">
+<meta property="og:url" content="https://www.nabulines.com/nabuguides/articles/forge-en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.nabulines.com/nabuguides/assets/forge/cover.jpg">
+<meta property="og:image:alt" content="I hid the sword in Blender. — Nabu Guides">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="I hid the sword in Blender. — Nabu Guides">
+<meta name="twitter:description" content="How we staged a swordsmith shot in Blender, hid the props, and matched the motion to an AI-generated film clip.">
+<meta name="twitter:image" content="https://www.nabulines.com/nabuguides/assets/forge/cover.jpg">
+<meta property="og:image:width" content="1774">
+<meta property="og:image:height" content="887">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"I hid the sword in Blender. — Nabu Guides","description":"How we staged a swordsmith shot in Blender, hid the props, and matched the motion to an AI-generated film clip.","url":"https://www.nabulines.com/nabuguides/articles/forge-en.html","inLanguage":"en","image":"https://www.nabulines.com/nabuguides/assets/forge/cover.jpg","isPartOf":{"@type":"WebSite","name":"Nabu Guides","url":"https://www.nabulines.com/nabuguides/"},"author":{"@type":"Person","name":"Nabu","url":"https://www.nabulines.com/nabuguides/#about"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.nabulines.com/nabuguides/articles/forge-en.html"}}</script>
+<script src="../assets/site-move.js?v=5"></script>
+<!-- nabulines-seo:end -->
+</head><body id="top">
+<header><a class="brand" href="https://www.nabulines.com/nabuguides/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="nabu-icon" aria-hidden="true"><rect width="100" height="100" rx="19" fill="#171713"/><path fill="#f6f0e5" transform="translate(-3 0)" d="M18 28H32V35C39 24 66 21 66 47V73H51V49C51 36 33 36 33 50V73H18Z"/><circle fill="#e2a51d" cx="79" cy="62" r="11"/><g transform="translate(79 62.34) scale(.11)" fill="none" stroke="#171713"><path stroke-width="11" d="M-40 60a72 72 0 1 1 80 0"/><path stroke-width="9" d="M-13 -82v72M13 -82v72M0 -72V15"/><circle cy="34" r="19" stroke-width="10"/></g></svg>nabu<span>guides</span></a><div class="logo">Build log &nbsp;/&nbsp; Motion</div><a class="nav" href="#shot">Watch the shot <b>↓</b></a></header>
+<main class="wrap">
+<div class="intro"><div class="over">Blender &nbsp; + &nbsp; AI video</div>
+<h1>I hid <em>the sword</em> in Blender.</h1><p>Take the sword and workbench out of a shot. Leave three guys standing there with their arms crossed. Suddenly everyone has questions.</p></div>
+<figure class="cover edge"><img width="1774" height="887" src="../assets/forge/cover.jpg" alt="Illustration of a swordsmith split between a sculpted gray mesh and a finished cinematic forge."></figure>
+<div class="under"><span>Cover illustration</span><span class="ruler"></span><span>By Nabu &nbsp; / &nbsp; @nabushhh</span></div>
+<article>
+<section id="shot">
+<div class="read"><div class="num">01 &nbsp; / &nbsp; The setup</div><h2>Keep an eye on the audience.</h2><p>We spent the most time on the wrist. What sold the joke was the three guys watching. Pause just as the camera comes around to the front and switch between the versions below.</p></div>
+<figure class="media">
+<div class="row" role="group" aria-label="Choose a version of the shot">
+<button type="button" aria-pressed="true" data-tab="0"><small>01</small>Blocking</button>
+<button type="button" aria-pressed="false" data-tab="1"><small>02</small>Wave reveal</button>
+<button type="button" aria-pressed="false" data-tab="2"><small>03</small>Final film</button></div>
+<div class="film">
+<video preload="metadata" aria-label="Gray stage with the three onlookers" playsinline controls poster="../assets/forge/blocking.jpg" src="../assets/forge/blocking.mp4"></video>
+<video preload="metadata" aria-label="Blender wireframe and firelight reveal" playsinline controls hidden poster="../assets/forge/reveal.jpg" src="../assets/forge/reveal.mp4"></video>
+<video preload="metadata" aria-label="AI-generated smith sharpening a sword in the forge" playsinline controls hidden poster="../assets/forge/film.jpg" src="../assets/forge/film.mp4"></video>
+</div><figcaption>Switch versions mid-shot to follow the same moment. All three run for 200 frames at 30 fps, with music and sound effects.</figcaption></figure>
+<div class="read"><p>We gave the camera one continuous move. It starts close to the working arm, pulls back until all three onlookers fit in the frame, then swings around to the other side of the bench. The moment the smith looks up, you can see who’s watching him.</p></div>
+<figure class="media"><img loading="lazy" src="../assets/forge/orbit.jpg" alt="A gray Blender workshop seen from above with the circular camera path marked in orange."><figcaption>The orange arc traces the camera. Each pyramid marks a viewing angle along the way.</figcaption></figure>
+</section>
+<section><div class="read"><div class="num">02 &nbsp; / &nbsp; The mechanics</div><h2>Give the hand a target.</h2><p>The first version had a tell. The working hand floated too far forward, like it was holding a prop. Moving it back put it right on the thigh. The fix was to build the thing he was actually holding.</p></div>
+<div class="plates"><figure><img loading="lazy" src="../assets/forge/tool.jpg" alt="A curved handle connects the glove to the sharpening block."><figcaption>The orange tool shows why the grip can sit above the sword while the stone stays on its edge.</figcaption></figure><figure><video playsinline controls preload="none" poster="../assets/forge/detail.jpg" aria-label="Close-up of the sliding tool and stationary sword" src="../assets/forge/detail.mp4"></video><figcaption>Watch the stone slide between the clamps. The blade stays put.</figcaption></figure></div>
+<div class="read"><p>We clamped the blade with the hilt nearest the smith. A curved metal arm connects the wooden grip to a flat sharpening stone. That offset gives his knuckles room to clear the guard. The stone travels 15.4 cm along the edge, and his free arm hangs loose.</p></div></section>
+<section><div class="read"><div class="num">03 &nbsp; / &nbsp; The reveal</div><h2>Let the mesh show through.</h2><p>For the reveal, we rendered the same camera three ways in Blender. The first pass has the gray figures. The second shows the mesh with the sharpening tool picked out in orange. The third brings in the costumes, the workbench and the firelight.</p></div>
+<figure class="media"><div class="compare">
+<img src="../assets/forge/lit.jpg" alt="Finished Blender forge in warm firelight with the smith on the right."><img class="top" src="../assets/forge/mesh.jpg" alt="The same frame showing the Blender mesh and orange tool.">
+<span class="tag left">MESH</span><span class="tag right">LIT SET</span><div class="handle"></div>
+<input type="range" min="0" max="100" step="1" value="47" aria-label="Proportion of image showing wireframe"></div>
+<figcaption>Drag across frame 122 to compare the mesh and the lit set from the same camera.</figcaption></figure>
+<div class="read"><p>Two curved lines sweep across the shot. The narrow gap between them shows the wireframe just long enough to see how the glove connects to the tool. A tap of steel lands as the warm edge reaches the blade.</p><p>To build the wipe in Blender’s compositor, feed the same camera view into two Mix nodes. The first blends gray into wireframe. The second blends that result into the lit set. Give both masks the same moving curve, then offset one by about an eighth of the frame width. That gap controls how much mesh you see.</p><a class="nav" href="#shot" id="replay">Replay the wave <b>↑</b></a></div></section>
+<section><div class="read"><div class="num">04 &nbsp; / &nbsp; The keyframe</div><h2>Which end is the handle?</h2><p>For the cinematic version, we started with a three-quarter view of the Blender set and a separate portrait for the smith. The most useful sentence in the prompt was about which end of the sword faced him.</p><blockquote>“The red leather wrapped sword hilt with brass crossguard is nearest the craftsman on screen right, the sharp point extends to screen left.”</blockquote></div>
+<div class="plates"><figure><img loading="lazy" src="../assets/forge/reference.jpg" alt="Wide reference render with a sword clamped to a wooden bench."><figcaption>Blender reference. The hilt sits near his body, and the point faces left.</figcaption></figure>
+<figure><img loading="lazy" src="../assets/forge/keyframe.jpg" alt="AI-generated keyframe based on the Blender composition."><figcaption>Generated keyframe. Compare the clamps and the wooden grip before looking at the lighting.</figcaption></figure></div>
+<div class="read"><p>That sentence gives you a quick test for the generated frame. Check the grip, the tip and the point where the stone touches the steel. If any of those are wrong, fix the still before spending another render on motion.</p><details><summary>Read the original keyframe prompt</summary>
+<div class="note">Image 1 is the Blender composition. Image 2 is a portrait of the lead. For your own shot, supply those two references and update the physical description and screen positions.</div>
+<pre id="prompt">Turn image 1 (the wide Blender composition) into ONE convincing full-colour, live-action film frame of a young adult swordsmith in a working medieval forge. Use the man in image 2 strictly for the identity of the lead actor. Match his shaggy black hair over the brow, dark expressive eyes, medium-brown skin, face shape, moustache, goatee, real age and understated expression very closely. Ignore the setting and clothing of image 2. The action is a craftsman sharpening a sword on a bench. Lock the 16:9 framing, camera height, three-quarter perspective, spatial relationships and silhouette of image 1 very carefully while translating the entire scene into a photograph of real actors and physical props. Believable human anatomy and natural proportions, with a little weight forward, feet apart. Fully dressed in a muted indigo linen work shirt, narrow oxblood scarf, battered dark brown leather apron, work pants, leather gauntlets and boots. His head near the upper middle of frame, gaze concentrated down on his work. Keep his far arm loose at his side. His nearer gloved hand at 47% across and 61% down holds a separate wooden-handled sharpening tool with an arched shank, the small green-backed rectangular abrasive block in firm contact with the bright edge of a steel sword fixed across two low black clamps on the wooden bench. The red leather wrapped sword hilt with brass crossguard is nearest the craftsman on screen right, the sharp point extends to screen left. Do not reverse the weapon or duplicate it. The main character's hand holds the tool only. One helmeted guard in real scuffed steel armour visible, standing at the rear right with folded arms, slightly out of focus. Preserve window, tools, anvil and fire positions. Real oak timbers, dark soot-streaked brick hearth with a living bed of coals to right, sparks from hearth only. Natural oblique cold window light from left on his face and gentle firelight along the hair and arm on right, deep shadows with detail, worn textures, sweat, individual strands, fingerprint smudges in steel, minute dust in the air, physically grounded contact shadows, 35mm film grain, gentle optical falloff. Look like an unposed still from a lavish historical drama captured on an actual set. No plastic, mannequin joints, synthetic skin, video game aesthetic, CGI look, split-screen, illustration, borders, titles or lettering.</pre>
+<div class="ribbon"><button class="copy" id="copy" type="button">Copy prompt</button><a id="save" download="Forge-keyframe-prompt.txt" href="../assets/forge/keyframe-prompt.txt">Download .txt ↓</a></div>
+</details></div></section>
+<section><div class="read"><div class="num">05 &nbsp; / &nbsp; The match</div><h2>The gray shot came last.</h2><p>The generated shot looked convincing on its own. Side by side, the wrist changed direction at different moments, and the audience drifted. We tracked the glove in the film, then went back into Blender to adjust the camera, elbow and background figures. The gray version you saw first was one of the last things we finished.</p></div>
+<figure class="media"><video preload="none" aria-label="Gray animation on top and the AI-generated final take beneath" controls playsinline poster="../assets/forge/comparison.jpg" src="../assets/forge/comparison.mp4"></video><figcaption>Blender above, generated take below. The timing matches across the two clips. Watch the glove and the shoulders to see where their paths still differ.</figcaption></figure>
+<div class="read"><p class="end">Try it with your own shot. Hide the prop and play the action once. Bring it back without moving the camera. If the hand still lands in the right place, you’ve got your reveal.</p><a class="nav" id="final" href="#shot">Watch the final film <b>↑</b></a></div></section>
+</article></main>
+<footer><a href="https://x.com/nabushhh">@nabushhh</a><a class="foot" href="#top">Back to top ↑</a><a href="https://www.nabulines.com/nabuguides/">Nabu Guides ↗</a></footer>
+<script>
+const all=(s)=>Array.from(document.querySelectorAll(s)),by=(s)=>document.querySelector(s);
+const clips=all('.film video'),tabs=all('[data-tab]');
+let ix=0;
+all('video').forEach(el=>el.addEventListener('play',()=>all('video').forEach(o=>{if(o!==el)o.pause()})));
+function choose(i,restart=false){
+ const old=clips[ix],next=clips[i],t=restart||old.ended?0:old.currentTime,run=restart||!old.paused;
+ if(i===ix&&!restart)return;
+ old.pause();old.hidden=true;ix=i;next.hidden=false;
+ tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ function seek(){if(ix===i&&Number.isFinite(t))next.currentTime=Math.min(t,Math.max(0,next.duration-1/30))}
+ if(next.readyState>=1)seek();else next.addEventListener('loadedmetadata',seek,{once:true});
+ if(run)next.play().catch(()=>{});
+}
+tabs.forEach((b,i)=>b.addEventListener('click',()=>choose(i)));
+by('#replay').addEventListener('click',()=>choose(1,true));by('#final').addEventListener('click',()=>choose(2,true));
+by('.compare input').addEventListener('input',function(){by('.compare').style.setProperty('--cut',this.value+'%')});
+by('#copy').addEventListener('click',async function(){
+ const str=by('#prompt').textContent;let ok=false;
+ try{await navigator.clipboard.writeText(str);ok=true}catch(e){const r=document.createRange();r.selectNodeContents(by('#prompt'));let sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);try{ok=document.execCommand('copy')}catch(e){}if(ok)sel.removeAllRanges()}
+ this.textContent=ok?'Copied ✓':'Select text to copy';setTimeout(()=>this.textContent='Copy prompt',2000)
+});
+</script></body></html>
