@@ -53,6 +53,7 @@ summary{font-weight:600}details pre{white-space:pre-wrap;overflow-wrap:anywhere;
 .end{font-size:clamp(22px,2.3vw,29px);font-weight:500;line-height:1.35;letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:28px}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--soft);font-size:15px}.foot{color:var(--warm)}
 @media(max-width:720px){.wrap,header,footer{width:90%}header{height:63px}.logo,.row small{display:none}.brand{font-size:20px}.brand svg{width:30px;height:30px}.intro{margin:33px 0 24px}.over,.num{font-size:10px}.nav{font-size:13px}h1{font-size:clamp(44px,11.8vw,65px);line-height:1;margin:.25em 0 .35em}h1 em{white-space:nowrap}body{font-size:17px;line-height:1.55}.under{font-size:9px}.plates{grid-template-columns:1fr;gap:25px}.row button{font-size:14px;padding:11px 0}.media{margin:22px 0}.tag{font-size:9px;top:8px;padding:3px 6px}.left{left:8px}.right{right:8px}.handle:after{width:34px;height:34px;line-height:31px;font-size:20px}figcaption{font-size:13px}.ribbon{flex-wrap:wrap}.ribbon a{font-size:13px}.foot{font-size:10px}.compare,.film,.edge{width:100vw;margin-inline:-5vw}.edge img{width:100vw}.edge figcaption{margin-inline:5vw}.read p{margin-bottom:1em}footer{padding-bottom:32px}details pre{font-size:13px}.intro p{font-size:16px}}
+#original{scroll-margin-top:26px}.take{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,332px);gap:clamp(38px,7vw,112px);align-items:center;max-width:940px;margin:auto}.take-copy p{color:#deddd8;letter-spacing:-.018em}.take video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#151618;border-radius:14px;box-shadow:0 0 0 1px #ffffff1f}.moments{margin-top:28px}.moments button{width:100%;display:flex;align-items:center;gap:18px;padding:15px 2px;text-align:left;border-top:1px solid var(--line);font-size:16px;font-weight:520}.moments button:last-child{border-bottom:1px solid var(--line)}.moments span,.moments b{color:var(--warm);font:var(--m)}.moments b{margin-left:auto;font-size:17px}@media(max-width:720px){.take{display:flex;flex-direction:column;gap:18px}.take figure{width:min(100%,350px,39svh);align-self:center}.moments{display:none}.take-copy p{font-size:16px}.take-copy h2{margin-bottom:12px}}
 </style>
 <!-- nabulines-seo:start -->
 <link rel="canonical" href="https://www.nabulines.com/nabuguides/articles/holographic-glass-en.html">
@@ -81,6 +82,18 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--soft);fo
 <figure class="cover edge"><img width="1983" height="793" src="../assets/holographic-glass/cover.jpg" alt="Illustration of a hand gripping a transparent display with a wireframe helmet."></figure>
 <div class="under"><span>Cover illustration</span><span class="ruler"></span><span>By Nabu &nbsp; / &nbsp; @nabushhh</span></div>
 <article>
+<section id="original" aria-labelledby="take-title">
+<div class="take">
+<div class="take-copy"><div class="num">Original take &nbsp; / &nbsp; 24 fps</div>
+<h2 id="take-title">What the camera <em>saw.</em></h2>
+<p>Here’s the full take, straight from the shoot. Watch my thumb cover the left edge of the pattern, then follow my other hand as I swipe. Those two movements tell us where to put the grip and when to change cards.</p>
+<div class="moments" aria-label="Jump to a moment in the recording" role="group" hidden>
+<button type="button" data-time="0"><span>00:00</span> The empty desk <b aria-hidden="true">↗</b></button>
+<button type="button" data-time="4.4"><span>00:04</span> The tracking pattern <b aria-hidden="true">↗</b></button>
+<button type="button" data-time="8.2"><span>00:08</span> The finger swipe <b aria-hidden="true">↗</b></button>
+</div></div>
+<figure><video id="recording" width="540" height="960" controls playsinline preload="metadata" poster="../assets/holographic-glass/original.jpg" aria-label="Original phone recording with tracking markers and hand gestures" src="../assets/holographic-glass/original.mp4"><track kind="captions" srclang="en" label="English" src="../assets/holographic-glass/original.vtt"> <a href="../assets/holographic-glass/original.mp4">Watch the original recording</a></video></figure>
+</div></section>
 <section><div class="read"><div class="num">01 &nbsp; / &nbsp; The trick</div><h2>Watch the <em>thumb.</em></h2>
 <p>The easiest way to make someone believe you’re holding a piece of glass is to give your hand something real to hold. We used a phone with eight black and white squares on its screen. Those squares tell the computer where to draw the glass as your wrist turns.</p>
 <p>My friend built the original effect with Claude. We used code to track the phone, replace it with a view of the desk and draw the grip and glass. In our edit, we changed the character cards and restored the opening and closing of the take. The portraits are separate assets. You can use your own artwork.</p>
@@ -129,6 +142,12 @@ Render a short preview of the hardest swipe first. On approval, export the full 
 </article></main><footer><a href="https://x.com/nabushhh">@nabushhh</a><a class="foot" href="#top">Back to top ↑</a><a href="https://www.nabulines.com/nabuguides/">Nabu Guides ↗</a></footer>
 <script>
 const by=s=>document.querySelector(s);
+const reel=by('#recording'),moments=by('.moments');
+moments.hidden=false;
+moments.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+ reel.currentTime=Number(b.dataset.time);
+ reel.play().catch(()=>reel.focus());
+}));
 function draw(){
  const n=Number(by('#step').value);
  for(const [id,show] of Object.entries({mobile:n===1,panel:n>=3,thumb:n!==3,nail:n!==3})) by('#'+id).setAttribute('visibility',show?'visible':'hidden');
