@@ -41,6 +41,7 @@
   'use strict';
   const config = {
     handle: 'nabu_lines',
+    skipDelayMs: 9000,
     // Article title, preview and destination default to the page's metadata and URL.
     // To override a specific page, add 'slug-en.html': {title, preview, url} below.
     overrides: {},
@@ -137,6 +138,7 @@
         #follow{background:#ffc344;color:#14120e}
         #follow:hover{background:#ffd376}
         button{margin-top:8px;min-height:46px;background:none;border:0;color:#ccc;font:500 14px system-ui;text-decoration:underline;text-underline-offset:4px}
+        button:disabled{visibility:hidden}
         button:hover{color:white}
         a:focus-visible,button:focus-visible{outline:3px solid #86bfff;outline-offset:4px}
       </style>
@@ -146,9 +148,9 @@
           <img alt="">
           <small>FREE GUIDE</small>
           <h1 id="title" dir="auto"></h1>
-          <p id="hint">Follow me on X for new guides, or jump straight in for free.</p>
+          <p id="hint">Follow me on X for new guides.</p>
           <a id="follow" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.1 8.1L23.3 22h-6.6l-5.2-7.3L5 22H1.8l8.2-9.3L1.9 2h6.8l4.7 6.2zM17.8 20h1.8L7.7 3.9H5.8z"/></svg><span></span></a>
-          <button type="button">Continue without following</button>
+          <button type="button" disabled>Continue without following</button>
         </section>
       </dialog>`;
     const q = s => root.querySelector(s);
@@ -163,8 +165,10 @@
     document.documentElement.append(host);
     const events = new AbortController();
     const options = {signal:events.signal};
+    let skipTimer;
     function finish() {
       if (!dialog.open) return;
+      clearTimeout(skipTimer);
       events.abort();
       dialog.close();
       host.remove();
@@ -179,10 +183,15 @@
     function sync() { if (unlocked()) finish(); }
     window.addEventListener('pageshow',sync,options);
     window.addEventListener('storage',e => { if (e.key === key) sync(); },options);
-    dialog.addEventListener('cancel', e => { e.preventDefault(); continueReading(); });
+    dialog.addEventListener('cancel', e => {
+      e.preventDefault();
+      if (next.disabled) location.assign(q('#library').href);
+      else continueReading();
+    });
     next.onclick = continueReading;
     q('#follow').onclick = () => setTimeout(continueReading,0);
     dialog.showModal();
+    skipTimer = setTimeout(() => { next.disabled = false; }, config.skipDelayMs);
   }
   document.addEventListener('DOMContentLoaded',init,{once:true});
 })();
