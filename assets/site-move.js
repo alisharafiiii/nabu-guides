@@ -36,17 +36,32 @@
   location.replace(destination);
 })();
 
-// Optional follow invitation, dismissed once per browser across the library.
+// Optional full-screen invitation, remembered across the library.
 (() => {
   'use strict';
-  const config = { handle: 'nabu_lines' };
+  const config = {
+    handle: 'nabu_lines',
+    // Article title, preview and destination default to the page's metadata and URL.
+    // To override a specific page, add 'slug-en.html': {title, preview, url} below.
+    overrides: {},
+    resources: {
+      'cloud-fa': 'downloads/first-ai-agent-beginners-guide-fa.pdf',
+      'offline-fa': 'downloads/offline-ai-agent-guide-fa.pdf',
+      'cloud-en': 'https://x.com/nabu_lines/status/2083629179724038522',
+      'offline-en': 'https://x.com/nabu_lines/status/2083970762982003019',
+      'langchain-en': 'https://x.com/nabu_lines/status/2085354137772818508'
+    }
+  };
   const base = new URL('../', document.currentScript.src);
-  if (location.hostname === 'alisharafiiii.github.io') return;
   const path = location.pathname.slice(base.pathname.length);
+  if (location.hostname === 'alisharafiiii.github.io') return;
   const article = /^articles\/[^/]+\.html$/.test(path);
   if (!article && path && path !== 'index.html') return;
+  const resource = new URLSearchParams(location.search).get('read');
   const key = 'nabu.guides.unlocked.v1.' + config.handle;
-  function dismissed() {
+  const preview = article && new URLSearchParams(location.search).get('preview') === 'gate';
+  function unlocked() {
+    if (preview) return false;
     try { return localStorage.getItem(key) === 'yes'; } catch { return false; }
   }
   function invite() {
@@ -55,82 +70,119 @@
     script.src = new URL('assets/newsletter-invite.js?v=5', base);
     document.head.append(script);
   }
+  const lock = document.createElement('style');
+  if ((article || Object.hasOwn(config.resources, resource)) && !unlocked()) {
+    lock.textContent = 'html:root{background:#101010!important;overflow:hidden!important}html:root body{opacity:0!important;pointer-events:none!important}';
+    document.head.append(lock);
+  }
   function init() {
-    if (!article) {
-      // Preserve old bookmarks without intercepting any library links.
-      const resources = {
-      'cloud-fa': 'downloads/first-ai-agent-beginners-guide-fa.pdf',
-      'offline-fa': 'downloads/offline-ai-agent-guide-fa.pdf',
-      'cloud-en': 'https://x.com/nabu_lines/status/2083629179724038522',
-      'offline-en': 'https://x.com/nabu_lines/status/2083970762982003019',
-      'langchain-en': 'https://x.com/nabu_lines/status/2085354137772818508'
-      };
-      const id = new URLSearchParams(location.search).get('read');
-      if (Object.hasOwn(resources, id)) return location.replace(new URL(resources[id],base));
+    const meta = name => document.querySelector('meta[property="og:' + name + '"]')?.content;
+    let item;
+    if (article) {
+      item = { title: meta('title') || document.title, preview: meta('image'), ...config.overrides[path.slice(9)] };
+    } else {
+      // Only route to real library links. Never redirect to a visitor-supplied URL.
+      for (const link of document.querySelectorAll('.card a.language-link')) {
+        const id = Object.keys(config.resources).find(k => config.resources[k] === link.getAttribute('href'));
+        if (!id) continue;
+        const card = link.closest('.card');
+        if (id === resource) item = {title:card.querySelector('h3').textContent,preview:card.querySelector('img')?.src,url:link.href};
+        if (!unlocked()) {
+          link.href = new URL('?read=' + id, base);
+          link.removeAttribute('target');
+        }
+      }
+    }
+    if (!item) { lock.remove(); invite(); return; }
+    const share = 'https://x.com/intent/tweet?' + new URLSearchParams({text:item.title + ' via @' + config.handle,url:preview ? new URL(path,base).href : location.href});
+    function reveal() {
+      lock.remove();
+      if (item.url) { location.replace(item.url); return; }
+      const footer = document.querySelector('footer');
+      if (footer) {
+        const row = document.createElement('div');
+        row.style.cssText = 'text-align:center;margin:32px auto;direction:ltr';
+        const link = document.createElement('a');
+        link.href = share;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = 'Share this on X ↗';
+        link.style.cssText = 'display:inline-block;padding:12px 20px;border-radius:30px;background:#171713;color:#fff;font:600 14px system-ui;text-decoration:none';
+        row.append(link);
+        footer.before(row);
+      }
       invite();
-      return;
     }
-    invite();
-    const footer = document.querySelector('footer');
-    if (footer) {
-      const row = document.createElement('div');
-      row.style.cssText = 'text-align:center;margin:32px auto;direction:ltr';
-      const link = document.createElement('a');
-      const title = document.querySelector('meta[property="og:title"]')?.content || document.title;
-      link.href = 'https://x.com/intent/tweet?' + new URLSearchParams({text:title + ' via @' + config.handle,url:location.href});
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.textContent = 'Share this on X ↗';
-      link.style.cssText = 'display:inline-block;padding:12px 20px;border-radius:30px;background:#171713;color:#fff;font:600 14px system-ui;text-decoration:none';
-      row.append(link);
-      footer.before(row);
-    }
-    if (dismissed()) return;
-    const host = document.createElement('nabu-invite');
+    if (unlocked()) { reveal(); return; }
+    const host = document.createElement('div');
     const root = host.attachShadow({mode:'open'});
     root.innerHTML = `
       <style>
-        :host{display:block;position:relative;width:min(92%,940px);margin:18px auto;direction:ltr}
-        aside{display:flex;align-items:center;justify-content:space-between;gap:16px;background:#161614;color:#faf8f1;padding:16px 22px;border:1px solid #343430;border-radius:18px;font:15px/1.45 system-ui,sans-serif;text-align:left}
-        strong{display:block;font-size:18px;letter-spacing:-.5px}
-        p{margin:2px 0 0;color:#c5c5bf}
-        div{display:flex;align-items:center;gap:16px}
-        a,button{display:flex;align-items:center;justify-content:center;gap:9px;white-space:nowrap;min-height:44px;cursor:pointer}
-        a{padding:0 20px;border-radius:12px;font-weight:700;background:#ffc344;color:#14120e;text-decoration:none}
-        a:hover{background:#ffd376}
-        button{font:500 14px system-ui;color:#ccc;background:none;border:0;text-decoration:underline;text-underline-offset:4px;padding:0}
+        :host{all:initial}
+        *{box-sizing:border-box}
+        dialog{border:0;padding:0;max-width:none;max-height:none;width:100%;height:100%;background:#101010;color:#faf8f1;font:16px/1.5 system-ui,sans-serif;direction:ltr;text-align:left;overscroll-behavior:contain}
+        dialog::backdrop{background:#101010}
+        section{width:min(100%,486px);padding:28px 22px;margin:auto;min-height:100%;display:flex;flex-direction:column;justify-content:center}
+        nav,a,button,small{display:flex;align-items:center}
+        nav{justify-content:space-between;margin-bottom:24px}
+        a{color:inherit;text-decoration:none}
+        nav a{font-size:14px;gap:6px;color:#ccc}
+        b{font-size:19px;letter-spacing:-.9px}
+        b span{font-weight:400} b i{color:#ffbd30}
+        img{display:block;width:100%;aspect-ratio:5/2;object-fit:contain;background:#191919;border-radius:16px}
+        small{margin-top:22px;gap:7px;font-size:11px;letter-spacing:1.6px;color:#ffc44b;font-weight:700}
+        h1{font-size:clamp(24px,6.8vw,32px);line-height:1.12;letter-spacing:-.035em;margin:10px 0;text-wrap:balance}
+        p{font-size:15px;color:#bbb;margin:0 0 22px}
+        #follow,button{width:100%;min-height:52px;justify-content:center;gap:10px;border-radius:13px;font:650 16px system-ui;cursor:pointer}
+        #follow{background:#ffc344;color:#14120e}
+        #follow:hover{background:#ffd376}
+        button{margin-top:8px;min-height:46px;background:none;border:0;color:#ccc;font:500 14px system-ui;text-decoration:underline;text-underline-offset:4px}
         button:hover{color:white}
-        :focus-visible{outline:3px solid #86bfff;outline-offset:3px}
-        @media(max-width:820px){aside,div{flex-direction:column;text-align:center}aside{gap:14px;padding:16px 16px 6px}div{width:100%;gap:2px}a{box-sizing:border-box;width:100%}}
-        @media print{:host{display:none}}
+        a:focus-visible,button:focus-visible{outline:3px solid #86bfff;outline-offset:4px}
       </style>
-      <aside lang="en" aria-label="Follow Nabu on X">
-        <header><strong>Want the next guide?</strong><p>Follow me on X for new guides.</p></header>
-        <div>
-          <a target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.1 8.1L23.3 22h-6.6l-5.2-7.3L5 22H1.8l8.2-9.3L1.9 2h6.8l4.7 6.2zM17.8 20h1.8L7.7 3.9H5.8z"/></svg><span></span></a>
+      <dialog lang="en" aria-labelledby="title" aria-describedby="hint">
+        <section>
+          <nav><a id="library">← All guides</a><b>nabu<span>guides</span><i>.</i></b></nav>
+          <img alt="">
+          <small>FREE GUIDE</small>
+          <h1 id="title" dir="auto"></h1>
+          <p id="hint">Follow me on X for new guides, or jump straight in for free.</p>
+          <a id="follow" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.1 8.1L23.3 22h-6.6l-5.2-7.3L5 22H1.8l8.2-9.3L1.9 2h6.8l4.7 6.2zM17.8 20h1.8L7.7 3.9H5.8z"/></svg><span></span></a>
           <button type="button">Continue without following</button>
-        </div>
-      </aside>`;
-    const follow = root.querySelector('a');
-    follow.href = 'https://x.com/' + config.handle;
-    follow.querySelector('span').textContent = 'Follow @' + config.handle;
+        </section>
+      </dialog>`;
+    const q = s => root.querySelector(s);
+    q('#title').textContent = item.title;
+    q('#library').href = new URL('#library', base);
+    q('#follow').href = 'https://x.com/' + config.handle;
+    q('#follow span').textContent = 'Follow @' + config.handle;
+    const image = q('img');
+    image.onerror = () => image.remove();
+    if (item.preview) image.src = item.preview; else image.remove();
+    const dialog = q('dialog'), next = q('button');
+    document.documentElement.append(host);
     const events = new AbortController();
-    function close() {
+    const options = {signal:events.signal};
+    function finish() {
+      if (!dialog.open) return;
       events.abort();
+      dialog.close();
       host.remove();
+      reveal();
     }
-    function dismiss() {
-      try { localStorage.setItem(key,'yes'); } catch {}
-      close();
+    function continueReading() {
+      if (!preview) {
+        try { localStorage.setItem(key,'yes'); } catch {}
+      }
+      finish();
     }
-    root.querySelector('button').onclick = dismiss;
-    follow.onclick = () => setTimeout(dismiss,0);
-    for (const event of ['pageshow','storage']) {
-      window.addEventListener(event, () => { if (dismissed()) close(); }, {signal:events.signal});
-    }
-    const main = document.querySelector('main');
-    if (main) main.before(host);
-    else document.body.prepend(host);
+    function sync() { if (unlocked()) finish(); }
+    window.addEventListener('pageshow',sync,options);
+    window.addEventListener('storage',e => { if (e.key === key) sync(); },options);
+    dialog.addEventListener('cancel', e => { e.preventDefault(); continueReading(); });
+    next.onclick = continueReading;
+    q('#follow').onclick = () => setTimeout(continueReading,0);
+    dialog.showModal();
   }
   document.addEventListener('DOMContentLoaded',init,{once:true});
 })();
