@@ -1,0 +1,144 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101112"><title>How we turned a phone into a holographic character select screen — Nabu Guides</title>
+<meta name="description" content="Film two phones, track the screen and turn a wrist flick into a glass character menu. Get the marker sheet, tracking code and a copyable build prompt.">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20100%20100%22%20class%3D%22nabu-icon%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2219%22%20fill%3D%22%23171713%22%2F%3E%3Cpath%20fill%3D%22%23f6f0e5%22%20transform%3D%22translate(-3%200)%22%20d%3D%22M18%2028H32V35C39%2024%2066%2021%2066%2047V73H51V49C51%2036%2033%2036%2033%2050V73H18Z%22%2F%3E%3Ccircle%20fill%3D%22%23e2a51d%22%20cx%3D%2279%22%20cy%3D%2262%22%20r%3D%2211%22%2F%3E%3Cg%20transform%3D%22translate(79%2062.34)%20scale(.11)%22%20fill%3D%22none%22%20stroke%3D%22%23171713%22%3E%3Cpath%20stroke-width%3D%2211%22%20d%3D%22M-40%2060a72%2072%200%201%201%2080%200%22%2F%3E%3Cpath%20stroke-width%3D%229%22%20d%3D%22M-13%20-82v72M13%20-82v72M0%20-72V15%22%2F%3E%3Ccircle%20cy%3D%2234%22%20r%3D%2219%22%20stroke-width%3D%2210%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E">
+<style>@font-face{font-family:DM;src:url(../assets/cinematic/sans.woff2) format('woff2');font-weight:100 1000;font-display:swap}
+@font-face{font-family:Book;src:url(../assets/cinematic/italic.woff2) format('woff2');font-style:italic;font-display:swap}
+@font-face{font-family:Code;src:url(../assets/cinematic/mono.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--paper:#f6f2e9;--soft:#b5b5b1;--bg:#101112;--line:#323537;--warm:#ff975c;--m:500 12px/1.5 Code,monospace;color-scheme:dark}
+*{box-sizing:border-box}body,figure,p,h1,h2,blockquote{margin:0}body{background:var(--bg);color:var(--paper);font:400 19px/1.61 DM,sans-serif;-webkit-font-smoothing:antialiased}
+a,button{font:inherit;color:inherit;text-decoration:none}button,summary{cursor:pointer}button{border:0;background:transparent;padding:0}
+a:hover,button:hover,summary:hover{color:var(--warm)}:focus-visible{outline:2px solid var(--warm);outline-offset:5px}
+.wrap,header,footer{margin-inline:auto;width:min(91%,1136px)}header,footer,.row,.ribbon,.under{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{border-bottom:1px solid var(--line);height:74px}
+.brand{display:flex;align-items:center;font-weight:740;font-size:22px;line-height:1;letter-spacing:-1.4px}.brand span{color:var(--soft);font-weight:480}
+.brand svg{width:34px;height:34px;margin-right:10px;border-radius:8px;box-shadow:0 0 0 1px #343532}
+.small,.logo,.under,.num,.over,.foot{font:var(--m);letter-spacing:.08em;text-transform:uppercase}.logo{letter-spacing:.14em;color:#babdbf}
+.nav{font:600 14px/1.4 DM,sans-serif}.nav b{margin-left:6px;color:var(--warm)}
+.intro{text-align:center;margin:clamp(40px,5vw,76px) auto 32px}
+.over,.num{color:var(--warm);letter-spacing:.17em}
+h1,h2{font-weight:580;line-height:1.04;text-wrap:balance;letter-spacing:-.055em}
+h1{font-size:clamp(54px,6.5vw,92px);margin:.18em 0 .22em}em{font:italic 1.12em/1 Book,serif;letter-spacing:-.029em;color:var(--warm)}
+.intro p{max-width:685px;margin:auto;color:#cbc9c5;font-size:clamp(17px,1.55vw,21px);line-height:1.46;letter-spacing:-.019em;text-wrap:pretty}
+img,video{display:block;width:100%;height:auto}img{background:#1b1c1d}
+.cover img{aspect-ratio:1983/793}.read a:not(.copy){border-bottom:1px solid var(--warm)}.kit{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0}.cmd{font:500 14px/1.8 Code,monospace;overflow-wrap:anywhere;white-space:pre-wrap;background:#191b1d;padding:18px}.map{background:#191c1d;border:1px solid #393e40;border-radius:14px;padding:20px;margin:30px auto 0;max-width:700px}.map svg,.map input{display:block;width:100%;accent-color:var(--warm)}.map input{height:32px;margin:10px 0 0}.map .small{color:var(--warm)}.map label{display:flex;justify-content:space-between;gap:10px}.map output{text-align:right}#sheet{display:grid;grid-template-columns:minmax(86px,25%) 1fr;gap:clamp(16px,4vw,36px);align-items:center}#sheet img{border-radius:8px}#sheet p{font-size:.93em}.copy{display:inline-block} @media(max-width:600px){.map{padding:12px}.map .small{font-size:10px}}.under{gap:10px;margin-top:11px;color:var(--soft);font-size:11px}
+.under .ruler{height:9px;flex:1;background:repeating-linear-gradient(90deg,#81818166 0 1px,transparent 1px 8px)}
+article{margin-top:clamp(42px,6vw,80px)}
+.read{width:min(100%,694px);margin:0 auto;text-wrap:pretty}.read p{color:#deddd8;margin-bottom:1.05em;letter-spacing:-.018em}
+h2{font-size:clamp(38px,4.3vw,59px);margin:.24em 0 .45em;line-height:1.07}
+section{margin:0 auto clamp(58px,7.4vw,100px);scroll-margin-top:28px}
+.media{margin:30px auto;width:min(100%,942px)}.media video,.compare{aspect-ratio:16/9;background:#080808}.media img{aspect-ratio:16/9}
+figcaption,.note{font-size:14px;line-height:1.5;color:var(--soft);margin-top:12px;text-wrap:pretty}
+.row{gap:0;border-bottom:1px solid var(--line);margin-bottom:14px}.row button{flex:1;font-size:16px;font-weight:580;padding:13px 6px;color:var(--soft);border-bottom:2px solid transparent}
+.row button[aria-pressed=true]{color:var(--warm);border-bottom-color:var(--warm)}.row button:hover{color:var(--paper)}
+.row small{font:var(--m);color:inherit;margin-right:9px}
+[hidden]{display:none!important}.film{position:relative;aspect-ratio:16/9;background:#060606}
+.film video{position:absolute;inset:0;object-fit:contain}
+.plates{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-block:32px}
+.plates figcaption{max-width:56ch}.plates img{aspect-ratio:16/9;object-fit:cover}
+.compare{position:relative;overflow:hidden;isolation:isolate;--cut:47%}.compare img{position:absolute;inset:0;object-fit:cover}
+.top{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+.handle{position:absolute;inset-block:0;width:2px;left:var(--cut);transform:translateX(-50%);background:var(--warm);box-shadow:0 0 10px #14120f88}
+.handle:after{content:'‹  ›';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:43px;height:43px;background:var(--warm);border-radius:50%;text-align:center;color:#131416;font:600 24px/40px DM,sans-serif;box-shadow:0 2px 16px #0006}
+.compare input{position:absolute;cursor:ew-resize;inset:0;width:100%;height:100%;opacity:0;margin:0;touch-action:pan-y}
+.compare:focus-within{outline:2px solid var(--warm);outline-offset:4px}
+.tag{position:absolute;top:16px;background:#111b;color:#fdf7ef;font:var(--m);font-size:11px;letter-spacing:.07em;border-radius:4px;padding:5px 10px;pointer-events:none}
+.left{left:16px}.right{right:16px}
+blockquote{font:italic clamp(29px,3.2vw,42px)/1.14 Book,serif;color:#ffb385;padding-left:22px;border-left:2px solid var(--warm);margin:30px 0;text-wrap:pretty}
+details{padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);font-size:16px;margin:28px 0}
+summary{font-weight:600}details pre{white-space:pre-wrap;overflow-wrap:anywhere;font:500 14px/1.62 Code,monospace;color:#c4c5c2;max-height:320px;overflow:auto;padding:16px;background:#191b1d}
+.copy{border-radius:50px;background:var(--paper);color:#161717;padding:9px 20px;font-size:14px;font-weight:650}.copy:hover{color:#111;background:var(--warm)}
+.end{font-size:clamp(22px,2.3vw,29px);font-weight:500;line-height:1.35;letter-spacing:-.03em;border-top:1px solid var(--line);padding-top:28px}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;color:var(--soft);font-size:15px}.foot{color:var(--warm)}
+@media(max-width:720px){.wrap,header,footer{width:90%}header{height:63px}.logo,.row small{display:none}.brand{font-size:20px}.brand svg{width:30px;height:30px}.intro{margin:33px 0 24px}.over,.num{font-size:10px}.nav{font-size:13px}h1{font-size:clamp(44px,11.8vw,65px);line-height:1;margin:.25em 0 .35em}h1 em{white-space:nowrap}body{font-size:17px;line-height:1.55}.under{font-size:9px}.plates{grid-template-columns:1fr;gap:25px}.row button{font-size:14px;padding:11px 0}.media{margin:22px 0}.tag{font-size:9px;top:8px;padding:3px 6px}.left{left:8px}.right{right:8px}.handle:after{width:34px;height:34px;line-height:31px;font-size:20px}figcaption{font-size:13px}.ribbon{flex-wrap:wrap}.ribbon a{font-size:13px}.foot{font-size:10px}.compare,.film,.edge{width:100vw;margin-inline:-5vw}.edge img{width:100vw}.edge figcaption{margin-inline:5vw}.read p{margin-bottom:1em}footer{padding-bottom:32px}details pre{font-size:13px}.intro p{font-size:16px}}
+</style>
+<!-- nabulines-seo:start -->
+<link rel="canonical" href="https://www.nabulines.com/nabuguides/articles/holographic-glass-en.html">
+<meta property="og:site_name" content="Nabu Guides">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How we turned a phone into a holographic character select screen — Nabu Guides">
+<meta property="og:description" content="Film two phones, track the screen and turn a wrist flick into a glass character menu. Get the marker sheet, tracking code and a copyable build prompt.">
+<meta property="og:url" content="https://www.nabulines.com/nabuguides/articles/holographic-glass-en.html">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://www.nabulines.com/nabuguides/assets/holographic-glass/cover.jpg">
+<meta property="og:image:alt" content="How we turned a phone into a holographic character select screen — Nabu Guides">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How we turned a phone into a holographic character select screen — Nabu Guides">
+<meta name="twitter:description" content="Film two phones, track the screen and turn a wrist flick into a glass character menu. Get the marker sheet, tracking code and a copyable build prompt.">
+<meta name="twitter:image" content="https://www.nabulines.com/nabuguides/assets/holographic-glass/cover.jpg">
+<meta property="og:image:width" content="1983">
+<meta property="og:image:height" content="793">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How we turned a phone into a holographic character select screen — Nabu Guides","description":"Film two phones, track the screen and turn a wrist flick into a glass character menu. Get the marker sheet, tracking code and a copyable build prompt.","url":"https://www.nabulines.com/nabuguides/articles/holographic-glass-en.html","inLanguage":"en","image":"https://www.nabulines.com/nabuguides/assets/holographic-glass/cover.jpg","isPartOf":{"@type":"WebSite","name":"Nabu Guides","url":"https://www.nabulines.com/nabuguides/"},"author":{"@type":"Person","name":"Nabu","url":"https://www.nabulines.com/nabuguides/#about"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://www.nabulines.com/nabuguides/articles/holographic-glass-en.html"}}</script>
+<script src="../assets/site-move.js?v=5"></script>
+<!-- nabulines-seo:end -->
+</head><body id="top">
+<header><a class="brand" href="https://www.nabulines.com/nabuguides/"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="nabu-icon" aria-hidden="true"><rect width="100" height="100" rx="19" fill="#171713"/><path fill="#f6f0e5" transform="translate(-3 0)" d="M18 28H32V35C39 24 66 21 66 47V73H51V49C51 36 33 36 33 50V73H18Z"/><circle fill="#e2a51d" cx="79" cy="62" r="11"/><g transform="translate(79 62.34) scale(.11)" fill="none" stroke="#171713"><path stroke-width="11" d="M-40 60a72 72 0 1 1 80 0"/><path stroke-width="9" d="M-13 -82v72M13 -82v72M0 -72V15"/><circle cy="34" r="19" stroke-width="10"/></g></svg>nabu<span>guides</span></a><div class="logo">Build log &nbsp;/&nbsp; Motion</div><a class="nav" href="#kit">Get the kit <b>↓</b></a></header>
+<main class="wrap">
+<div class="intro"><div class="over">Practical VFX &nbsp; + &nbsp; OpenCV</div>
+<h1>My phone turned into <em>glass.</em></h1><p>One iPhone filmed the shot. The other was in my hand. Here’s how we made it unfold into a character select screen you can swipe through.</p></div>
+<figure class="cover edge"><img width="1983" height="793" src="../assets/holographic-glass/cover.jpg" alt="Illustration of a hand gripping a transparent display with a wireframe helmet."></figure>
+<div class="under"><span>Cover illustration</span><span class="ruler"></span><span>By Nabu &nbsp; / &nbsp; @nabushhh</span></div>
+<article>
+<section><div class="read"><div class="num">01 &nbsp; / &nbsp; The trick</div><h2>Watch the <em>thumb.</em></h2>
+<p>The easiest way to make someone believe you’re holding a piece of glass is to give your hand something real to hold. We used a phone with eight black and white squares on its screen. Those squares tell the computer where to draw the glass as your wrist turns.</p>
+<p>My friend built the original effect with Claude. We used code to track the phone, replace it with a view of the desk and draw the grip and glass. In our edit, we changed the character cards and restored the opening and closing of the take. The portraits are separate assets. You can use your own artwork.</p>
+<figure class="map">
+<svg viewBox="0 0 620 325" role="img" aria-label="Interactive diagram of the phone, desk repair, projected menu and foreground thumb">
+<defs><pattern id="desk" width="46" height="46" patternUnits="userSpaceOnUse"><path d="M46 0H0V46" stroke="#60574b" fill="none" stroke-width="1"/></pattern><linearGradient id="pane"><stop stop-color="#b5eeff" stop-opacity=".35"/><stop offset="1" stop-color="#b5eeff" stop-opacity=".07"/></linearGradient></defs>
+<rect width="620" height="325" fill="#292925"/><rect width="620" height="325" fill="url(#desk)"/>
+<g transform="translate(167 24) rotate(-3 135 138)"><path d="M-180 130Q-91 75 19 72L65 227L-54 235L-180 318" fill="#995f44"/>
+<g id="mobile" visibility="hidden"><rect width="143" height="275" rx="19" fill="#0a0a0c"/><image href="../assets/holographic-glass/markers.png" x="10" y="14" width="123" height="246"/></g>
+<g id="panel"><rect width="35" height="275" rx="7" fill="#101113" stroke="#aaa295" stroke-width="2"/><path d="M9 5V270" stroke="#9e866a" stroke-width="2"/><path d="M35 3H338L355 20V257Q355 272 340 272H35Z" fill="url(#pane)" stroke="#c5f4ff" stroke-width="3"/>
+<g fill="#ddfbff" font-family="DM,sans-serif"><text x="61" y="52" font-size="17" fill="#ffb276">01 / 03</text><text x="60" y="90" font-size="32" font-weight="700">PLAYER</text><path d="M61 116H170 M61 139H130 M61 162H151" stroke="#ddfbff" stroke-width="7"/></g>
+<g stroke="#c5f4ff" fill="#b6ebff" fill-opacity=".09" stroke-width="2"><ellipse cx="264" cy="99" rx="39" ry="48"/><ellipse cx="264" cy="99" rx="21" ry="48"/><path d="M225 99H303M230 78Q265 95 298 78M230 119Q264 106 298 119M204 187Q209 149 248 146L264 162L281 146Q323 152 326 187Z"/></g><path d="M60 222Q80 205 103 222T146 222T195 222T238 222T281 222T328 222" fill="none" stroke="#ffa467" stroke-width="3"/></g>
+<path id="thumb" d="M-156 181Q-90 168 -62 143L-5 119C40 97 64 146 29 171L-35 211Q-64 246 -156 279Z" fill="#d59470"/><path id="nail" d="M-1 132Q35 110 35 146L24 158L-4 163Z" fill="#efb592"/></g></svg>
+<label for="step" class="small"><span>Drag to build</span><output id="stage" for="step">04 / Thumb on top</output></label><input id="step" type="range" min="1" max="4" step="1" value="4" aria-label="Compositing step">
+<figcaption>Layer diagram. Slide back to the phone, then compare steps three and four. The thumb hides the edge of the grip.</figcaption></figure></div></section>
+<section id="kit"><div class="read"><div class="num">02 &nbsp; / &nbsp; Free starter kit</div><h2>Film the empty desk <em>first.</em></h2>
+<p>You need a phone to hold, a second camera on a fixed mount, and a computer with Python, OpenCV and FFmpeg. The tracking test is free. A coding assistant is optional.</p>
+<div id="sheet"><img width="1080" height="2160" alt="Eight AprilTag markers in two columns" src="../assets/holographic-glass/markers.png"><div><p>Open this sheet on the phone you’ll hold. Fit all eight squares on screen, hide the photo controls and turn off auto-lock for the take.</p><div class="kit"><a class="copy" href="../assets/holographic-glass/markers.png">Open pattern ↗</a><a class="copy" href="../assets/holographic-glass/track.py" download>Download tracker ↓</a></div></div></div>
+<p>Mount the camera above your desk. Hold the phone where you plan to use it and lock focus and exposure. Move your hand out, start recording and leave the desk empty for two seconds. Save a sharp frame from those two seconds. That’s your <strong>clean plate</strong>, the patch that will hide the phone.</p>
+<p>Bring the phone in from the left. Hold it by the edge, flick your wrist, pause and swipe twice with your other hand. Leave room to the right for a screen twice as wide as the phone. Close with another flick and move out of frame. Keep recording through the exit.</p></div></section>
+<section><div class="read"><div class="num">03 &nbsp; / &nbsp; Tracking</div><h2>Start with <em>four corners.</em></h2>
+<p>Put the tracker and your recording in the same folder. Name the video <strong>take.mov</strong>. Open a terminal in that folder and run these commands in a Python environment.</p>
+<pre class="cmd">python3 -m pip install "opencv-contrib-python&gt;=4.8" numpy
+python3 track.py take.mov</pre>
+<p>Watch <strong>take-track.mp4</strong>. The orange outline should hug the marker sheet as you tilt it. The script uses AprilTag 36h11 IDs 10 through 17 to calculate a homography, the perspective mapping between the flat sheet and each frame. It saves the four corners in <strong>take-track.csv</strong>, clockwise from the top left.</p>
+<p>This starter kit is for a new shoot. It gets you a silent tracking preview and the coordinates for your effect. A zero in the tracked column means the sheet was missing or too blurry. Leave the empty desk frames alone. For a brief gap mid-flick, interpolate between the two nearest good frames and check the result at half speed.</p></div></section>
+<section><div class="read"><div class="num">04 &nbsp; / &nbsp; Compositing</div><h2>Hide the phone. <em>Keep the hand.</em></h2>
+<p><strong>Patch the desk.</strong> Trace the outer case relative to the marker sheet on one sharp frame. Expand the cutout just far enough to cover the bezel. Move the cutout with the phone, but always sample the empty desk at the same camera coordinates. Otherwise the wood grain travels with your wrist.</p>
+<p><strong>Draw the glass.</strong> Make a transparent canvas with a narrow metal grip down its left edge, a faint blue tint and a one-pixel bright rim. Anchor the grip to the left of the phone. Extend the design past the right edge using the same perspective mapping. Animate the width from the grip outward on the wrist flick.</p>
+<p><strong>Restore the fingers.</strong> Trace your thumb and swiping finger on the original footage. Add keyframes where they change direction. Feather the edges by about one pixel at 1080p and put those cutouts above the panel. Check the thumbnail where it crosses the glass.</p>
+<blockquote>If the desk looks like it’s breathing around the grip, check the focus lock before you spend an hour fixing the mask.</blockquote></div></section>
+<section><div class="read"><div class="num">05 &nbsp; / &nbsp; The character menu</div><h2>Let your finger <em>run the show.</em></h2>
+<p>We took the four illuminated corners of the first render and mapped them to a flat 660 × 620 canvas. That gave us one place to change portraits, names and stats across all three cards. We then projected the artwork back onto the moving panel.</p>
+<p>Mark the first frame of contact, the midpoint and the release. Move the cards sideways by the same distance as the fingertip on the flat canvas. When the finger lifts, ease the next card into place. Keep the grip and border still relative to the hand.</p>
+<p>We went back to the camera recording for the opening and ending, tracked the markers again and matched the grip to the finished middle. We kept the room sound and mixed a soft click on each change. Listen on a phone speaker. The click should sound like it came from your hand across the desk.</p></div></section>
+<section><div class="read"><div class="num">06 &nbsp; / &nbsp; Copy the build prompt</div><h2>Try it with <em>your cast.</em></h2>
+<p>Give a coding assistant your clip, marker sheet, tracking CSV and three portraits you have permission to use. Here’s a starter prompt for the next step.</p>
+<details open><summary>Phone to glass · Python and OpenCV</summary><pre id="prompt">Build a local Python compositor for my video. Keep the original untouched. Read take-track.csv by zero-based frame number. Each tracked row gives the top left, top right, bottom right and bottom left of the 1080 × 2160 marker sheet. Use those points to compute a perspective transform for each frame. Flag missing tracks and let me adjust keyframes.
+
+First export three test frames with a wire outline on the phone. Let me define the phone bezel, a clean desk frame and editable masks for the thumb and index finger. Replace the phone with the stationary clean plate through the moving bezel mask. Preserve the hand shadow.
+
+Draw a brushed metal grip, a translucent glass panel expanding to the right on my wrist flick, and three clipped character cards with my artwork. Use one shared perspective transform for the layers. Match the page displacement to my swiping finger. Restore the original fingers over the result. Make the opening, contact, release and closing frames editable.
+
+Render a short preview of the hardest swipe first. On approval, export the full take with FFmpeg, original timing and room audio. Strip location metadata from the export.</pre><button type="button" class="copy" id="copy">Copy prompt</button></details>
+<p class="end">Get one swipe working with an empty rectangle. Once that feels like it’s in your hand, add the characters.</p><a class="nav" href="#kit">Get the starter kit ↑</a></div></section>
+</article></main><footer><a href="https://x.com/nabushhh">@nabushhh</a><a class="foot" href="#top">Back to top ↑</a><a href="https://www.nabulines.com/nabuguides/">Nabu Guides ↗</a></footer>
+<script>
+const by=s=>document.querySelector(s);
+function draw(){
+ const n=Number(by('#step').value);
+ for(const [id,show] of Object.entries({mobile:n===1,panel:n>=3,thumb:n!==3,nail:n!==3})) by('#'+id).setAttribute('visibility',show?'visible':'hidden');
+ by('#stage').textContent=['01 / Phone','02 / Desk patch','03 / Glass','04 / Thumb on top'][n-1];
+ by('#step').setAttribute('aria-valuetext',by('#stage').textContent)
+}
+by('#step').addEventListener('input',draw);draw();
+by('#copy').addEventListener('click',async function(){
+ const str=by('#prompt').textContent;let ok=false;
+ try{await navigator.clipboard.writeText(str);ok=true}catch(e){const r=document.createRange();r.selectNodeContents(by('#prompt'));let sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);try{ok=document.execCommand('copy')}catch(e){}if(ok)sel.removeAllRanges()}
+ this.textContent=ok?'Copied ✓':'Select text to copy';setTimeout(()=>this.textContent='Copy prompt',2000)
+});
+</script></body></html>
