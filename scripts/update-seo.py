@@ -72,7 +72,9 @@ for file in pages:
     if relative!='index.html':entity['mainEntityOfPage']={'@type':'WebPage','@id':url}
     tags.append('<script type="application/ld+json">'+json.dumps(entity,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>')
     script='assets/site-move.js' if relative=='index.html' else '../assets/site-move.js'
-    tags.append(f'<script src="{script}"></script>')
+    # Older manually tagged pages may already have a loader outside the SEO block.
+    head=re.sub(r'<script src="(?:\.\./)?assets/site-move\.js(?:\?v=\d+)?"></script>', '', head)
+    tags.append(f'<script src="{script}?v=6"></script>')
     block=START+'\n'+'\n'.join(tags)+'\n'+END
     html=html[:head_match.start(1)]+head.rstrip()+'\n'+block+'\n'+html[head_match.end(1):]
     if relative=='index.html' and 'href="https://www.nabulines.com/"' not in html:
