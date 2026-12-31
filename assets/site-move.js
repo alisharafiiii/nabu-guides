@@ -36,11 +36,14 @@
   location.replace(destination);
 })();
 
-// Optional full-screen invitation, remembered across the library.
+// One-time post link check, remembered across the library.
 (() => {
   'use strict';
   const config = {
     handle: 'nabu_lines',
+    // Posts linked in the library and first-guarded-agent-en. Keep IDs as strings.
+    postIds: ['2085354137772818508','2083629179724038522','2083970762982003019',
+              '2087635476991635799','2086782039500456011','2077971107513020433'],
     skipDelayMs: 9000,
     // Article title, preview and destination default to the page's metadata and URL.
     // To override a specific page, add 'slug-en.html': {title, preview, url} below.
@@ -59,7 +62,7 @@
   const article = /^articles\/[^/]+\.html$/.test(path);
   if (!article && path && path !== 'index.html') return;
   const resource = new URLSearchParams(location.search).get('read');
-  const key = 'nabu.guides.unlocked.v1.' + config.handle;
+  const key = 'nabu.guides.unlocked.v2.' + config.handle;
   const preview = article && new URLSearchParams(location.search).get('preview') === 'gate';
   function unlocked() {
     if (preview) return false;
@@ -138,19 +141,35 @@
         #follow{background:#ffc344;color:#14120e}
         #follow:hover{background:#ffd376}
         button{margin-top:8px;min-height:46px;background:none;border:0;color:#ccc;font:500 14px system-ui;text-decoration:underline;text-underline-offset:4px}
-        button:disabled{visibility:hidden}
-        button:hover{color:white}
+        [hidden],#skip:disabled{display:none!important}
+        video{width:100%;border-radius:14px;display:block;margin-bottom:18px}
+        #post,#read{justify-content:center;min-height:48px;border-radius:12px;font-weight:650}
+        #post{background:#303030;margin-bottom:16px}
+        #read{background:#ffc344;color:#101010;font-size:16px;text-decoration:none}
+        #read:disabled{opacity:.45;cursor:default}
+        label{display:block;font-size:14px;margin-bottom:6px}
+        input{width:100%;height:48px;padding:0 12px;border-radius:10px;background:#191919;color:white;border:1px solid #666;font-size:16px}
+        input:focus{outline:2px solid #ffc344}
+        [role=status]{font-size:14px;color:#ffcd7e;margin-top:5px}
         a:focus-visible,button:focus-visible{outline:3px solid #86bfff;outline-offset:4px}
       </style>
       <dialog lang="en" aria-labelledby="title" aria-describedby="hint">
         <section>
           <nav><a id="library">← All guides</a><b>nabu<span>guides</span><i>.</i></b></nav>
           <img alt="">
-          <small>FREE GUIDE</small>
+          <small>STEP 1 OF 2</small>
           <h1 id="title" dir="auto"></h1>
-          <p id="hint">Follow me on X for new guides.</p>
+          <p id="hint">Follow me for new guides. Next, paste a link from one of my X posts to unlock the library.</p>
           <a id="follow" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 2H22l-7.1 8.1L23.3 22h-6.6l-5.2-7.3L5 22H1.8l8.2-9.3L1.9 2h6.8l4.7 6.2zM17.8 20h1.8L7.7 3.9H5.8z"/></svg><span></span></a>
-          <button type="button" disabled>Continue without following</button>
+          <button id="skip" type="button" disabled>Continue to link check</button>
+          <form hidden>
+            <video controls muted playsinline preload="none" aria-label="Open the post, tap Share, choose Copy link, then paste here"></video>
+            <a id="post" target="_blank" rel="noopener noreferrer">Open a post on X ↗</a>
+            <label for="link">Paste the post link</label>
+            <input id="link" type="url" required autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="https://x.com/nabu_lines/status/…" aria-describedby="feedback">
+            <div id="feedback" role="status"></div>
+            <button id="read" type="submit" disabled>Unlock guides</button>
+          </form>
         </section>
       </dialog>`;
     const q = s => root.querySelector(s);
@@ -185,11 +204,39 @@
     window.addEventListener('storage',e => { if (e.key === key) sync(); },options);
     dialog.addEventListener('cancel', e => {
       e.preventDefault();
-      if (next.disabled) location.assign(q('#library').href);
-      else continueReading();
+      location.assign(q('#library').href);
     });
-    next.onclick = continueReading;
-    q('#follow').onclick = () => setTimeout(continueReading,0);
+    const form = q('form'), field = q('#link'), read = q('#read');
+    const postId = config.postIds.find(id => item.url?.endsWith('/'+id)) || config.postIds[0];
+    q('#post').href = 'https://x.com/' + config.handle + '/status/' + postId;
+    function checkLink() {
+      if (!form.hidden || !dialog.open) return;
+      clearTimeout(skipTimer);
+      next.hidden = q('#follow').hidden = image.hidden = true;
+      q('small').textContent = 'STEP 2 OF 2';
+      q('#title').textContent = 'Copy a post link';
+      q('#hint').textContent = 'Open the post and tap Share → Copy link. Paste it here so we can match it to a @' + config.handle + ' guide post. No need to send or publish anything.';
+      form.hidden = false;
+      const video = q('video');
+      video.src = new URL('assets/share-walk.mp4',base).href;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) video.play().catch(()=>{});
+      q('#post').focus();
+      dialog.scrollTop = 0;
+    }
+    function validate() {
+      const match = field.value.trim().match(/^https:\/\/(?:(?:www|mobile)\.)?(?:x|twitter)\.com\/([a-z0-9_]+)\/status\/(\d+)(?:\/(?:video|photo)\/\d+)?\/?(?:[?#]\S*)?$/i);
+      const valid = match && match[1].toLowerCase() === config.handle && config.postIds.includes(match[2]);
+      read.disabled = !valid;
+      q('#feedback').textContent = !field.value ? '' : valid ? 'Post matched.' : 'Use the guide post linked above. Choose Share → Copy link on X.';
+      return valid;
+    }
+    field.oninput = validate;
+    form.onsubmit = e => {
+      e.preventDefault();
+      if (!form.hidden && validate()) continueReading();
+    };
+    next.onclick = checkLink;
+    q('#follow').onclick = () => setTimeout(checkLink,0);
     dialog.showModal();
     skipTimer = setTimeout(() => { next.disabled = false; }, config.skipDelayMs);
   }
