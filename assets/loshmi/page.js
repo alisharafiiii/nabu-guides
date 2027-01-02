@@ -8,6 +8,18 @@
     const controls = all('button', figure);
     const versions = all('video', figure);
     let active = 0;
+    const half = figure.querySelector('.half input');
+    if (half) {
+      const applySpeed = () => {
+        const video = versions[active];
+        video.playbackRate = half.checked ? 0.5 : 1;
+        if (video.ended) video.play().catch(() => {});
+      };
+      half.addEventListener('change', applySpeed);
+      versions.forEach(v => v.addEventListener('ratechange', () => {
+        if (!v.hidden) half.checked = v.playbackRate === 0.5;
+      }));
+    }
     versions.forEach((v,i) => v.hidden = i !== 0);
     figure.classList.add('ready');
     controls.forEach((b,i) => b.addEventListener('click', () => {
@@ -27,7 +39,7 @@
       next.playbackRate = old.playbackRate;
       if (at || next.currentTime) next.currentTime = at;
       figure.querySelector('figcaption').textContent = b.dataset.label;
-      if (playing) next.play().catch(() => {});
+      if (playing || (half && old.ended)) next.play().catch(() => {});
     }));
   }
 

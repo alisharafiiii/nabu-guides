@@ -119,3 +119,16 @@ pre{font-size:13px}
 .prompt{padding:15px}
 }
 @media(max-width:380px){.runtime{display:none}.choices{gap:14px}.author{letter-spacing:.025em}.watch{font-size:13px}.cap{padding:4px 10px;letter-spacing:.04em}}
+.camera-study{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(30px,5vw,72px);max-width:1090px;margin:32px auto 0;align-items:start}
+.camera-study .reels{position:relative}
+.camera-study video{aspect-ratio:8/9}
+.camera-study .flag{display:none;pointer-events:none;left:3%;top:2.6%}
+.camera-study .ready .flag{display:block}
+.camera-study .flag:last-child{top:52.6%;color:var(--y)}
+.camera-study .half{margin-left:auto;display:flex;gap:6px;align-items:center;cursor:pointer;font:var(--mono);letter-spacing:0;min-height:44px;white-space:nowrap}
+.half input{accent-color:var(--y);margin:0;width:16px;height:16px}
+.camera-notes h3{font-size:clamp(25px,2.4vw,32px);letter-spacing:-.038em;font-weight:590;line-height:1.16;margin:0 0 11px}
+.camera-notes .kicker{margin-bottom:4px}
+.camera-notes .prompt{margin-bottom:12px}
+@media(max-width:940px){.camera-study{grid-template-columns:minmax(0,1fr);max-width:576px;gap:8px;margin-top:18px}}
+@media(max-width:420px){.camera-study .choices{gap:12px}.camera-study .choices button{font-size:14px;padding-inline:0}.camera-study .half{font-size:11px;gap:4px}}
